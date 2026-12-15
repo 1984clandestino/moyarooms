@@ -166,51 +166,66 @@
   "city": "Katania",
   "where": "Katania · via Riccardo da Lentini, 300 m od centrum",
   "cin": "IT087015C2TU2PDBYJ",
-  "desc": "Duże mieszkanie w zabytkowej kamienicy w samym sercu Katanii, kilka kroków od Piazza Duomo. Pod domem lokale i street food – samochód nie jest potrzebny.",
+  "desc": "Duże mieszkanie w zabytkowej kamienicy w centrum Katanii, przy zamku Castello Ursino, kilka minut pieszo od Piazza Duomo. Do wyboru dwa pokoje trzyosobowe z balkonami, studio z kuchnią albo całe mieszkanie dla grupy. Pod domem lokale i street food.",
   "units": [
    [
-    "2 pokoje trzyosobowe",
-    "łóżko małżeńskie + pojedyncze, każdy z własną prywatną łazienką (poza pokojem); jeden z widokiem na miasto"
+    "Pokój trzyosobowy, 50 m²",
+    "łóżko małżeńskie + pojedyncze, balkon z widokiem na miasto, lodówka, mikrofalówka, czajnik i stół. Własna prywatna łazienka (prysznic, bidet) – tylko dla gości tego pokoju, poza pokojem."
    ],
    [
-    "Mini-apartament",
-    "pokój z kuchnią i łazienką: łóżko małżeńskie + 2 dostawki, do 4 osób"
+    "Pokój trzyosobowy, 40 m²",
+    "łóżko małżeńskie + pojedyncze, balkon, kącik wypoczynkowy i biurko. Własna prywatna łazienka (prysznic, bidet) – tylko dla gości tego pokoju, poza pokojem."
+   ],
+   [
+    "Studio z kuchnią i łazienką",
+    "osobna część mieszkania z własnym aneksem kuchennym i własną łazienką: łóżko małżeńskie + 2 dostawki, do 4 osób."
    ],
    [
     "Całe mieszkanie",
-    "do 12 osób"
+    "oba pokoje i studio razem – do 12 osób."
    ]
   ],
   "equip": [
    "Wi-Fi",
    "klimatyzacja",
    "ogrzewanie",
-   "ekspres do kawy",
-   "mikrofalówka",
-   "toster",
-   "czajnik",
-   "minibar",
-   "ręczniki",
+   "balkon w każdym pokoju",
+   "prywatne łazienki z prysznicem i bidetem",
+   "ręczniki i pościel",
    "suszarka do włosów",
+   "szafa",
+   "kącik wypoczynkowy",
+   "biurko",
+   "lodówka",
+   "mikrofalówka",
+   "czajnik",
+   "ekspres do kawy",
+   "toster",
+   "minibar",
+   "suszarka na pranie",
    "salon z jadalnią tylko dla gości",
    "taras"
   ],
   "info": [
    [
-    "Pokoje",
-    "Bez dostępu do kuchni – do dyspozycji ekspres do kawy, mikrofalówka i toster."
+    "Łazienki",
+    "Każdy z dwóch pokoi ma własną, prywatną łazienkę z prysznicem i bidetem. Korzystają z niej tylko goście tego pokoju – nie dzielisz jej z nikim. Łazienka znajduje się poza pokojem."
+   ],
+   [
+    "Kuchnia",
+    "Pokoje nie mają dostępu do kuchni – do dyspozycji są ekspres do kawy, mikrofalówka, toster i czajnik. Własną kuchnię ma tylko studio."
    ],
    [
     "Dzieci",
-    "Mile widziane w każdym wieku. Dostawka dla dziecka (4–14 lat) na życzenie; brak łóżeczek."
+    "Mile widziane w każdym wieku. Dostawka dla dziecka (4–14 lat) na życzenie, dodatkowo płatna; brak łóżeczek."
    ],
    [
     "Zameldowanie / wymeldowanie",
-    "13:30–23:30 / 6:00–10:00"
+    "13:30–23:30 / 6:00–10:00. Godzinę przyjazdu podaj nam wcześniej."
    ],
    [
     "Zasady",
-    "Cisza nocna 23:00–7:00, bez imprez; zwierzęta na życzenie."
+    "Cisza nocna 23:00–7:00, bez imprez, wieczorów panieńskich i kawalerskich; zwierzęta na życzenie (może być dopłata)."
    ]
   ],
   "imgs": [
@@ -272,6 +287,13 @@
   "geo": [
    37.50004,
    15.08373
+  ],
+  "tags": [
+   "2 pokoje trzyosobowe (40 i 50 m²)",
+   "studio z kuchnią i łazienką",
+   "każdy pokój z własną łazienką",
+   "balkony z widokiem na miasto",
+   "salon z jadalnią dla gości"
   ]
  },
  {

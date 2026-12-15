@@ -246,10 +246,9 @@ def card(a, heading='h3', cover=False):
     first = a['imgs'][0]
     if cover and a.get('cover'):
         first = next((im for im in a['imgs'] if im[0] == a['cover']), first)
-    tags = ''.join(f'<span>{e(t)}</span>' for t in a.get('tags', []))
+    # w karcie krótko: najwyżej 4 tagi; opcje pobytu ze szczegółami są na stronie apartamentu
+    tags = ''.join(f'<span>{e(t)}</span>' for t in a.get('tags', [])[:4])
     units = ''
-    if a.get('units'):
-        units = '<ul class="units">' + ''.join(f'<li><b>{e(x[0])}</b> – {e(x[1])}</li>' for x in a['units']) + '</ul>'
     city = CITY[a['citySlug']]
     wa_t = f"Dzień dobry! Interesuje mnie {a['title']} {city['loc']} ({a['name']}). {SITE}{u}"
     return f'''<article class="apt" data-city="{e(a['citySlug'])}">
