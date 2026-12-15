@@ -135,7 +135,7 @@
     var s = b.getAttribute('data-d');
     if (a && !d && s > a) {
       if (!free(a, s)) { hint.textContent = 'W tym okresie są zajęte noce. Wybierz inne daty.'; return; }
-      if (nightsBetween(a, s) > MAX_NIGHTS) { hint.textContent = 'Na pobyt dłuższy niż ' + MAX_NIGHTS + ' nocy napisz do nas na WhatsApp.'; return; }
+      if (nightsBetween(a, s) > MAX_NIGHTS) { hint.textContent = 'Na pobyt dłuższy niż ' + MAX_NIGHTS + ' nocy napisz do nas: info@moyarooms.com.'; return; }
       d = s;
     } else {
       if (busy[s]) { hint.textContent = 'Ta noc jest zajęta. Wybierz inny dzień przyjazdu.'; return; }

@@ -155,6 +155,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 {robots}<link rel="canonical" href="{canonical}">
@@ -195,8 +196,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 <p>Napisz do nas po polsku – pomożemy wybrać apartament i termin.</p>
 </div>
 <div class="cbox">
-<a class="btn main" href="{e(wa(wa_text))}">Napisz na WhatsApp</a>
-<div>WhatsApp: <span class="big">{WA_SHOW}</span></div>
+<a class="btn main" href="mailto:{MAIL}?subject={urllib.parse.quote('Zapytanie ze strony Moya Rooms')}">Napisz e-mail</a>
 <div>E-mail: <a class="big" href="mailto:{MAIL}">{MAIL}</a></div>
 </div>
 </div>
@@ -205,14 +205,11 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 
 <footer class="band" style="padding-block:28px">
 <div class="wrap">
-<div><strong style="color:var(--brown)">Moya Rooms</strong> · MOYA RENT S.R.L.S. · P.IVA 03375650805 · Via Trapezzoli Sud 73, 89134 Reggio Calabria</div>
+<div><strong style="color:var(--brown)">Moya Rooms</strong> · MOYA RENT S.R.L.S. · P.IVA 03375650805 · Via Trapezzoli Sud 73, 89134 Reggio Calabria · tel. {WA_SHOW}</div>
 <div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · © <span id="y">2026</span></div>
 </div>
 </footer>
 
-<a class="fab" href="{e(wa(wa_text))}" aria-label="Napisz na WhatsApp">
-{WA_ICON}
-</a>
 {lightbox() if gal else ''}{galjs}<script src="/js/site.js" defer></script>
 </body>
 </html>
@@ -259,7 +256,7 @@ def card(a, heading='h3', cover=False):
 <a class="ph" href="{u}">{pic(first[0], a['title'] + ' ' + city['loc'] + ' – ' + first[1], '(max-width: 700px) 92vw, 380px')}<span class="n">{n} {plural_zdjec(n)}</span></a>
 <div class="in"><{heading}><a href="{u}">{e(a['title'])}</a></{heading}><div class="sub">{e(a['name'])}</div><div class="where">{e(a['where'])}</div>
 <p>{e(a.get('desc', ''))}</p>{units}{'<div class="tags">' + tags + '</div>' if tags else ''}
-<div class="foot"><span class="cin">{'CIN: ' + e(a['cin']) if a.get('cin') else ''}</span><span class="bts"><a class="btn sm" href="{u}">Szczegóły</a><a class="btn sm main" href="{e(wa(wa_t))}">Zapytaj o termin</a></span></div></div>
+<div class="foot"><span class="cin">{'CIN: ' + e(a['cin']) if a.get('cin') else ''}</span><span class="bts"><a class="btn sm" href="{u}">Szczegóły</a><a class="btn sm main" href="{u}#{'calc' if a.get('pricing') else 'zapytaj'}">{'Sprawdź cenę' if a.get('pricing') else 'Zapytaj o termin'}</a></span></div></div>
 </article>'''
 
 
@@ -292,8 +289,7 @@ def build_home():
 <p class="lead">Wybierz apartament, napisz do nas po polsku i zarezerwuj bezpośrednio.</p>
 <div class="chips">{chips}</div>
 <div class="acts">
-<a class="btn main" href="{e(wa('Dzień dobry! Piszę ze strony Moya Rooms.'))}">Napisz na WhatsApp</a>
-<a class="btn" href="#apartamenty">Zobacz apartamenty</a>
+<a class="btn main" href="#apartamenty">Zobacz apartamenty</a>
 </div>
 </div>
 <figure style="margin:0">
@@ -318,7 +314,7 @@ def build_home():
 <div class="wrap">
 <h2>Jak zarezerwować</h2>
 <div class="steps">
-<div class="step"><h3>Napisz do nas</h3><p>Na WhatsApp lub e-mailem: termin, liczba osób i apartament, który Cię interesuje.</p></div>
+<div class="step"><h3>Napisz do nas</h3><p>Przez formularz na stronie apartamentu lub e-mailem: termin, liczba osób i apartament, który Cię interesuje.</p></div>
 <div class="step"><h3>Sprawdzamy dostępność</h3><p>Odpowiadamy po polsku i wysyłamy cenę za Twój termin.</p></div>
 <div class="step"><h3>Potwierdzamy rezerwację</h3><p>Dostajesz potwierdzenie i wszystkie informacje o przyjeździe.</p></div>
 </div>
@@ -339,8 +335,7 @@ def build_home():
 </div>
 <div class="obox">
 <a class="btn main" href="/modulo/?lang=pl">Dodaj obiekt</a>
-<a class="btn" href="{e(wa('Dzień dobry! Mam obiekt we Włoszech i chcę go dodać do Moya Rooms.'))}">Napisz na WhatsApp</a>
-<div>lub zadzwoń: <a class="big" href="tel:+{WA}">{WA_SHOW}</a></div>
+<a class="btn" href="mailto:{MAIL}?subject={urllib.parse.quote('Mam obiekt we Włoszech – Moya Rooms')}">Napisz e-mail</a>
 <p lang="it" class="itline">Sei proprietario? <a href="/modulo/?lang=it">Compila il modulo in italiano →</a></p>
 </div>
 </div>
@@ -400,11 +395,11 @@ def build_home_v2(path='/', noindex=False):
 <div class="wrap">
 <div>
 <h1>Apartamenty na południu Włoch</h1>
-<p class="lead">Wybierz apartament i napisz do nas na WhatsApp. Odpowiadamy po polsku, a rezerwujesz bezpośrednio.</p>
+<p class="lead">Wybierz apartament i wyślij nam zapytanie. Odpowiadamy po polsku, a rezerwujesz bezpośrednio.</p>
 <ul class="hm-regions">{reg}</ul>
 <div class="acts">
 <a class="btn main" href="#apartamenty">Zobacz apartamenty</a>
-<a class="btn" href="{e(wa('Dzień dobry! Piszę ze strony Moya Rooms.'))}">Napisz na WhatsApp</a>
+<a class="btn" href="mailto:{MAIL}?subject={urllib.parse.quote('Zapytanie ze strony Moya Rooms')}">Napisz e-mail</a>
 </div>
 </div>
 <div class="hm-mosaic">{mosaic}</div>
@@ -413,7 +408,7 @@ def build_home_v2(path='/', noindex=False):
 
 <section class="hm-why band">
 <div class="wrap">
-<div><h2>Po polsku</h2><p>Piszesz do nas na WhatsApp i o wszystko pytasz po polsku – przed przyjazdem i na miejscu.</p></div>
+<div><h2>Po polsku</h2><p>Piszesz do nas po polsku i po polsku dostajesz odpowiedź – przed przyjazdem i w czasie pobytu.</p></div>
 <div><h2>Dojazd i parking</h2><p>Przy każdym apartamencie opisujemy, jak dojechać z lotniska i gdzie zaparkować.</p></div>
 <div><h2>Auto na miejscu</h2><p>Samochód na wakacje wynajmiesz u nas, w <a href="{HOME_CAR['url']}">Moya Travel</a>.</p></div>
 </div>
@@ -441,7 +436,7 @@ def build_home_v2(path='/', noindex=False):
 <div class="wrap">
 <h2>Jak zarezerwować</h2>
 <div class="steps">
-<div class="step"><h3>Napisz do nas</h3><p>Na WhatsApp lub e-mailem: termin, liczba osób i apartament, który Cię interesuje.</p></div>
+<div class="step"><h3>Napisz do nas</h3><p>Przez formularz na stronie apartamentu lub e-mailem: termin, liczba osób i apartament, który Cię interesuje.</p></div>
 <div class="step"><h3>Sprawdzamy dostępność</h3><p>Odpowiadamy po polsku i wysyłamy cenę za Twój termin.</p></div>
 <div class="step"><h3>Potwierdzamy rezerwację</h3><p>Dostajesz potwierdzenie i wszystkie informacje o przyjeździe.</p></div>
 </div>
@@ -535,7 +530,7 @@ def calc_box(a, wa_t):
 <p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 <script type="application/json" id="calcData">{js}</script>
-<script src="/js/calc.js?v=5" defer></script>
+<script src="/js/calc.js?v=6" defer></script>
 </aside>
 '''
 
@@ -569,11 +564,12 @@ def build_apt(a):
     others = [o for o in APTS if o['id'] != a['id'] and o['citySlug'] == a['citySlug']]
     others += [o for o in APTS if o['citySlug'] != a['citySlug']]
     others = others[:3]
-    side = calc_box(a, wa_t) if a.get('pricing') else f'''<aside class="box" aria-label="Rezerwacja">
+    mail_body = f"Dzień dobry!\nInteresuje mnie {a['title']} {c['loc']} ({a['name']}).\n\nPrzyjazd:\nWyjazd:\nLiczba osób:\nWiek dzieci (jeśli są):\n\n{SITE}{u}"
+    side = calc_box(a, wa_t) if a.get('pricing') else f'''<aside class="box" id="zapytaj" aria-label="Rezerwacja">
 <h2>Zapytaj o termin</h2>
-<p>Napisz, kiedy przyjeżdżasz i ile was jest. Odpowiadamy po polsku i wysyłamy cenę za Twój termin.</p>
-<a class="btn main" href="{e(wa(wa_t))}">Napisz na WhatsApp</a>
-<a class="btn" href="mailto:{MAIL}?subject={urllib.parse.quote(a['title'] + ' ' + c['loc'])}">Napisz e-mail</a>
+<p>Napisz, kiedy przyjeżdżasz i ile was jest. Odpowiadamy po polsku e-mailem i wysyłamy cenę za Twój termin.</p>
+<a class="btn main" href="mailto:{MAIL}?subject={urllib.parse.quote('Zapytanie: ' + a['title'] + ' ' + c['loc'])}&amp;body={urllib.parse.quote(mail_body)}">Napisz e-mail</a>
+<p class="cin">{MAIL}</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 </aside>'''
     body = f'''<section class="band phead">
