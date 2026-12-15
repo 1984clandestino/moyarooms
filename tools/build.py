@@ -173,6 +173,8 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
     if gal:
         galjs = '<script>window.GAL=' + json.dumps(gal, ensure_ascii=False) + ';</script>\n'
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
+    if path == '/':
+        robots += '<meta name="msvalidate.01" content="40F7A22BC76E47A71779A32458E7E861">\n'  # Bing Webmaster Tools
     car = car or HOME_CAR
     carband = f'''<section class="band carband">
 <div class="wrap">
