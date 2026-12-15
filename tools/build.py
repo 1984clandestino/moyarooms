@@ -500,7 +500,7 @@ def calc_box(a, wa_t):
     """Calcolatore prezzi + date libere (dal calendario del proprietario)."""
     pr = a['pricing']
     data = {'apt': a['id'], 'title': f"{a['title']} {CITY[a['citySlug']]['loc']}", 'wa': WA, 'high': pr['high'],
-            'night': pr['night'], 'deposit': pr['deposit'], 'maxGuests': pr['maxGuests'], 'minNights': pr.get('minNights', 1)}
+            'night': pr['night'], 'deposit': pr['deposit'], 'maxGuests': pr['maxGuests'], 'minNights': pr.get('minNights', 1), 'tax': bool(pr.get('taxIncluded'))}
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     opts = ''.join(f'<option value="{i}"{" selected" if i == min(2, pr["maxGuests"]) else ""}>{i} {"osoba" if i == 1 else ("osoby" if i < 5 else "osób")}</option>'
                    for i in range(1, pr['maxGuests'] + 1))
@@ -520,7 +520,7 @@ def calc_box(a, wa_t):
 <p class="calc-note">Cena i dostępność do potwierdzenia: sprawdzamy je u właściciela i potwierdzamy na WhatsApp. Zadatek płacisz dopiero po potwierdzeniu (Revolut lub przelew). Nie podlega zwrotowi, ale w razie rezygnacji możesz go wykorzystać w ciągu 12 miesięcy na inny apartament Moya Rooms lub wynajem auta w Moya Travel.</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 <script type="application/json" id="calcData">{js}</script>
-<script src="/js/calc.js?v=2" defer></script>
+<script src="/js/calc.js?v=3" defer></script>
 </aside>
 '''
 

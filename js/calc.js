@@ -75,7 +75,7 @@
       res.hidden = false;
       res.innerHTML = '<p class="calc-when"><b>' + n + ' ' + noce(n) + '</b>, ' + short(a) + ' – ' + short(d) + ', ' + p + ' ' + osoby(p) + '</p>' +
         '<dl class="calc-sum">' +
-        '<div><dt>Cena za pobyt</dt><dd>' + eur(q.total) + '</dd></div>' +
+        '<div><dt>Cena za pobyt' + (D.tax ? ', z podatkiem turystycznym' : '') + '</dt><dd>' + eur(q.total) + '</dd></div>' +
         '<div><dt>Zadatek przy rezerwacji</dt><dd>' + eur(q.dep) + '</dd></div>' +
         '<div><dt>Reszta płatna na miejscu, przy przyjeździe</dt><dd>' + eur(q.rest) + '</dd></div>' +
         '</dl><p class="calc-tbc">Cena i dostępność do potwierdzenia.</p>';
