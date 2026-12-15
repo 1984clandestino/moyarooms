@@ -309,7 +309,7 @@
   "cin": "IT082053C2KSACSU6J",
   "desc": "Elegancka zabytkowa rezydencja przy Piazza della Vittoria, z widokiem na katedrę i palmowy park Villa Bonanno. Do Quattro Canti dojdziesz w ok. 5 minut.",
   "tags": [
-   "do 8 osób, z dostawkami do 12",
+   "do 9 osób (10–12 po uzgodnieniu)",
    "240 m² na dwóch poziomach",
    "4 sypialnie",
    "3 łazienki"
@@ -338,8 +338,16 @@
     "2 łóżka małżeńskie (152 × 203 cm), 1 duże łóżko małżeńskie, 3 łóżka pojedyncze"
    ],
    [
+    "Większa grupa",
+    "Na stałe miejsca jest 9. Dla 10–12 osób możliwe dostawki – po uzgodnieniu, napisz o tym w zapytaniu."
+   ],
+   [
     "Zameldowanie / wymeldowanie",
     "15:00–24:00, samodzielne (skrytka na klucze) / do 11:00"
+   ],
+   [
+    "Minimalny pobyt",
+    "3 noce."
    ],
    [
     "Dobrze wiedzieć",
@@ -413,7 +421,65 @@
   "geo": [
    38.1119,
    13.3546
-  ]
+  ],
+  "pricing": {
+   "high": {
+    "from": "06-01",
+    "to": "09-30"
+   },
+   "night": {
+    "low": [
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400
+    ],
+    "high": [
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400
+    ]
+   },
+   "deposit": {
+    "low": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "high": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ]
+   },
+   "maxGuests": 9,
+   "minNights": 3,
+   "badgeMode": "night",
+   "summary": "Całe mieszkanie 240 m² na dwóch poziomach: 4 sypialnie i 3 łazienki · do 9 osób, a po uzgodnieniu z dostawkami do 12 · cena ta sama bez względu na liczbę osób · minimum 3 noce"
+  }
  },
  {
   "id": "seba1",

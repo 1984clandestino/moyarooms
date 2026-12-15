@@ -1,6 +1,6 @@
 ### Okolica
 
-Apartament leży w historycznym centrum Palermo, kilka minut spacerem od katedry. Pieszo dojdziesz też do Pałacu Normanów z Kaplicą Palatyńską, do Quattro Canti, do Fontanny Pretoria i na targ Ballarò. To dobra baza dla większych grup, bo mieści do 8 osób, a z dostawkami do 12.
+Apartament leży w historycznym centrum Palermo, kilka minut spacerem od katedry. Pieszo dojdziesz też do Pałacu Normanów z Kaplicą Palatyńską, do Quattro Canti, do Fontanny Pretoria i na targ Ballarò. To dobra baza dla większych grup: mieści do 9 osób, a po uzgodnieniu, z dostawkami, nawet do 12.
 
 ### Jak dojechać z lotniska
 
