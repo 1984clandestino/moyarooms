@@ -240,6 +240,21 @@ def crumbs(items):
     return '<nav class="crumbs" aria-label="Jesteś tutaj">' + ''.join(parts) + '</nav>', ld
 
 
+def price_badge(a):
+    """Cena na zdjęciu: przy minimum kilku nocy – cały pobyt dla największej grupy, inaczej najniższa cena za noc."""
+    pr = a.get('pricing')
+    if not pr:
+        return ''
+    mn, mg = pr.get('minNights', 1), pr['maxGuests']
+    if mn > 1:
+        amount = min(pr['night']['low'][mg - 1], pr['night']['high'][mg - 1]) * mn
+        small = f"{mn} nocy dla {mg} osób"
+    else:
+        amount = min(pr['night']['low'] + pr['night']['high'])
+        small = 'za noc, całe mieszkanie'
+    return f'<span class="pbadge"><b>od {amount} €</b>{small}</span>'
+
+
 def card(a, heading='h3', cover=False):
     u = url_of(a)
     n = len(a['imgs'])
@@ -252,7 +267,7 @@ def card(a, heading='h3', cover=False):
     city = CITY[a['citySlug']]
     wa_t = f"Dzień dobry! Interesuje mnie {a['title']} {city['loc']} ({a['name']}). {SITE}{u}"
     return f'''<article class="apt" data-city="{e(a['citySlug'])}">
-<a class="ph" href="{u}">{pic(first[0], a['title'] + ' ' + city['loc'] + ' – ' + first[1], '(max-width: 700px) 92vw, 380px')}<span class="n">{n} {plural_zdjec(n)}</span></a>
+<a class="ph" href="{u}">{pic(first[0], a['title'] + ' ' + city['loc'] + ' – ' + first[1], '(max-width: 700px) 92vw, 380px')}<span class="n">{n} {plural_zdjec(n)}</span>{price_badge(a)}</a>
 <div class="in"><{heading}><a href="{u}">{e(a['title'])}</a></{heading}><div class="sub">{e(a['name'])}</div><div class="where">{e(a['where'])}</div>
 <p>{e(a.get('desc', ''))}</p>{units}{'<div class="tags">' + tags + '</div>' if tags else ''}
 <div class="foot"><span class="cin">{'CIN: ' + e(a['cin']) if a.get('cin') else ''}</span><span class="bts"><a class="btn sm" href="{u}">Szczegóły</a><a class="btn sm main" href="{u}#{'calc' if a.get('pricing') else 'zapytaj'}">{'Sprawdź cenę' if a.get('pricing') else 'Zapytaj o termin'}</a></span></div></div>
@@ -529,7 +544,7 @@ def calc_box(a, wa_t):
 <p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 <script type="application/json" id="calcData">{js}</script>
-<script src="/js/calc.js?v=6" defer></script>
+<script src="/js/calc.js?v=7" defer></script>
 </aside>
 '''
 
@@ -541,7 +556,7 @@ def build_apt(a):
     n = len(a['imgs'])
     gal_btns = []
     for i, (name, cap) in enumerate(a['imgs'][:5]):
-        extra = f'<span class="all">Wszystkie zdjęcia ({n})</span>' if i == 0 else ''
+        extra = (f'<span class="all">Wszystkie zdjęcia ({n})</span>' + price_badge(a)) if i == 0 else ''
         sizes = '(max-width: 700px) 92vw, 620px' if i == 0 else '(max-width: 700px) 1px, 300px'
         gal_btns.append(f'<button data-i="{i}" aria-label="Otwórz zdjęcie: {e(cap)}">' + pic(name, a['title'] + ' ' + c['loc'] + ' – ' + cap, sizes, eager=(i == 0)) + f'{extra}</button>')
     thumbs = ''.join(f'<button data-i="{i}" aria-label="Otwórz zdjęcie: {e(cap)}">' + pic(name, cap, '(max-width: 700px) 45vw, 200px') + '</button>'

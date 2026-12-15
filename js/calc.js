@@ -8,6 +8,7 @@
   var MONTHS_G = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
   var WD = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
   var MAX_NIGHTS = 60, HORIZON_MONTHS = 18;
+  var MIN = Math.max(1, D.minNights || 1);
 
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('calcP'), days = $('calDays'), title = $('calTitle'), prev = $('calPrev'), next = $('calNext');
@@ -53,7 +54,7 @@
     for (var k = 1; k <= n; k++) {
       var s = y + '-' + pad(m + 1) + '-' + pad(k);
       var cls = [], dis = s < today || s > horizon;
-      var asDeparture = a && !d && s > a && nightsBetween(a, s) <= MAX_NIGHTS && free(a, s);
+      var asDeparture = a && !d && s > a && nightsBetween(a, s) >= MIN && nightsBetween(a, s) <= MAX_NIGHTS && free(a, s);
       if (busy[s]) { cls.push('d-busy'); if (!asDeparture) dis = true; }
       if (a && s === a) cls.push('d-sel', 'd-first');
       if (d && s === d) cls.push('d-sel', 'd-last');
@@ -70,7 +71,8 @@
   function update() {
     var p = +sel.value;
     var low = D.night.low[p - 1], high = D.night.high[p - 1];
-    from.innerHTML = 'Od <b>' + eur(Math.min(low, high)) + '</b> za noc za całe mieszkanie (' + p + ' ' + osoby(p) + ')';
+    from.innerHTML = 'Od <b>' + eur(Math.min(low, high)) + '</b> za noc za całe mieszkanie (' + p + ' ' + osoby(p) + ')' +
+      (MIN > 1 ? ', minimum ' + MIN + ' ' + noce(MIN) + ': od <b>' + eur(Math.min(low, high) * MIN) + '</b>' : '');
     if (a && d) {
       var n = nightsBetween(a, d), q = quote(a, d, p);
       res.hidden = false;
@@ -84,7 +86,7 @@
       err.hidden = true;
     } else {
       res.hidden = true; res.innerHTML = '';
-      hint.textContent = a ? 'Przyjazd: ' + short(a) + '. Teraz wybierz dzień wyjazdu.' : 'Wybierz dzień przyjazdu, a potem wyjazdu.';
+      hint.textContent = a ? 'Przyjazd: ' + short(a) + '. Teraz wybierz dzień wyjazdu' + (MIN > 1 ? ' (minimum ' + MIN + ' ' + noce(MIN) + ').' : '.') : 'Wybierz dzień przyjazdu, a potem wyjazdu' + (MIN > 1 ? ' (minimum ' + MIN + ' ' + noce(MIN) + ').' : '.');
     }
   }
 
@@ -135,6 +137,7 @@
     var s = b.getAttribute('data-d');
     if (a && !d && s > a) {
       if (!free(a, s)) { hint.textContent = 'W tym okresie są zajęte noce. Wybierz inne daty.'; return; }
+      if (nightsBetween(a, s) < MIN) { hint.textContent = 'Minimalny pobyt to ' + MIN + ' ' + noce(MIN) + '. Wybierz późniejszy dzień wyjazdu.'; return; }
       if (nightsBetween(a, s) > MAX_NIGHTS) { hint.textContent = 'Na pobyt dłuższy niż ' + MAX_NIGHTS + ' nocy napisz do nas: info@moyarooms.com.'; return; }
       d = s;
     } else {

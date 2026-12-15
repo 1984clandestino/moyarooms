@@ -67,6 +67,7 @@ $today = date('Y-m-d');
 if (!okdate($a) || !okdate($d) || $a < $today || $d <= $a) out(['ok' => false, 'error' => 'dates'], 400);
 $nights = (int)round((strtotime($d) - strtotime($a)) / 86400);
 if ($nights < 1 || $nights > MAX_NIGHTS) out(['ok' => false, 'error' => 'dates'], 400);
+if ($nights < max(1, (int)($pr['minNights'] ?? 1))) out(['ok' => false, 'error' => 'dates'], 400);
 if ($p < 1 || $p > (int)$pr['maxGuests']) out(['ok' => false, 'error' => 'persons'], 400);
 
 $name  = one_line((string)($_POST['name'] ?? ''), 120);

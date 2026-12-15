@@ -455,7 +455,7 @@
    ],
    [
     "Minimalny pobyt",
-    "5 nocy w okresie październik–maj."
+    "5 nocy przez cały rok."
    ],
    [
     "Zasady",
@@ -529,7 +529,45 @@
   "geo": [
    36.90841,
    15.14098
-  ]
+  ],
+  "pricing": {
+   "high": {
+    "from": "06-01",
+    "to": "09-30"
+   },
+   "night": {
+    "low": [
+     84,
+     84,
+     90,
+     90
+    ],
+    "high": [
+     104,
+     104,
+     110,
+     110
+    ]
+   },
+   "deposit": {
+    "low": [
+     14,
+     14,
+     20,
+     20
+    ],
+    "high": [
+     14,
+     14,
+     20,
+     20
+    ]
+   },
+   "maxGuests": 4,
+   "minNights": 5,
+   "taxIncluded": true,
+   "summary": "Całe mieszkanie 65 m² na parterze: sypialnia, duża kuchnia z jadalnią i łóżkiem, łazienka i taras · do 4 osób · minimum 5 nocy"
+  }
  },
  {
   "id": "seba2",
