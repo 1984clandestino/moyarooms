@@ -175,6 +175,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
     robots = '<meta name="robots" content="noindex">\n' if noindex else ''
     if path == '/':
         robots += '<meta name="msvalidate.01" content="40F7A22BC76E47A71779A32458E7E861">\n'  # Bing Webmaster Tools
+        robots += '<meta name="ahrefs-site-verification" content="ce244821c7825526c7ce4cfe46c94eb0c7ee6f9cc3631f514cbdc3afacaf38ab">\n'  # Ahrefs
     car = car or HOME_CAR
     carband = f'''<section class="band carband">
 <div class="wrap">
