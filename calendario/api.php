@@ -8,6 +8,7 @@
  * POST set (o,k | mk)           chiudi / riapri notti; mk anche prenotazioni Moya
  * POST import (o,k | mk)        link iCal di Booking/Airbnb da leggere
  * GET  ics (a,t)                calendario da importare su Booking/Airbnb
+ * GET  busy (a)                 notti occupate (per il calcolatore sulle pagine degli appartamenti)
  * GET  admin_list (mk)          elenco proprietari
  * POST admin_new (mk)           nuovo proprietario (appartamenti uno per riga, «id | Nome» facoltativo)
  * mk = chiave di Moya Rooms (la stessa del foglio «Proprietari case vacanze»): qui solo la sua impronta.
@@ -213,6 +214,25 @@ if ($action === 'ics') {
     header('Content-Disposition: inline; filename="moyarooms-' . $a['id'] . '.ics"');
     echo implode("\r\n", $L) . "\r\n";
     exit;
+}
+
+// date occupate per il calcolatore pubblico: solo intervalli [inizio, fine esclusa), nessun dato del proprietario
+if ($action === 'busy') {
+    $id = (string)($_GET['a'] ?? '');
+    $a = okid($id) ? jread(apath($id)) : null;
+    if (!$a) out(['ok' => true, 'busy' => [], 'today' => date('Y-m-d')]);
+    if (refresh_import($a)) jwrite(apath($id), $a);
+    $from = date('Y-m-d');
+    $r = array_merge(ranges($a['closed'] ?? []), array_map(fn($b) => [$b['from'], $b['to']], $a['moya'] ?? []), $a['ext'] ?? []);
+    $r = array_values(array_filter($r, fn($x) => $x[1] > $from));
+    usort($r, fn($x, $y) => strcmp($x[0], $y[0]));
+    $m = [];
+    foreach ($r as $x) {
+        if ($m && $x[0] <= $m[count($m) - 1][1]) { if ($x[1] > $m[count($m) - 1][1]) $m[count($m) - 1][1] = $x[1]; }
+        else $m[] = $x;
+    }
+    header('Cache-Control: public, max-age=300');
+    out(['ok' => true, 'busy' => $m, 'today' => date('Y-m-d')]);
 }
 
 if ($action === 'admin_list') {

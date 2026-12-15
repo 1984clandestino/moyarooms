@@ -115,7 +115,44 @@
    37.52003,
    15.11012
   ],
-  "cover": "adriana-09"
+  "cover": "adriana-09",
+  "pricing": {
+   "high": {
+    "from": "06-01",
+    "to": "08-31"
+   },
+   "night": {
+    "low": [
+     60,
+     92,
+     104,
+     121
+    ],
+    "high": [
+     66,
+     101,
+     114,
+     133
+    ]
+   },
+   "deposit": {
+    "low": [
+     20,
+     17,
+     19,
+     31
+    ],
+    "high": [
+     16,
+     21,
+     24,
+     33
+    ]
+   },
+   "maxGuests": 4,
+   "minNights": 1,
+   "summary": "Całe mieszkanie: 1 sypialnia + salon z rozkładaną sofą (to nie są dwie sypialnie) · 1 łazienka · kuchnia · Wi-Fi · do 4 osób"
+  }
  },
  {
   "id": "peppe",

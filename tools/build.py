@@ -496,6 +496,35 @@ def build_city(c):
 
 
 # ---------- appartamento ----------
+def calc_box(a, wa_t):
+    """Calcolatore prezzi + date libere (dal calendario del proprietario)."""
+    pr = a['pricing']
+    data = {'apt': a['id'], 'title': f"{a['title']} {CITY[a['citySlug']]['loc']}", 'wa': WA, 'high': pr['high'],
+            'night': pr['night'], 'deposit': pr['deposit'], 'maxGuests': pr['maxGuests'], 'minNights': pr.get('minNights', 1)}
+    js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    opts = ''.join(f'<option value="{i}"{" selected" if i == min(2, pr["maxGuests"]) else ""}>{i} {"osoba" if i == 1 else ("osoby" if i < 5 else "osób")}</option>'
+                   for i in range(1, pr['maxGuests'] + 1))
+    return f'''<aside class="box calc" id="calc" aria-label="Cena i dostępność">
+<h2>Cena i dostępność</h2>
+<p class="calc-plan">{e(pr['summary'])}</p>
+<label class="calc-row">Liczba osób <select id="calcP">{opts}</select></label>
+<p class="calc-from" id="calcFrom"></p>
+<div class="cal-head"><button type="button" id="calPrev" aria-label="Poprzedni miesiąc">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Następny miesiąc">›</button></div>
+<div class="cal-grid" id="calWd"></div>
+<div class="cal-grid" id="calDays"></div>
+<p class="calc-legend"><i class="lg-busy"></i> zajęte <i class="lg-sel"></i> Twój pobyt</p>
+<p class="calc-hint" id="calcHint">Wybierz dzień przyjazdu, a potem wyjazdu.</p>
+<div id="calcRes" hidden></div>
+<a class="btn main" id="calcWa" href="{e(wa(wa_t))}">Zapytaj o termin na WhatsApp</a>
+<a class="btn" href="mailto:{MAIL}?subject={urllib.parse.quote(a['title'] + ' ' + CITY[a['citySlug']]['loc'])}">Napisz e-mail</a>
+<p class="calc-note">Cena i dostępność do potwierdzenia: sprawdzamy je u właściciela i potwierdzamy na WhatsApp. Zadatek płacisz dopiero po potwierdzeniu (Revolut lub przelew). Nie podlega zwrotowi, ale w razie rezygnacji możesz go wykorzystać w ciągu 12 miesięcy na inny apartament Moya Rooms lub wynajem auta w Moya Travel.</p>
+{'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
+<script type="application/json" id="calcData">{js}</script>
+<script src="/js/calc.js?v=2" defer></script>
+</aside>
+'''
+
+
 def build_apt(a):
     c = CITY[a['citySlug']]
     u = url_of(a)
@@ -525,11 +554,18 @@ def build_apt(a):
     others = [o for o in APTS if o['id'] != a['id'] and o['citySlug'] == a['citySlug']]
     others += [o for o in APTS if o['citySlug'] != a['citySlug']]
     others = others[:3]
+    side = calc_box(a, wa_t) if a.get('pricing') else f'''<aside class="box" aria-label="Rezerwacja">
+<h2>Zapytaj o termin</h2>
+<p>Napisz, kiedy przyjeżdżasz i ile was jest. Odpowiadamy po polsku i wysyłamy cenę za Twój termin.</p>
+<a class="btn main" href="{e(wa(wa_t))}">Napisz na WhatsApp</a>
+<a class="btn" href="mailto:{MAIL}?subject={urllib.parse.quote(a['title'] + ' ' + c['loc'])}">Napisz e-mail</a>
+{'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
+</aside>'''
     body = f'''<section class="band phead">
 <div class="wrap">
 {cr}
 <h1>{e(a['h1'])}</h1>
-<p class="sub">{e(a['name'])} · {e(a['where'])}</p>
+<p class="sub">{e(a['name'])} · {e(a['where'])}</p>{'<p class="calc-jump"><a href="#calc">Sprawdź cenę i wolne terminy</a></p>' if a.get('pricing') else ''}
 <div class="gal">{''.join(gal_btns)}</div>
 </div>
 </section>
@@ -546,13 +582,7 @@ def build_apt(a):
 <h2>Wszystkie zdjęcia</h2>
 <div class="thumbs">{thumbs}</div>
 </div>
-<aside class="box" aria-label="Rezerwacja">
-<h2>Zapytaj o termin</h2>
-<p>Napisz, kiedy przyjeżdżasz i ile was jest. Odpowiadamy po polsku i wysyłamy cenę za Twój termin.</p>
-<a class="btn main" href="{e(wa(wa_t))}">Napisz na WhatsApp</a>
-<a class="btn" href="mailto:{MAIL}?subject={urllib.parse.quote(a['title'] + ' ' + c['loc'])}">Napisz e-mail</a>
-{'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
-</aside>
+{side}
 </div>
 </section>
 

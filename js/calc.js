@@ -1,0 +1,127 @@
+/* Kalkulator ceny + wolne terminy (Moya Rooms). Dane: #calcData, zajęte noce: /calendario/api.php?action=busy */
+(function () {
+  var box = document.getElementById('calc');
+  var dataEl = document.getElementById('calcData');
+  if (!box || !dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var MONTHS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+  var MONTHS_G = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  var WD = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
+  var MAX_NIGHTS = 60, HORIZON_MONTHS = 18;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = $('calcP'), days = $('calDays'), title = $('calTitle'), prev = $('calPrev'), next = $('calNext');
+  var hint = $('calcHint'), res = $('calcRes'), waBtn = $('calcWa'), from = $('calcFrom');
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
+  function nightsBetween(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
+  function pl(d) { var x = parse(d); return x.getDate() + ' ' + MONTHS_G[x.getMonth()] + ' ' + x.getFullYear(); }
+  function short(d) { var x = parse(d); return pad(x.getDate()) + '.' + pad(x.getMonth() + 1) + '.' + x.getFullYear(); }
+  function eur(n) { return n.toLocaleString('pl-PL') + ' €'; }
+  function noce(n) { return n === 1 ? 'noc' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'noce' : 'nocy'); }
+  function osoby(n) { return n === 1 ? 'osoba' : (n < 5 ? 'osoby' : 'osób'); }
+  function season(s) { var md = s.slice(5); return md >= D.high.from && md <= D.high.to ? 'high' : 'low'; }
+
+  var today = iso(new Date());
+  var busy = {};
+  var a = null, d = null;
+  var view = parse(today); view.setDate(1);
+  var first = new Date(view), last = new Date(view); last.setMonth(last.getMonth() + HORIZON_MONTHS);
+  var horizon = iso(last);
+
+  function free(a0, d0) { for (var s = a0; s < d0; s = addDays(s, 1)) if (busy[s]) return false; return true; }
+
+  function quote(a0, d0, p) {
+    var total = 0, dep = 0;
+    for (var s = a0; s < d0; s = addDays(s, 1)) { var k = season(s); total += D.night[k][p - 1]; dep += D.deposit[k][p - 1]; }
+    return { total: total, dep: dep, rest: total - dep };
+  }
+
+  function render() {
+    title.textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+    prev.disabled = view <= first;
+    next.disabled = view >= last;
+    var y = view.getFullYear(), m = view.getMonth();
+    var lead = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+    var html = '';
+    for (var i = 0; i < lead; i++) html += '<span></span>';
+    for (var k = 1; k <= n; k++) {
+      var s = y + '-' + pad(m + 1) + '-' + pad(k);
+      var cls = [], dis = s < today || s > horizon;
+      var asDeparture = a && !d && s > a && nightsBetween(a, s) <= MAX_NIGHTS && free(a, s);
+      if (busy[s]) { cls.push('d-busy'); if (!asDeparture) dis = true; }
+      if (a && s === a) cls.push('d-sel', 'd-first');
+      if (d && s === d) cls.push('d-sel', 'd-last');
+      if (a && d && s > a && s < d) cls.push('d-in');
+      if (asDeparture) cls.push('d-can');
+      if (s === today) cls.push('d-today');
+      var label = pl(s) + (busy[s] ? ', zajęte' : '');
+      html += '<button type="button" data-d="' + s + '" class="' + cls.join(' ') + '"' + (dis ? ' disabled' : '') + ' aria-label="' + label + '"' +
+        (cls.indexOf('d-sel') >= 0 ? ' aria-pressed="true"' : '') + '>' + k + '</button>';
+    }
+    days.innerHTML = html;
+  }
+
+  function update() {
+    var p = +sel.value;
+    var low = D.night.low[p - 1], high = D.night.high[p - 1];
+    from.innerHTML = 'Od <b>' + eur(Math.min(low, high)) + '</b> za noc za całe mieszkanie (' + p + ' ' + osoby(p) + ')';
+    var msg;
+    if (a && d) {
+      var n = nightsBetween(a, d), q = quote(a, d, p);
+      res.hidden = false;
+      res.innerHTML = '<p class="calc-when"><b>' + n + ' ' + noce(n) + '</b>, ' + short(a) + ' – ' + short(d) + ', ' + p + ' ' + osoby(p) + '</p>' +
+        '<dl class="calc-sum">' +
+        '<div><dt>Cena za pobyt</dt><dd>' + eur(q.total) + '</dd></div>' +
+        '<div><dt>Zadatek przy rezerwacji</dt><dd>' + eur(q.dep) + '</dd></div>' +
+        '<div><dt>Reszta płatna na miejscu, przy przyjeździe</dt><dd>' + eur(q.rest) + '</dd></div>' +
+        '</dl><p class="calc-tbc">Cena i dostępność do potwierdzenia.</p>';
+      hint.textContent = 'Zmień daty, klikając nowy dzień przyjazdu.';
+      msg = 'Dzień dobry! Pytam o ' + D.title + ': przyjazd ' + short(a) + ', wyjazd ' + short(d) + ' (' + n + ' ' + noce(n) + '), ' + p + ' ' + osoby(p) +
+        '. Kalkulator na stronie pokazuje ' + eur(q.total) + '. Czy termin jest wolny? ' + location.origin + location.pathname;
+      waBtn.textContent = 'Zapytaj o ten termin na WhatsApp';
+    } else {
+      res.hidden = true; res.innerHTML = '';
+      hint.textContent = a ? 'Przyjazd: ' + short(a) + '. Teraz wybierz dzień wyjazdu.' : 'Wybierz dzień przyjazdu, a potem wyjazdu.';
+      msg = 'Dzień dobry! Pytam o ' + D.title + (a ? ', przyjazd ' + short(a) : '') + ', ' + p + ' ' + osoby(p) + '. ' + location.origin + location.pathname;
+      waBtn.textContent = 'Zapytaj o termin na WhatsApp';
+    }
+    waBtn.href = 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(msg);
+  }
+
+  days.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-d]');
+    if (!b || b.disabled) return;
+    var s = b.getAttribute('data-d');
+    if (a && !d && s > a) {
+      if (!free(a, s)) { hint.textContent = 'W tym okresie są zajęte noce. Wybierz inne daty.'; return; }
+      if (nightsBetween(a, s) > MAX_NIGHTS) { hint.textContent = 'Na pobyt dłuższy niż ' + MAX_NIGHTS + ' nocy napisz do nas na WhatsApp.'; return; }
+      d = s;
+    } else {
+      if (busy[s]) { hint.textContent = 'Ta noc jest zajęta. Wybierz inny dzień przyjazdu.'; return; }
+      a = s; d = null;
+    }
+    render(); update();
+    if (d) res.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  prev.addEventListener('click', function () { view.setMonth(view.getMonth() - 1); render(); });
+  next.addEventListener('click', function () { view.setMonth(view.getMonth() + 1); render(); });
+  sel.addEventListener('change', update);
+
+  $('calWd').innerHTML = WD.map(function (w) { return '<span>' + w + '</span>'; }).join('');
+  render(); update();
+
+  fetch('/calendario/api.php?action=busy&a=' + encodeURIComponent(D.apt), { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.ok) return;
+      if (j.today && j.today > today) { today = j.today; }
+      (j.busy || []).forEach(function (r) { for (var s = r[0]; s < r[1]; s = addDays(s, 1)) busy[s] = 1; });
+      if (a && (busy[a] || (d && !free(a, d)))) { a = null; d = null; }
+      render(); update();
+    })
+    .catch(function () {});
+})();
