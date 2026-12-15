@@ -281,7 +281,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .gal .pbadge{left:12px;top:12px}
 .gal .pbadge b{font-size:24px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moya Rooms", "item": "https://moyarooms.com/"}, {"@type": "ListItem", "position": 2, "name": "Katania", "item": "https://moyarooms.com/katania/"}, {"@type": "ListItem", "position": 3, "name": "Apartament przy morzu"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Apartment", "@id": "https://moyarooms.com/katania/apartament-przy-morzu/#apartament", "name": "Apartament przy morzu w Katanii", "description": "Całe mieszkanie z niezależnym wejściem w sercu rybackiej osady San Giovanni Li Cuti – kilka metrów od małego portu i czarnej plaży, blisko centrum Katanii.", "url": "https://moyarooms.com/katania/apartament-przy-morzu/", "image": ["https://moyarooms.com/img/adriana-01b.jpg", "https://moyarooms.com/img/adriana-02.jpg", "https://moyarooms.com/img/adriana-03.jpg", "https://moyarooms.com/img/adriana-04.jpg", "https://moyarooms.com/img/adriana-05.jpg"], "address": {"@type": "PostalAddress", "streetAddress": "via San Giovanni Li Cuti", "addressLocality": "Catania", "addressRegion": "Sicilia", "addressCountry": "IT"}, "geo": {"@type": "GeoCoordinates", "latitude": 37.52003, "longitude": 15.11012}, "occupancy": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "szybkie Wi-Fi (50 Mb/s)", "value": true}, {"@type": "LocationFeatureSpecification", "name": "klimatyzacja w sypialni", "value": true}, {"@type": "LocationFeatureSpecification", "name": "wentylatory", "value": true}, {"@type": "LocationFeatureSpecification", "name": "moskitiery", "value": true}, {"@type": "LocationFeatureSpecification", "name": "grzejnik gazowy", "value": true}, {"@type": "LocationFeatureSpecification", "name": "kuchnia z jadalnią i pełnym wyposażeniem", "value": true}, {"@type": "LocationFeatureSpecification", "name": "piekarnik", "value": true}, {"@type": "LocationFeatureSpecification", "name": "mikrofalówka", "value": true}, {"@type": "LocationFeatureSpecification", "name": "ekspres do kawy", "value": true}, {"@type": "LocationFeatureSpecification", "name": "pralka", "value": true}, {"@type": "LocationFeatureSpecification", "name": "suszarka do włosów", "value": true}, {"@type": "LocationFeatureSpecification", "name": "ręczniki", "value": true}, {"@type": "LocationFeatureSpecification", "name": "pościel", "value": true}, {"@type": "LocationFeatureSpecification", "name": "koce", "value": true}, {"@type": "LocationFeatureSpecification", "name": "dziedziniec ze stolikiem", "value": true}, {"@type": "LocationFeatureSpecification", "name": "taras", "value": true}, {"@type": "LocationFeatureSpecification", "name": "ogród", "value": true}, {"@type": "LocationFeatureSpecification", "name": "grill", "value": true}, {"@type": "LocationFeatureSpecification", "name": "lodówka", "value": true}, {"@type": "LocationFeatureSpecification", "name": "telewizor", "value": true}, {"@type": "LocationFeatureSpecification", "name": "łazienka z prysznicem i bidetem", "value": true}, {"@type": "LocationFeatureSpecification", "name": "pianino w salonie", "value": true}, {"@type": "LocationFeatureSpecification", "name": "niezależne wejście", "value": true}], "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": "IT087015C2GIH6N5EO"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moya Rooms", "item": "https://moyarooms.com/"}, {"@type": "ListItem", "position": 2, "name": "Katania", "item": "https://moyarooms.com/katania/"}, {"@type": "ListItem", "position": 3, "name": "Apartament przy morzu"}]}]}</script>
 </head>
 <body>
 
@@ -297,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </nav>
 </header>
 
-<main id="top">
+<main id="top" data-apt="adriana" data-apt-name="App. Adriana" data-city="Katania">
 <section class="band phead">
 <div class="wrap">
 <nav class="crumbs" aria-label="Jesteś tutaj"><a href="/">Moya Rooms</a><span aria-hidden="true">›</span><a href="/katania/">Katania</a><span aria-hidden="true">›</span><span aria-current="page">Apartament przy morzu</span></nav>
@@ -354,7 +354,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 <p class="cin">CIN: IT087015C2GIH6N5EO</p>
 <script type="application/json" id="calcData">{"apt": "adriana", "high": {"from": "06-01", "to": "08-31"}, "night": {"low": [60, 92, 104, 121], "high": [66, 101, 114, 133]}, "deposit": {"low": [20, 17, 19, 31], "high": [16, 21, 24, 33]}, "maxGuests": 4, "minNights": 1, "tax": true}</script>
-<script src="/js/calc.js?v=7" defer></script>
+<script src="/js/calc.js?v=8" defer></script>
 </aside>
 
 </div>
@@ -412,7 +412,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer class="band" style="padding-block:28px">
 <div class="wrap">
 <div><strong style="color:var(--brown)">Moya Rooms</strong> · MOYA RENT S.R.L.S. · P.IVA 03375650805 · Via Trapezzoli Sud 73, 89134 Reggio Calabria · tel. +39 344 650 1947</div>
-<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · © <span id="y">2026</span></div>
+<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · <a href="#" data-cookies>Ustawienia cookies</a> · © <span id="y">2026</span></div>
 </div>
 </footer>
 
@@ -424,6 +424,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="cap" id="lbC"></div>
 </div>
 <script>window.GAL={"name": "Apartament przy morzu", "imgs": [["/img/adriana-01b.jpg", "Wejście do budynku"], ["/img/adriana-02.jpg", "Salon"], ["/img/adriana-03.jpg", "Kuchnia z jadalnią"], ["/img/adriana-04.jpg", "Sypialnia"], ["/img/adriana-05.jpg", "Sypialnia z łóżeczkiem dla dziecka"], ["/img/adriana-06.jpg", "Łazienka"], ["/img/adriana-07.jpg", "Patio"], ["/img/adriana-08.jpg", "Korytarz"], ["/img/adriana-09.jpg", "Morze w San Giovanni Li Cuti"], ["/img/adriana-10.jpg", "Zachód słońca nad zatoczką"]]};</script>
+<script src="/js/mr.js?v=1" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>

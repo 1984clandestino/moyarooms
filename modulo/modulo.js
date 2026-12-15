@@ -217,6 +217,7 @@
       progress(100, '');
       try { localStorage.removeItem(KEY); } catch (e) {}
       $('#formView').hidden = true; $('#doneView').hidden = false;
+      if (window.mrEvent) window.mrEvent('owner_form', { form_lang: lang });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
       $('#prog').hidden = true;

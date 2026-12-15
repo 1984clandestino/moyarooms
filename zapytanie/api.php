@@ -3,7 +3,7 @@
  * Moya Rooms – zapytanie o pobyt z kalkulatora na stronie apartamentu.
  * Sprawdza dane, liczy cenę na serwerze (z data/apartamenty.json), wysyła e-mail na info@moyarooms.com
  * (Reply-To = klient) i zapisuje kopię w _zapytania/ (niedostępne z sieci).
- * POST: apt, a (przyjazd RRRR-MM-DD), d (wyjazd), p (osoby), name, email, phone, kids, crib, eta, msg, t0, website (pułapka na boty)
+ * POST: apt, a (przyjazd RRRR-MM-DD), d (wyjazd), p (osoby), name, email, phone, kids, crib, eta, msg, t0, src (źródło wizyty, JSON), website (pułapka na boty)
  */
 declare(strict_types=1);
 date_default_timezone_set('Europe/Rome');
@@ -36,6 +36,27 @@ function okdate(string $s): bool {
 }
 function addday(string $d, int $n): string { return date('Y-m-d', strtotime($d . ' ' . ($n >= 0 ? '+' : '') . $n . ' day')); }
 function it(string $d): string { return date('d/m/Y', strtotime($d)); }
+
+/* źródło wizyty (z js/mr.js, sessionStorage) → opis po włosku do e-maila */
+function provenienza(array $s): array {
+    $g = fn($k, $n = 80) => one_line((string)($s[$k] ?? ''), $n);
+    $ref = strtolower($g('ref', 100)); $us = $g('us'); $um = $g('um'); $uc = $g('uc'); $ck = $g('ck', 10); $land = $g('land', 120);
+    if ($us !== '') $lab = 'Campagna/link tracciato: ' . $us . ($um !== '' ? ' / ' . $um : '') . ($uc !== '' ? ' / ' . $uc : '');
+    elseif ($ck === 'gclid') $lab = 'Google Ads (annuncio)';
+    elseif ($ck === 'msclkid') $lab = 'Microsoft Ads / Bing (annuncio)';
+    elseif ($ck === 'fbclid') $lab = 'Facebook / Instagram (link da post, gruppo o annuncio)';
+    elseif ($ref === '') $lab = 'Diretto o sconosciuto (indirizzo digitato, link salvato, link da WhatsApp/email/app)';
+    else {
+        $map = ['mail.google.com' => 'Gmail (email)', 'android.gm' => 'Gmail (email)', 'gemini.google.' => 'Gemini (AI)', 'google.' => 'Google (ricerca)', 'bing.com' => 'Bing (ricerca)', 'duckduckgo.com' => 'DuckDuckGo (ricerca)',
+                'yahoo.' => 'Yahoo (ricerca)', 'chatgpt.com' => 'ChatGPT (AI)', 'openai.com' => 'ChatGPT (AI)', 'perplexity.ai' => 'Perplexity (AI)',
+                'copilot.microsoft.com' => 'Copilot (AI)', 'claude.ai' => 'Claude (AI)', 'instagram.com' => 'Instagram', 'facebook.com' => 'Facebook',
+                'fb.com' => 'Facebook', 'messenger.com' => 'Messenger', 'whatsapp.' => 'WhatsApp', 'moyatravel.com' => 'Sito Moya Travel',
+                'booking.com' => 'Booking', 'tiktok.com' => 'TikTok', 'youtube.com' => 'YouTube'];
+        $lab = 'Sito esterno: ' . $ref;
+        foreach ($map as $k => $v) if (str_contains($ref, $k)) { $lab = $v . ' (' . $ref . ')'; break; }
+    }
+    return ['label' => $lab, 'land' => $land, 'raw' => ['ref' => $ref, 'us' => $us, 'um' => $um, 'uc' => $uc, 'ck' => $ck, 'land' => $land]];
+}
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(['ok' => false, 'error' => 'method'], 405);
 if (!is_dir($STORE)) @mkdir($STORE, 0750, true);
@@ -77,6 +98,8 @@ $kids  = one_line((string)($_POST['kids'] ?? ''), 120);
 $eta   = one_line((string)($_POST['eta'] ?? ''), 60);
 $crib  = !empty($_POST['crib']);
 $msg   = clean((string)($_POST['msg'] ?? ''), 2000);
+$srcIn = json_decode(substr((string)($_POST['src'] ?? ''), 0, 1000), true);
+$src   = provenienza(is_array($srcIn) ? $srcIn : []);
 if (mb_strlen($name) < 2) out(['ok' => false, 'error' => 'name'], 400);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(['ok' => false, 'error' => 'email'], 400);
 if ($phone !== '' && !preg_match('/^[0-9 +()\-\/.]{6,40}$/', $phone)) out(['ok' => false, 'error' => 'phone'], 400);
@@ -134,6 +157,9 @@ $L[] = 'E-mail: ' . $email . '  (rispondendo a questa email scrivi direttamente 
 $L[] = 'Telefono: ' . ($phone !== '' ? $phone : '—');
 $L[] = 'Messaggio: ' . ($msg !== '' ? "\n" . $msg : '—');
 $L[] = '';
+$L[] = 'Provenienza: ' . $src['label'];
+if ($src['land'] !== '') $L[] = 'Prima pagina vista: ' . SITE . $src['land'];
+$L[] = '';
 $L[] = 'Inviata il ' . date('d/m/Y') . ' alle ' . date('H:i');
 
 $subject = 'Richiesta: ' . ($apt['name'] ?? $id) . ' · ' . date('d/m', strtotime($a)) . '–' . it($d) . ' · ' . $p . ' pers. · ' . $name;
@@ -148,7 +174,7 @@ if (!$sent) $sent = @mail(TO_EMAIL, $subj, $body, implode("\r\n", $h));
 
 // kopia (także gdy e-mail się nie wyśle)
 $rec = ['at' => date('c'), 'apt' => $id, 'a' => $a, 'd' => $d, 'p' => $p, 'nights' => $nights, 'total' => $total, 'dep' => $dep, 'rest' => $rest,
-        'clash' => $clash, 'name' => $name, 'email' => $email, 'phone' => $phone, 'kids' => $kids, 'crib' => $crib, 'eta' => $eta, 'msg' => $msg, 'sent' => (bool)$sent];
+        'clash' => $clash, 'name' => $name, 'email' => $email, 'phone' => $phone, 'kids' => $kids, 'crib' => $crib, 'eta' => $eta, 'msg' => $msg, 'src' => $src['label'], 'src_raw' => $src['raw'], 'sent' => (bool)$sent];
 @file_put_contents($STORE . '/zapytania.jsonl', json_encode($rec, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 $rate[] = [$iph, $now];
 @file_put_contents($rf, json_encode(array_values($rate)), LOCK_EX);

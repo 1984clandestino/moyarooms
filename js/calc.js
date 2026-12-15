@@ -84,11 +84,16 @@
         '</dl><p class="calc-tbc">Cena i dostępność do potwierdzenia.</p>';
       hint.textContent = 'Zmień daty, klikając nowy dzień przyjazdu.';
       err.hidden = true;
+      var key = a + '|' + d + '|' + p;
+      if (key !== lastCalc) { lastCalc = key; track('calc_price', { apt: D.apt, nights: n, persons: p, value: q.total, currency: 'EUR' }); }
     } else {
       res.hidden = true; res.innerHTML = '';
       hint.textContent = a ? 'Przyjazd: ' + short(a) + '. Teraz wybierz dzień wyjazdu' + (MIN > 1 ? ' (minimum ' + MIN + ' ' + noce(MIN) + ').' : '.') : 'Wybierz dzień przyjazdu, a potem wyjazdu' + (MIN > 1 ? ' (minimum ' + MIN + ' ' + noce(MIN) + ').' : '.');
     }
   }
+
+  var lastCalc = '';
+  function track(name, p) { if (window.mrEvent) window.mrEvent(name, p); }
 
   function showErr(t, el) { err.textContent = t; err.hidden = false; if (el) el.focus(); }
   var ERR = { dates: 'Te daty nie są już dostępne do wyboru. Wybierz je ponownie w kalendarzu.', persons: 'Sprawdź liczbę osób.',
@@ -105,12 +110,14 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return showErr(ERR.email, f.email);
     var fd = new FormData(form);
     fd.append('apt', D.apt); fd.append('a', a); fd.append('d', d); fd.append('p', sel.value); fd.append('t0', String(t0));
+    try { fd.append('src', JSON.stringify(window.mrSource ? window.mrSource() : {})); } catch (x) {}
     send.disabled = true; send.textContent = 'Wysyłanie…';
     fetch('/zapytanie/api.php', { method: 'POST', body: fd, credentials: 'omit' })
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'mail' }; }); })
       .then(function (j) {
         if (j && j.ok) {
           var n = nightsBetween(a, d), p = +sel.value;
+          track('generate_lead', { apt: D.apt, nights: n, persons: p, value: j.dep || 0, currency: 'EUR', total: j.total || 0 });
           form.hidden = true;
           okBox.hidden = false;
           okBox.innerHTML = '<h3>Dziękujemy, zapytanie wysłane</h3><p>' + n + ' ' + noce(n) + ', ' + short(a) + ' – ' + short(d) + ', ' + p + ' ' + osoby(p) +

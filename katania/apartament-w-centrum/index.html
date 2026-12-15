@@ -281,7 +281,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .gal .pbadge{left:12px;top:12px}
 .gal .pbadge b{font-size:24px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moya Rooms", "item": "https://moyarooms.com/"}, {"@type": "ListItem", "position": 2, "name": "Katania", "item": "https://moyarooms.com/katania/"}, {"@type": "ListItem", "position": 3, "name": "Apartament w centrum"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Apartment", "@id": "https://moyarooms.com/katania/apartament-w-centrum/#apartament", "name": "Apartament w centrum Katanii", "description": "Duże mieszkanie w zabytkowej kamienicy w centrum Katanii, przy zamku Castello Ursino, kilka minut pieszo od Piazza Duomo. Do wyboru dwa pokoje trzyosobowe z balkonami, studio z kuchnią albo całe mieszkanie dla grupy. Pod domem lokale i street food.", "url": "https://moyarooms.com/katania/apartament-w-centrum/", "image": ["https://moyarooms.com/img/peppe-05.jpg", "https://moyarooms.com/img/peppe-04.jpg", "https://moyarooms.com/img/peppe-02.jpg", "https://moyarooms.com/img/peppe-03.jpg", "https://moyarooms.com/img/peppe-06.jpg"], "address": {"@type": "PostalAddress", "streetAddress": "via Riccardo da Lentini", "addressLocality": "Catania", "addressRegion": "Sicilia", "addressCountry": "IT"}, "geo": {"@type": "GeoCoordinates", "latitude": 37.50004, "longitude": 15.08373}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "klimatyzacja", "value": true}, {"@type": "LocationFeatureSpecification", "name": "ogrzewanie", "value": true}, {"@type": "LocationFeatureSpecification", "name": "balkon w każdym pokoju", "value": true}, {"@type": "LocationFeatureSpecification", "name": "prywatne łazienki z prysznicem i bidetem", "value": true}, {"@type": "LocationFeatureSpecification", "name": "ręczniki i pościel", "value": true}, {"@type": "LocationFeatureSpecification", "name": "suszarka do włosów", "value": true}, {"@type": "LocationFeatureSpecification", "name": "szafa", "value": true}, {"@type": "LocationFeatureSpecification", "name": "kącik wypoczynkowy", "value": true}, {"@type": "LocationFeatureSpecification", "name": "biurko", "value": true}, {"@type": "LocationFeatureSpecification", "name": "lodówka", "value": true}, {"@type": "LocationFeatureSpecification", "name": "mikrofalówka", "value": true}, {"@type": "LocationFeatureSpecification", "name": "czajnik", "value": true}, {"@type": "LocationFeatureSpecification", "name": "ekspres do kawy", "value": true}, {"@type": "LocationFeatureSpecification", "name": "toster", "value": true}, {"@type": "LocationFeatureSpecification", "name": "minibar", "value": true}, {"@type": "LocationFeatureSpecification", "name": "suszarka na pranie", "value": true}, {"@type": "LocationFeatureSpecification", "name": "salon z jadalnią tylko dla gości", "value": true}, {"@type": "LocationFeatureSpecification", "name": "taras", "value": true}], "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": "IT087015C2TU2PDBYJ"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moya Rooms", "item": "https://moyarooms.com/"}, {"@type": "ListItem", "position": 2, "name": "Katania", "item": "https://moyarooms.com/katania/"}, {"@type": "ListItem", "position": 3, "name": "Apartament w centrum"}]}]}</script>
 </head>
 <body>
 
@@ -297,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </nav>
 </header>
 
-<main id="top">
+<main id="top" data-apt="peppe" data-apt-name="App. Peppe" data-city="Katania">
 <section class="band phead">
 <div class="wrap">
 <nav class="crumbs" aria-label="Jesteś tutaj"><a href="/">Moya Rooms</a><span aria-hidden="true">›</span><a href="/katania/">Katania</a><span aria-hidden="true">›</span><span aria-current="page">Apartament w centrum</span></nav>
@@ -387,7 +387,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer class="band" style="padding-block:28px">
 <div class="wrap">
 <div><strong style="color:var(--brown)">Moya Rooms</strong> · MOYA RENT S.R.L.S. · P.IVA 03375650805 · Via Trapezzoli Sud 73, 89134 Reggio Calabria · tel. +39 344 650 1947</div>
-<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · © <span id="y">2026</span></div>
+<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · <a href="#" data-cookies>Ustawienia cookies</a> · © <span id="y">2026</span></div>
 </div>
 </footer>
 
@@ -399,6 +399,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="cap" id="lbC"></div>
 </div>
 <script>window.GAL={"name": "Apartament w centrum", "imgs": [["/img/peppe-05.jpg", "Pokój z balkonem"], ["/img/peppe-04.jpg", "Pokój z balkonem"], ["/img/peppe-02.jpg", "Pokój trzyosobowy"], ["/img/peppe-03.jpg", "Pokój trzyosobowy"], ["/img/peppe-06.jpg", "Salon z jadalnią dla gości"], ["/img/peppe-07.jpg", "Salon dla gości"], ["/img/peppe-08.jpg", "Kącik kawowy"], ["/img/peppe-09.jpg", "Prywatna łazienka"], ["/img/peppe-10.jpg", "Łazienka"], ["/img/peppe-01.jpg", "Taras z widokiem na stare miasto"], ["/img/peppe-12.jpg", "Widok na uliczkę starego miasta"], ["/img/peppe-11.jpg", "Zabytkowa brama kamienicy"]]};</script>
+<script src="/js/mr.js?v=1" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>

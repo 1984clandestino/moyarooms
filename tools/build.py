@@ -112,6 +112,35 @@ def inline_css():
         _CSS = css
     return _CSS
 url_of = lambda a: f"/{a['citySlug']}/{a['slug']}/"
+
+# Dane strukturalne (schema.org)
+IT_CITY = {'katania': 'Catania'}
+IT_REGION = {'Sycylia': 'Sicilia', 'Kalabria': 'Calabria', 'Apulia': 'Puglia'}
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Moya Rooms", "legalName": "MOYA RENT S.R.L.S.",
+       "url": SITE + "/", "logo": SITE + "/img/logo-mark.png", "email": MAIL, "vatID": "IT03375650805",
+       "address": {"@type": "PostalAddress", "streetAddress": "Via Trapezzoli Sud 73", "postalCode": "89134",
+                   "addressLocality": "Reggio Calabria", "addressCountry": "IT"},
+       "knowsLanguage": ["pl", "it"]}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Moya Rooms", "inLanguage": "pl",
+           "publisher": {"@id": SITE + "/#org"}}
+
+
+def apt_ld(a):
+    """Apartament: tylko ulica bez numeru i współrzędne ulicy (jak na mapie)."""
+    c = CITY[a['citySlug']]
+    d = {"@type": "Apartment", "@id": SITE + url_of(a) + "#apartament", "name": a['h1'], "description": a.get('desc', ''),
+         "url": SITE + url_of(a), "image": [SITE + f"/img/{n}.jpg" for n, _ in a['imgs'][:5]],
+         "address": {"@type": "PostalAddress", "streetAddress": a['street'], "addressLocality": IT_CITY.get(c['slug'], c['name']),
+                     "addressRegion": IT_REGION.get(a['region'], a['region']), "addressCountry": "IT"}}
+    if a.get('geo'):
+        d["geo"] = {"@type": "GeoCoordinates", "latitude": a['geo'][0], "longitude": a['geo'][1]}
+    if a.get('pricing'):
+        d["occupancy"] = {"@type": "QuantitativeValue", "minValue": 1, "maxValue": a['pricing']['maxGuests']}
+    if a.get('equip'):
+        d["amenityFeature"] = [{"@type": "LocationFeatureSpecification", "name": x, "value": True} for x in a['equip']]
+    if a.get('cin'):
+        d["identifier"] = {"@type": "PropertyValue", "propertyID": "CIN", "value": a['cin']}
+    return d
 img = lambda name: f"/img/{name}.jpg"
 
 
@@ -130,11 +159,16 @@ def plural_zdjec(n):
 WA_ICON = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.3z"/></svg>')
 
 
-def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=None, gal=None, noindex=False, wa_text='Dzień dobry! Piszę ze strony Moya Rooms.', car=None):
+def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=None, gal=None, noindex=False, wa_text='Dzień dobry! Piszę ze strony Moya Rooms.', car=None, apt=None):
     canonical = SITE + path
     ld = ''
+    if isinstance(jsonld, list):
+        jsonld = {'@context': 'https://schema.org', '@graph': [{k: v for k, v in x.items() if k != '@context'} for x in jsonld]}
     if jsonld:
-        ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + '</script>\n'
+        ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+    main_attr = ''
+    if apt:
+        main_attr = f' data-apt="{e(apt["id"])}" data-apt-name="{e(apt["name"])}" data-city="{e(CITY[apt["citySlug"]]["name"])}"'
     galjs = ''
     if gal:
         galjs = '<script>window.GAL=' + json.dumps(gal, ensure_ascii=False) + ';</script>\n'
@@ -187,7 +221,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 </nav>
 </header>
 
-<main id="top">
+<main id="top"{main_attr}>
 {body}
 {carband}<section id="kontakt" class="contact band">
 <div class="wrap">
@@ -206,11 +240,12 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 <footer class="band" style="padding-block:28px">
 <div class="wrap">
 <div><strong style="color:var(--brown)">Moya Rooms</strong> · MOYA RENT S.R.L.S. · P.IVA 03375650805 · Via Trapezzoli Sud 73, 89134 Reggio Calabria · tel. {WA_SHOW}</div>
-<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · © <span id="y">2026</span></div>
+<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · <a href="#" data-cookies>Ustawienia cookies</a> · © <span id="y">2026</span></div>
 </div>
 </footer>
 
-{lightbox() if gal else ''}{galjs}<script src="/js/site.js" defer></script>
+{lightbox() if gal else ''}{galjs}<script src="/js/mr.js?v=1" defer></script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
 '''
@@ -465,7 +500,7 @@ def build_home_v2(path='/', noindex=False):
     body += owners + '<script src="/js/home2.js" defer></script>\n'
     return page(path=path, title='Moya Rooms – Apartamenty we Włoszech',
                 description='Apartamenty na południu Włoch: Katania, Palermo i Avola. Obsługa i rezerwacja po polsku.',
-                body=body, noindex=noindex)
+                body=body, noindex=noindex, jsonld=[ORG, WEBSITE])
 
 
 # ---------- città ----------
@@ -503,7 +538,9 @@ def build_city(c):
 </section>
 '''
     return page(path=f"/{c['slug']}/", title=c['title'], description=c['description'], body=body,
-                og_image=img(lst[0].get('cover') or lst[0]['imgs'][0][0]), jsonld=ld,
+                og_image=img(lst[0].get('cover') or lst[0]['imgs'][0][0]),
+                jsonld=[ld, {"@type": "ItemList", "name": c['h1'], "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "url": SITE + url_of(x), "name": x['h1']} for i, x in enumerate(lst)]}],
                 wa_text=f"Dzień dobry! Interesują mnie apartamenty {c['loc']}.", car=c.get('car'))
 
 
@@ -547,7 +584,7 @@ def calc_box(a, wa_t):
 <p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 <script type="application/json" id="calcData">{js}</script>
-<script src="/js/calc.js?v=7" defer></script>
+<script src="/js/calc.js?v=8" defer></script>
 </aside>
 '''
 
@@ -629,7 +666,8 @@ def build_apt(a):
         meta = meta[:155].rsplit(' ', 1)[0].rstrip(',.–- ') + '…'
     gal = [[img(nm), cap] for nm, cap in a['imgs']]
     return page(path=u, title=f"{a['h1']} | Moya Rooms", description=meta, body=body,
-                og_image=img(a.get('cover') or a['imgs'][0][0]), jsonld=ld, gal={'name': a['title'], 'imgs': gal}, wa_text=wa_t, car=c.get('car'))
+                og_image=img(a.get('cover') or a['imgs'][0][0]), jsonld=[apt_ld(a), ld], gal={'name': a['title'], 'imgs': gal}, wa_text=wa_t,
+                car=c.get('car'), apt=a)
 
 
 def build_404():
@@ -643,6 +681,29 @@ def build_404():
 </section>
 '''
     return page(path='/404.html', title='Nie znaleziono strony | Moya Rooms', description='Strona nie istnieje.', body=body, noindex=True)
+
+
+def build_llms():
+    """llms.txt – krótki opis strony dla asystentów AI (ChatGPT, Perplexity, Gemini…)."""
+    L = ['# Moya Rooms', '',
+         '> Apartamenty na wynajem na południu Włoch (Sycylia: Katania, Palermo, Avola) dla gości z Polski. '
+         'Obsługa i rezerwacja po polsku, zapytania przez formularz na stronie apartamentu lub e-mailem (' + MAIL + '). '
+         'Marka firmy MOYA RENT S.R.L.S. (Włochy), która prowadzi też wynajem samochodów Moya Travel (https://moyatravel.com).', '',
+         'Strona jest po polsku. Ceny pokazuje kalkulator na stronie każdego apartamentu; cena i dostępność są zawsze do potwierdzenia.', '']
+    for c in CITIES:
+        lst = [a for a in APTS if a['citySlug'] == c['slug']]
+        if not lst:
+            continue
+        L.append(f"## {c['name']}")
+        L.append('')
+        L.append(f"- [{c['h1']}]({SITE}/{c['slug']}/): przewodnik po mieście i lista apartamentów")
+        for a in lst:
+            L.append(f"- [{a['h1']}]({SITE}{url_of(a)}): {a.get('desc', '')}")
+        L.append('')
+    L += ['## Informacje', '',
+          f'- [Polityka prywatności i cookies]({SITE}/polityka-prywatnosci.html)',
+          f'- Kontakt: {MAIL}', '']
+    return '\n'.join(L)
 
 
 def write(rel, content):
@@ -665,6 +726,7 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
         ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     write('sitemap.xml', sm)
+    write('llms.txt', build_llms())
     # link corti in .htaccess, tra i due marcatori
     ht_path = os.path.join(ROOT, '.htaccess')
     ht = open(ht_path, encoding='utf-8').read()

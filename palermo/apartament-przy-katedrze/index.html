@@ -281,7 +281,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .gal .pbadge{left:12px;top:12px}
 .gal .pbadge b{font-size:24px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moya Rooms", "item": "https://moyarooms.com/"}, {"@type": "ListItem", "position": 2, "name": "Palermo", "item": "https://moyarooms.com/palermo/"}, {"@type": "ListItem", "position": 3, "name": "Apartament przy katedrze"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Apartment", "@id": "https://moyarooms.com/palermo/apartament-przy-katedrze/#apartament", "name": "Apartament przy katedrze w Palermo", "description": "Elegancka zabytkowa rezydencja przy Piazza della Vittoria, z widokiem na katedrę i palmowy park Villa Bonanno. Do Quattro Canti dojdziesz w ok. 5 minut.", "url": "https://moyarooms.com/palermo/apartament-przy-katedrze/", "image": ["https://moyarooms.com/img/iwona-01.jpg", "https://moyarooms.com/img/iwona-03.jpg", "https://moyarooms.com/img/iwona-04.jpg", "https://moyarooms.com/img/iwona-05.jpg", "https://moyarooms.com/img/iwona-06.jpg"], "address": {"@type": "PostalAddress", "streetAddress": "Piazza della Vittoria", "addressLocality": "Palermo", "addressRegion": "Sicilia", "addressCountry": "IT"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.1119, "longitude": 13.3546}, "occupancy": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 9}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "klimatyzacja we wszystkich pomieszczeniach", "value": true}, {"@type": "LocationFeatureSpecification", "name": "ogrzewanie zimą", "value": true}, {"@type": "LocationFeatureSpecification", "name": "w pełni wyposażona kuchnia", "value": true}, {"@type": "LocationFeatureSpecification", "name": "TV", "value": true}, {"@type": "LocationFeatureSpecification", "name": "miejsce do pracy", "value": true}], "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": "IT082053C2KSACSU6J"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moya Rooms", "item": "https://moyarooms.com/"}, {"@type": "ListItem", "position": 2, "name": "Palermo", "item": "https://moyarooms.com/palermo/"}, {"@type": "ListItem", "position": 3, "name": "Apartament przy katedrze"}]}]}</script>
 </head>
 <body>
 
@@ -297,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </nav>
 </header>
 
-<main id="top">
+<main id="top" data-apt="iwona" data-apt-name="App. Iwona" data-city="Palermo">
 <section class="band phead">
 <div class="wrap">
 <nav class="crumbs" aria-label="Jesteś tutaj"><a href="/">Moya Rooms</a><span aria-hidden="true">›</span><a href="/palermo/">Palermo</a><span aria-hidden="true">›</span><span aria-current="page">Apartament przy katedrze</span></nav>
@@ -354,7 +354,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 <p class="cin">CIN: IT082053C2KSACSU6J</p>
 <script type="application/json" id="calcData">{"apt": "iwona", "high": {"from": "06-01", "to": "09-30"}, "night": {"low": [400, 400, 400, 400, 400, 400, 400, 400, 400], "high": [400, 400, 400, 400, 400, 400, 400, 400, 400]}, "deposit": {"low": [50, 50, 50, 50, 50, 50, 50, 50, 50], "high": [50, 50, 50, 50, 50, 50, 50, 50, 50]}, "maxGuests": 9, "minNights": 3, "tax": false}</script>
-<script src="/js/calc.js?v=7" defer></script>
+<script src="/js/calc.js?v=8" defer></script>
 </aside>
 
 </div>
@@ -412,7 +412,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer class="band" style="padding-block:28px">
 <div class="wrap">
 <div><strong style="color:var(--brown)">Moya Rooms</strong> · MOYA RENT S.R.L.S. · P.IVA 03375650805 · Via Trapezzoli Sud 73, 89134 Reggio Calabria · tel. +39 344 650 1947</div>
-<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · © <span id="y">2026</span></div>
+<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · <a href="#" data-cookies>Ustawienia cookies</a> · © <span id="y">2026</span></div>
 </div>
 </footer>
 
@@ -424,6 +424,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="cap" id="lbC"></div>
 </div>
 <script>window.GAL={"name": "Apartament przy katedrze", "imgs": [["/img/iwona-01.jpg", "Widok z balkonu na katedrę i palmy"], ["/img/iwona-03.jpg", "Salon"], ["/img/iwona-04.jpg", "Salon"], ["/img/iwona-05.jpg", "Kuchnia z jadalnią i widokiem na park"], ["/img/iwona-06.jpg", "Kuchnia"], ["/img/iwona-07.jpg", "Sypialnia"], ["/img/iwona-08.jpg", "Sypialnia"], ["/img/iwona-09.jpg", "Sypialnia na górnym poziomie"], ["/img/iwona-10.jpg", "Sypialnia na górnym poziomie"], ["/img/iwona-11.jpg", "Łazienka"], ["/img/iwona-12.jpg", "Łazienka z prysznicem"], ["/img/iwona-13.jpg", "Schody na górny poziom"], ["/img/iwona-14.jpg", "Balkon z widokiem na park Villa Bonanno"], ["/img/iwona-02.jpg", "Poranna kawa z widokiem na katedrę"]]};</script>
+<script src="/js/mr.js?v=1" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>

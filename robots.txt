@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /zapytanie/
+Disallow: /calendario/api.php
+Disallow: /modulo/api.php
+
 Sitemap: https://moyarooms.com/sitemap.xml
