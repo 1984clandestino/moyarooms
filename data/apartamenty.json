@@ -580,15 +580,16 @@
   "city": "Avola",
   "where": "Avola · ok. 3 km od centrum, 1,5 km od plaży",
   "cin": "IT089002C23GA55GMW",
-  "desc": "Przestronne mieszkanie (120 m²) na pierwszym piętrze willi z basenem i ogrodem. Trzy sypialnie, dwie kuchnie, dwie łazienki i taras ze stołem i kanapami – wygodne dla dwóch rodzin lub grupy znajomych.",
+  "desc": "Przestronne piętro (120 m²) willi z basenem i ogrodem, ok. 3 km od centrum Avoli. To dwa osobne mieszkania, każde z własną kuchnią i łazienką – wynajmiesz jedno albo oba razem. Wygodne dla pary, rodziny albo dwóch rodzin.",
   "tags": [
    "do 8 osób",
    "120 m²",
+   "2 osobne mieszkania",
+   "basen",
+   "prywatny parking",
    "3 sypialnie",
    "2 kuchnie",
-   "2 łazienki",
-   "basen",
-   "prywatny parking"
+   "2 łazienki"
   ],
   "equip": [
    "Wi-Fi",
@@ -616,11 +617,15 @@
    ],
    [
     "Basen",
-    "Wspólny dla gości apartamentów w willi, czynny od połowy kwietnia do końca października."
+    "Prywatny basen willi, wspólny dla wszystkich gości domu. Czynny od połowy kwietnia do końca października."
    ],
    [
     "Zameldowanie / wymeldowanie",
     "13:00–22:00 / 8:00–10:00"
+   ],
+   [
+    "Minimalny pobyt",
+    "5 nocy przez cały rok."
    ],
    [
     "Zasady",
@@ -710,6 +715,75 @@
   "geo": [
    36.88596,
    15.13517
+  ],
+  "pricing": {
+   "high": {
+    "from": "06-01",
+    "to": "10-31"
+   },
+   "night": {
+    "low": [
+     96,
+     96,
+     108,
+     108,
+     156,
+     156,
+     156,
+     156
+    ],
+    "high": [
+     125,
+     125,
+     150,
+     150,
+     225,
+     225,
+     225,
+     225
+    ]
+   },
+   "deposit": {
+    "low": [
+     16,
+     16,
+     18,
+     18,
+     26,
+     26,
+     26,
+     26
+    ],
+    "high": [
+     25,
+     25,
+     30,
+     30,
+     45,
+     45,
+     45,
+     45
+    ]
+   },
+   "maxGuests": 8,
+   "minNights": 5,
+   "taxIncluded": true,
+   "badgeGuests": 2,
+   "summary": "Dwa osobne mieszkania na piętrze willi z basenem, każde z własną kuchnią i łazienką. Wynajmiesz jedno albo oba – do 8 osób. Minimum 5 nocy."
+  },
+  "units": [
+   [
+    "Mieszkanie z 1 sypialnią",
+    "sypialnia, kuchnia z jadalnią i rozkładaną sofą dwuosobową oraz własna łazienka z prysznicem."
+   ],
+   [
+    "Mieszkanie z 2 sypialniami",
+    "dwie sypialnie, własna kuchnia i własna łazienka z prysznicem."
+   ],
+   [
+    "Całe piętro",
+    "oba mieszkania razem: 3 sypialnie, 2 kuchnie, 2 łazienki – do 8 osób."
+   ]
   ]
  }
 ]

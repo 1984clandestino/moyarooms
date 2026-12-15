@@ -245,7 +245,7 @@ def price_badge(a):
     pr = a.get('pricing')
     if not pr:
         return ''
-    mn, mg = pr.get('minNights', 1), pr['maxGuests']
+    mn, mg = pr.get('minNights', 1), pr.get('badgeGuests', pr['maxGuests'])
     if mn > 1:
         amount = min(pr['night']['low'][mg - 1], pr['night']['high'][mg - 1]) * mn
         small = f"{mn} nocy dla {mg} osób"
