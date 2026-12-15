@@ -138,7 +138,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .gal button:hover img{transform:scale(1.03)}
 .gal .all{position:absolute;right:10px;bottom:10px;background:rgba(31,22,16,.78);color:#fff;font:500 14px "DM Sans",sans-serif;border-radius:8px;padding:6px 12px}
-.pbody{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,48px);align-items:start}
+.pbody{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:clamp(24px,4vw,48px);align-items:start}
 .pbody h2{font-size:clamp(22px,3vw,28px);margin:30px 0 12px}
 .pbody h2:first-child{margin-top:0}
 .pbody .desc{font-size:17px;color:var(--ink)}
@@ -228,12 +228,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .calc-row select{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .calc .calc-from{color:var(--ink);font-size:15px}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
-.cal-head b{font-family:Outfit,system-ui,sans-serif;font-weight:600;color:var(--brown);font-size:18px}
+.cal-head b{font-family:Outfit,system-ui,sans-serif;font-weight:600;color:var(--brown);font-size:20px}
 .cal-head button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .cal-head button:disabled{opacity:.35;cursor:default}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
-#calWd span{font-size:12px;color:var(--soft);padding-bottom:2px}
-#calDays button{height:40px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer;padding:0}
+#calWd span{font-size:13px;color:var(--soft);padding-bottom:4px}
+#calDays button{height:46px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 17px "DM Sans",sans-serif;cursor:pointer;padding:0}
 #calDays button:hover:not(:disabled){background:var(--sky)}
 #calDays button:disabled{color:var(--line);cursor:default}
 #calDays button.d-today{box-shadow:inset 0 0 0 1px var(--soft)}
@@ -259,6 +259,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .calc .calc-note{font-size:13px}
 .calc .btn{text-align:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.calc-form{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.calc-form[hidden],.calc-ok[hidden],.calc-err[hidden]{display:none}
+.calc-form h3,.calc-ok h3{font-size:20px}
+.calc-form label{display:grid;gap:4px;font-weight:600;font-size:15px;color:var(--ink)}
+.calc-form .opt{font-weight:400;color:var(--soft);font-size:13px;margin-left:6px}
+.calc-form input:not([type=checkbox]),.calc-form textarea{font:400 16px "DM Sans",sans-serif;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.calc-form textarea{resize:vertical;min-height:84px}
+.calc-form input:focus-visible,.calc-form textarea:focus-visible,.calc-row select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.calc-form .calc-check{display:flex;align-items:center;gap:10px;font-weight:500}
+.calc-check input{width:22px;height:22px;accent-color:var(--blue)}
+.calc-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.calc .calc-err{color:#b3261e;font-weight:600;font-size:15px}
+.calc .calc-err a{color:inherit}
+.calc .calc-priv{font-size:13px}
+.calc-ok{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.calc-ok p{color:var(--ink)!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moya Rooms", "item": "https://moyarooms.com/"}, {"@type": "ListItem", "position": 2, "name": "Katania", "item": "https://moyarooms.com/katania/"}, {"@type": "ListItem", "position": 3, "name": "Apartament przy morzu"}]}</script>
 </head>
@@ -309,18 +325,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <p class="calc-plan">Całe mieszkanie: 1 sypialnia + salon z rozkładaną sofą (to nie są dwie sypialnie) · 1 łazienka · kuchnia · Wi-Fi · do 4 osób</p>
 <label class="calc-row">Liczba osób <select id="calcP"><option value="1">1 osoba</option><option value="2" selected>2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option></select></label>
 <p class="calc-from" id="calcFrom"></p>
-<div class="cal-head"><button type="button" id="calPrev" aria-label="Poprzedni miesiąc">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Następny miesiąc">›</button></div>
+<div class="cal-head"><button type="button" id="calPrev" aria-label="Poprzedni miesiąc">‹</button><b id="calTitle" aria-live="polite"></b><button type="button" id="calNext" aria-label="Następny miesiąc">›</button></div>
 <div class="cal-grid" id="calWd"></div>
 <div class="cal-grid" id="calDays"></div>
 <p class="calc-legend"><i class="lg-busy"></i> zajęte <i class="lg-sel"></i> Twój pobyt</p>
-<p class="calc-hint" id="calcHint">Wybierz dzień przyjazdu, a potem wyjazdu.</p>
+<p class="calc-hint" id="calcHint" aria-live="polite">Wybierz dzień przyjazdu, a potem wyjazdu.</p>
 <div id="calcRes" hidden></div>
-<a class="btn main" id="calcWa" href="https://wa.me/393446501947?text=Dzie%C5%84%20dobry%21%20Interesuje%20mnie%20Apartament%20przy%20morzu%20w%20Katanii%20%28App.%20Adriana%29.%20https%3A//moyarooms.com/katania/apartament-przy-morzu/">Zapytaj o termin na WhatsApp</a>
-<a class="btn" href="mailto:info@moyarooms.com?subject=Apartament%20przy%20morzu%20w%20Katanii">Napisz e-mail</a>
-<p class="calc-note">Cena i dostępność do potwierdzenia: sprawdzamy je u właściciela i potwierdzamy na WhatsApp. Zadatek płacisz dopiero po potwierdzeniu (Revolut lub przelew). Nie podlega zwrotowi, ale w razie rezygnacji możesz go wykorzystać w ciągu 12 miesięcy na inny apartament Moya Rooms lub wynajem auta w Moya Travel.</p>
+<form class="calc-form" id="calcForm" novalidate>
+<h3>Wyślij zapytanie</h3>
+<label><span>Imię i nazwisko</span><input name="name" autocomplete="name" required maxlength="120"></label>
+<label><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></label>
+<label><span>Telefon <span class="opt">(nieobowiązkowo)</span></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+48 …"></label>
+<label><span>Wiek dzieci, jeśli jadą z Tobą <span class="opt">(nieobowiązkowo)</span></span><input name="kids" maxlength="120" placeholder="np. 3 i 8 lat"></label>
+<label class="calc-check"><input type="checkbox" name="crib" value="1"> Potrzebne łóżeczko dla dziecka (bezpłatne)</label>
+<label><span>Przybliżona godzina przyjazdu <span class="opt">(nieobowiązkowo)</span></span><input name="eta" maxlength="60" placeholder="np. około 15:00"></label>
+<label><span>Wiadomość <span class="opt">(nieobowiązkowo)</span></span><textarea name="msg" rows="3" maxlength="2000" placeholder="Pytania o dojazd, parking, okolicę…"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="calc-err" id="calcErr" role="alert" hidden></p>
+<button class="btn main" type="submit" id="calcSend">Wyślij zapytanie</button>
+<p class="calc-priv">Odpowiemy na podany adres e-mail. Dane wykorzystamy tylko do obsługi zapytania (<a href="/polityka-prywatnosci.html">polityka prywatności</a>).</p>
+</form>
+<div class="calc-ok" id="calcOk" hidden tabindex="-1"></div>
+<p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 <p class="cin">CIN: IT087015C2GIH6N5EO</p>
-<script type="application/json" id="calcData">{"apt": "adriana", "title": "Apartament przy morzu w Katanii", "wa": "393446501947", "high": {"from": "06-01", "to": "08-31"}, "night": {"low": [60, 92, 104, 121], "high": [66, 101, 114, 133]}, "deposit": {"low": [20, 17, 19, 31], "high": [16, 21, 24, 33]}, "maxGuests": 4, "minNights": 1, "tax": true}</script>
-<script src="/js/calc.js?v=3" defer></script>
+<script type="application/json" id="calcData">{"apt": "adriana", "high": {"from": "06-01", "to": "08-31"}, "night": {"low": [60, 92, 104, 121], "high": [66, 101, 114, 133]}, "deposit": {"low": [20, 17, 19, 31], "high": [16, 21, 24, 33]}, "maxGuests": 4, "minNights": 1, "tax": true}</script>
+<script src="/js/calc.js?v=5" defer></script>
 </aside>
 
 </div>

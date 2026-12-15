@@ -3,3 +3,5 @@ _zgloszenia/*
 !_zgloszenia/.htaccess
 _calendari/*
 !_calendari/.htaccess
+_zapytania/*
+!_zapytania/.htaccess

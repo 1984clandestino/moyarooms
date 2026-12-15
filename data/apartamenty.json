@@ -155,7 +155,8 @@
    "maxGuests": 4,
    "minNights": 1,
    "summary": "Całe mieszkanie: 1 sypialnia + salon z rozkładaną sofą (to nie są dwie sypialnie) · 1 łazienka · kuchnia · Wi-Fi · do 4 osób",
-   "taxIncluded": true
+   "taxIncluded": true,
+   "crib": true
   }
  },
  {

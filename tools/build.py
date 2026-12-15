@@ -497,30 +497,45 @@ def build_city(c):
 
 # ---------- appartamento ----------
 def calc_box(a, wa_t):
-    """Calcolatore prezzi + date libere (dal calendario del proprietario)."""
+    """Kalkulator ceny + wolne terminy (z kalendarza) + formularz zapytania wysyłany e-mailem."""
     pr = a['pricing']
-    data = {'apt': a['id'], 'title': f"{a['title']} {CITY[a['citySlug']]['loc']}", 'wa': WA, 'high': pr['high'],
-            'night': pr['night'], 'deposit': pr['deposit'], 'maxGuests': pr['maxGuests'], 'minNights': pr.get('minNights', 1), 'tax': bool(pr.get('taxIncluded'))}
+    data = {'apt': a['id'], 'high': pr['high'], 'night': pr['night'], 'deposit': pr['deposit'],
+            'maxGuests': pr['maxGuests'], 'minNights': pr.get('minNights', 1), 'tax': bool(pr.get('taxIncluded'))}
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     opts = ''.join(f'<option value="{i}"{" selected" if i == min(2, pr["maxGuests"]) else ""}>{i} {"osoba" if i == 1 else ("osoby" if i < 5 else "osób")}</option>'
                    for i in range(1, pr['maxGuests'] + 1))
+    crib = ('<label class="calc-check"><input type="checkbox" name="crib" value="1"> Potrzebne łóżeczko dla dziecka (bezpłatne)</label>'
+            if pr.get('crib') else '')
     return f'''<aside class="box calc" id="calc" aria-label="Cena i dostępność">
 <h2>Cena i dostępność</h2>
 <p class="calc-plan">{e(pr['summary'])}</p>
 <label class="calc-row">Liczba osób <select id="calcP">{opts}</select></label>
 <p class="calc-from" id="calcFrom"></p>
-<div class="cal-head"><button type="button" id="calPrev" aria-label="Poprzedni miesiąc">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Następny miesiąc">›</button></div>
+<div class="cal-head"><button type="button" id="calPrev" aria-label="Poprzedni miesiąc">‹</button><b id="calTitle" aria-live="polite"></b><button type="button" id="calNext" aria-label="Następny miesiąc">›</button></div>
 <div class="cal-grid" id="calWd"></div>
 <div class="cal-grid" id="calDays"></div>
 <p class="calc-legend"><i class="lg-busy"></i> zajęte <i class="lg-sel"></i> Twój pobyt</p>
-<p class="calc-hint" id="calcHint">Wybierz dzień przyjazdu, a potem wyjazdu.</p>
+<p class="calc-hint" id="calcHint" aria-live="polite">Wybierz dzień przyjazdu, a potem wyjazdu.</p>
 <div id="calcRes" hidden></div>
-<a class="btn main" id="calcWa" href="{e(wa(wa_t))}">Zapytaj o termin na WhatsApp</a>
-<a class="btn" href="mailto:{MAIL}?subject={urllib.parse.quote(a['title'] + ' ' + CITY[a['citySlug']]['loc'])}">Napisz e-mail</a>
-<p class="calc-note">Cena i dostępność do potwierdzenia: sprawdzamy je u właściciela i potwierdzamy na WhatsApp. Zadatek płacisz dopiero po potwierdzeniu (Revolut lub przelew). Nie podlega zwrotowi, ale w razie rezygnacji możesz go wykorzystać w ciągu 12 miesięcy na inny apartament Moya Rooms lub wynajem auta w Moya Travel.</p>
+<form class="calc-form" id="calcForm" novalidate>
+<h3>Wyślij zapytanie</h3>
+<label><span>Imię i nazwisko</span><input name="name" autocomplete="name" required maxlength="120"></label>
+<label><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></label>
+<label><span>Telefon <span class="opt">(nieobowiązkowo)</span></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+48 …"></label>
+<label><span>Wiek dzieci, jeśli jadą z Tobą <span class="opt">(nieobowiązkowo)</span></span><input name="kids" maxlength="120" placeholder="np. 3 i 8 lat"></label>
+{crib}
+<label><span>Przybliżona godzina przyjazdu <span class="opt">(nieobowiązkowo)</span></span><input name="eta" maxlength="60" placeholder="np. około 15:00"></label>
+<label><span>Wiadomość <span class="opt">(nieobowiązkowo)</span></span><textarea name="msg" rows="3" maxlength="2000" placeholder="Pytania o dojazd, parking, okolicę…"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="calc-err" id="calcErr" role="alert" hidden></p>
+<button class="btn main" type="submit" id="calcSend">Wyślij zapytanie</button>
+<p class="calc-priv">Odpowiemy na podany adres e-mail. Dane wykorzystamy tylko do obsługi zapytania (<a href="/polityka-prywatnosci.html">polityka prywatności</a>).</p>
+</form>
+<div class="calc-ok" id="calcOk" hidden tabindex="-1"></div>
+<p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 <script type="application/json" id="calcData">{js}</script>
-<script src="/js/calc.js?v=3" defer></script>
+<script src="/js/calc.js?v=5" defer></script>
 </aside>
 '''
 

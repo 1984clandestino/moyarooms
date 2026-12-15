@@ -11,7 +11,9 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('calcP'), days = $('calDays'), title = $('calTitle'), prev = $('calPrev'), next = $('calNext');
-  var hint = $('calcHint'), res = $('calcRes'), waBtn = $('calcWa'), from = $('calcFrom');
+  var hint = $('calcHint'), res = $('calcRes'), from = $('calcFrom');
+  var form = $('calcForm'), err = $('calcErr'), send = $('calcSend'), okBox = $('calcOk');
+  var t0 = Date.now();
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -69,7 +71,6 @@
     var p = +sel.value;
     var low = D.night.low[p - 1], high = D.night.high[p - 1];
     from.innerHTML = 'Od <b>' + eur(Math.min(low, high)) + '</b> za noc za całe mieszkanie (' + p + ' ' + osoby(p) + ')';
-    var msg;
     if (a && d) {
       var n = nightsBetween(a, d), q = quote(a, d, p);
       res.hidden = false;
@@ -80,17 +81,53 @@
         '<div><dt>Reszta płatna na miejscu, przy przyjeździe</dt><dd>' + eur(q.rest) + '</dd></div>' +
         '</dl><p class="calc-tbc">Cena i dostępność do potwierdzenia.</p>';
       hint.textContent = 'Zmień daty, klikając nowy dzień przyjazdu.';
-      msg = 'Dzień dobry! Pytam o ' + D.title + ': przyjazd ' + short(a) + ', wyjazd ' + short(d) + ' (' + n + ' ' + noce(n) + '), ' + p + ' ' + osoby(p) +
-        '. Kalkulator na stronie pokazuje ' + eur(q.total) + '. Czy termin jest wolny? ' + location.origin + location.pathname;
-      waBtn.textContent = 'Zapytaj o ten termin na WhatsApp';
+      err.hidden = true;
     } else {
       res.hidden = true; res.innerHTML = '';
       hint.textContent = a ? 'Przyjazd: ' + short(a) + '. Teraz wybierz dzień wyjazdu.' : 'Wybierz dzień przyjazdu, a potem wyjazdu.';
-      msg = 'Dzień dobry! Pytam o ' + D.title + (a ? ', przyjazd ' + short(a) : '') + ', ' + p + ' ' + osoby(p) + '. ' + location.origin + location.pathname;
-      waBtn.textContent = 'Zapytaj o termin na WhatsApp';
     }
-    waBtn.href = 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(msg);
   }
+
+  function showErr(t, el) { err.textContent = t; err.hidden = false; if (el) el.focus(); }
+  var ERR = { dates: 'Te daty nie są już dostępne do wyboru. Wybierz je ponownie w kalendarzu.', persons: 'Sprawdź liczbę osób.',
+    name: 'Wpisz imię i nazwisko.', email: 'Sprawdź adres e-mail.', phone: 'Sprawdź numer telefonu.', too_fast: 'Spróbuj ponownie za chwilę.',
+    rate: 'Wysłano już kilka zapytań. Spróbuj ponownie za godzinę albo napisz na info@moyarooms.com.' };
+
+  form.addEventListener('input', function () { err.hidden = true; });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.hidden = true;
+    if (!(a && d)) { showErr('Najpierw wybierz w kalendarzu dzień przyjazdu i wyjazdu.'); days.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    var f = form.elements;
+    if (f.name.value.trim().length < 2) return showErr(ERR.name, f.name);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return showErr(ERR.email, f.email);
+    var fd = new FormData(form);
+    fd.append('apt', D.apt); fd.append('a', a); fd.append('d', d); fd.append('p', sel.value); fd.append('t0', String(t0));
+    send.disabled = true; send.textContent = 'Wysyłanie…';
+    fetch('/zapytanie/api.php', { method: 'POST', body: fd, credentials: 'omit' })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'mail' }; }); })
+      .then(function (j) {
+        if (j && j.ok) {
+          var n = nightsBetween(a, d), p = +sel.value;
+          form.hidden = true;
+          okBox.hidden = false;
+          okBox.innerHTML = '<h3>Dziękujemy, zapytanie wysłane</h3><p>' + n + ' ' + noce(n) + ', ' + short(a) + ' – ' + short(d) + ', ' + p + ' ' + osoby(p) +
+            (j.total ? ', ' + eur(j.total) : '') + '.</p><p>Odpowiemy na adres <b></b>.</p>';
+          okBox.querySelector('b').textContent = f.email.value.trim();
+          okBox.focus();
+          return;
+        }
+        var e = (j && j.error) || 'mail';
+        if (ERR[e]) return showErr(ERR[e], e === 'name' || e === 'email' || e === 'phone' ? f[e] : null);
+        var body = 'Przyjazd: ' + short(a) + '\nWyjazd: ' + short(d) + '\nLiczba osób: ' + sel.value + '\nImię i nazwisko: ' + f.name.value +
+          '\nTelefon: ' + f.phone.value + '\n\n' + f.msg.value + '\n\n' + location.origin + location.pathname;
+        err.innerHTML = 'Nie udało się wysłać. <a>Wyślij zapytanie e-mailem</a> albo napisz na info@moyarooms.com.';
+        err.querySelector('a').href = 'mailto:info@moyarooms.com?subject=' + encodeURIComponent('Zapytanie: ' + document.title.split(' | ')[0]) + '&body=' + encodeURIComponent(body);
+        err.hidden = false;
+      })
+      .catch(function () { showErr('Brak połączenia. Spróbuj ponownie albo napisz na info@moyarooms.com.'); })
+      .then(function () { send.disabled = false; send.textContent = 'Wyślij zapytanie'; });
+  });
 
   days.addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-d]');
