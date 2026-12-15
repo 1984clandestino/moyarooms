@@ -769,20 +769,20 @@
    "minNights": 5,
    "taxIncluded": true,
    "badgeGuests": 2,
-   "summary": "Dwa osobne mieszkania na piętrze willi z basenem, każde z własną kuchnią i łazienką. Wynajmiesz jedno albo oba – do 8 osób. Minimum 5 nocy."
+   "summary": "Dwa osobne mieszkania na piętrze willi z basenem, każde do 4 osób, z własną kuchnią i łazienką. Do 4 osób – jedno mieszkanie, od 5 do 8 osób – oba. Minimum 5 nocy."
   },
   "units": [
    [
-    "Mieszkanie z 1 sypialnią",
-    "sypialnia, kuchnia z jadalnią i rozkładaną sofą dwuosobową oraz własna łazienka z prysznicem."
+    "Mieszkanie z 1 sypialnią, do 4 osób",
+    "sypialnia, kuchnia z jadalnią i rozkładaną sofą dwuosobową oraz własna łazienka z prysznicem – idealne dla 2 dorosłych i 2 dzieci."
    ],
    [
-    "Mieszkanie z 2 sypialniami",
+    "Mieszkanie z 2 sypialniami, do 4 osób",
     "dwie sypialnie, własna kuchnia i własna łazienka z prysznicem."
    ],
    [
-    "Całe piętro",
-    "oba mieszkania razem: 3 sypialnie, 2 kuchnie, 2 łazienki – do 8 osób."
+    "Całe piętro, do 8 osób",
+    "oba mieszkania razem: 3 sypialnie, 2 kuchnie, 2 łazienki."
    ]
   ]
  }
