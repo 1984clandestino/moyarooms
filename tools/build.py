@@ -182,6 +182,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
     if path == '/':
         robots += '<meta name="msvalidate.01" content="40F7A22BC76E47A71779A32458E7E861">\n'  # Bing Webmaster Tools
         robots += '<meta name="ahrefs-site-verification" content="ce244821c7825526c7ce4cfe46c94eb0c7ee6f9cc3631f514cbdc3afacaf38ab">\n'  # Ahrefs
+        robots += '<meta name="facebook-domain-verification" content="p6t46vkf4ypbxlns86r8j24473bsty">\n'  # Meta (dominio)
     car = car or HOME_CAR
     carband = f'''<section class="band carband">
 <div class="wrap">
@@ -199,6 +200,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="PHw/VPaWr9HZqex3dYNvMA" async></script>
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 {robots}<link rel="canonical" href="{canonical}">
@@ -253,7 +255,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 </div>
 </footer>
 
-{lightbox() if gal else ''}{galjs}<script src="/js/mr.js?v=1" defer></script>
+{lightbox() if gal else ''}{galjs}<script src="/js/mr.js?v=2" defer></script>
 <script src="/js/site.js?v=2" defer></script>
 </body>
 </html>
