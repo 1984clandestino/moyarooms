@@ -40,5 +40,19 @@
    "url": "https://moyatravel.com/wynajem-samochodu-katania/",
    "text": "wynajem samochodu w Katanii"
   }
+ },
+ {
+  "slug": "marina-di-strongoli",
+  "name": "Marina di Strongoli",
+  "region": "Kalabria",
+  "loc": "w Marina di Strongoli",
+  "h1": "Apartamenty w Marina di Strongoli",
+  "title": "Apartamenty w Marina di Strongoli – przy plaży w Kalabrii | Moya Rooms",
+  "description": "Apartament w Marina di Strongoli w Kalabrii, ok. 50 m od szerokiej, piaszczystej plaży nad Morzem Jońskim. Obsługa po polsku.",
+  "intro": "Marina di Strongoli to spokojna miejscowość wypoczynkowa nad Morzem Jońskim, w Kalabrii, ok. 20 km na północ od Crotone, z długą i szeroką piaszczystą plażą. Nasz apartament leży ok. 50 m od plaży, a z lotniska w Lamezia Terme dojedziesz autem w ok. 1,5–2 godziny.",
+  "car": {
+   "url": "https://moyatravel.com/wynajem-samochodu-lamezia-terme/",
+   "text": "wynajem samochodu w Lamezia Terme"
+  }
  }
 ]

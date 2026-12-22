@@ -1222,5 +1222,188 @@
     ]
    }
   ]
+ },
+ {
+  "id": "jadwiga",
+  "name": "App. Jadwiga",
+  "region": "Kalabria",
+  "city": "Marina di Strongoli",
+  "where": "Marina di Strongoli · Viale Nave Petrarca, ok. 50 m od plaży",
+  "cin": "IT101010C2JCLTN4FZ",
+  "desc": "Całe mieszkanie 54 m² ok. 50 m od szerokiej, piaszczystej plaży nad Morzem Jońskim: dwie sypialnie, salon z aneksem kuchennym, taras i balkon z widokiem na morze. Do 6 osób.",
+  "tags": [
+   "do 6 osób",
+   "54 m²",
+   "2 sypialnie + salon",
+   "1 łazienka",
+   "ok. 50 m od plaży",
+   "taras i balkon z widokiem na morze",
+   "minimalny pobyt: 5 nocy"
+  ],
+  "equip": [
+   "Wi-Fi",
+   "klimatyzacja",
+   "wentylatory sufitowe",
+   "ogrzewanie",
+   "w pełni wyposażony aneks kuchenny",
+   "lodówka",
+   "piekarnik",
+   "zmywarka",
+   "pralka",
+   "suszarka",
+   "telewizor",
+   "pościel i ręczniki",
+   "leżaki i parasole plażowe",
+   "taras z meblami ogrodowymi",
+   "balkon",
+   "widok na morze",
+   "łazienka z prysznicem i bidetem"
+  ],
+  "info": [
+   [
+    "Układ mieszkania",
+    "Dwie sypialnie: w pierwszej łóżko małżeńskie, w drugiej rozkładana sofa (to nie jest łóżko). Salon z aneksem kuchennym, stołem i drugą rozkładaną sofą, łazienka z prysznicem i bidetem. Do tego taras i balkon z widokiem na morze."
+   ],
+   [
+    "Piętro",
+    "2. piętro, bez windy."
+   ],
+   [
+    "Zameldowanie / wymeldowanie",
+    "Od 15:00 / do 10:00. Klucze odbierasz samodzielnie ze skrzynki na kod."
+   ],
+   [
+    "Minimalny pobyt",
+    "5 nocy; w lipcu, sierpniu oraz w okresie Bożego Narodzenia, sylwestra i Wielkanocy – 6 nocy."
+   ],
+   [
+    "Zasady",
+    "Zakaz palenia, bez zwierząt, bez imprez."
+   ],
+   [
+    "Parking",
+    "Bezpłatnie na ulicy."
+   ],
+   [
+    "W cenie",
+    "Podatek turystyczny, pościel i ręczniki oraz leżaki i parasole na plażę."
+   ],
+   [
+    "Dojazd",
+    "Z lotniska w Lamezia Terme autem ok. 1,5–2 godziny – szczegóły niżej, w części „Okolica i dojazd”."
+   ]
+  ],
+  "imgs": [
+   [
+    "jadwiga-02",
+    "Taras z widokiem na morze"
+   ],
+   [
+    "jadwiga-03",
+    "Salon z aneksem kuchennym i rozkładaną sofą"
+   ],
+   [
+    "jadwiga-04",
+    "Sypialnia z łóżkiem małżeńskim"
+   ],
+   [
+    "jadwiga-01",
+    "Salon z wyjściem na taras"
+   ],
+   [
+    "jadwiga-10",
+    "Balkon z widokiem na morze"
+   ],
+   [
+    "jadwiga-08",
+    "Druga sypialnia z rozkładaną sofą"
+   ],
+   [
+    "jadwiga-05",
+    "Sypialnia z łóżkiem małżeńskim"
+   ],
+   [
+    "jadwiga-09",
+    "Druga sypialnia"
+   ],
+   [
+    "jadwiga-06",
+    "Łazienka z prysznicem"
+   ],
+   [
+    "jadwiga-07",
+    "Łazienka"
+   ],
+   [
+    "jadwiga-11",
+    "Śniadanie na tarasie"
+   ]
+  ],
+  "slug": "apartament-przy-plazy",
+  "title": "Apartament przy plaży",
+  "h1": "Apartament przy plaży w Marina di Strongoli",
+  "short": "jadwiga",
+  "citySlug": "marina-di-strongoli",
+  "street": "Viale Nave Petrarca",
+  "geo": [
+   39.24081,
+   17.1135
+  ],
+  "cover": "jadwiga-02",
+  "rooms": [
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia 1",
+    "d": "łóżko małżeńskie, szafa",
+    "img": [
+     "jadwiga-04",
+     "jadwiga-05"
+    ]
+   },
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia 2",
+    "d": "rozkładana sofa",
+    "img": [
+     "jadwiga-08",
+     "jadwiga-09"
+    ]
+   },
+   {
+    "t": "salon",
+    "n": "Salon z aneksem kuchennym",
+    "d": "rozkładana sofa, stół, wyjście na taras",
+    "img": [
+     "jadwiga-03",
+     "jadwiga-01"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka",
+    "d": "prysznic, bidet",
+    "img": [
+     "jadwiga-06",
+     "jadwiga-07"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Taras",
+    "d": "stolik i fotele, widok na morze",
+    "img": [
+     "jadwiga-02",
+     "jadwiga-11"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Balkon",
+    "d": "widok na morze",
+    "img": [
+     "jadwiga-10"
+    ]
+   }
+  ]
  }
 ]

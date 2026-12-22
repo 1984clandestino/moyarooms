@@ -410,8 +410,30 @@ def build_home():
 </section>
 '''
     return page(path='/', title='Moya Rooms – Apartamenty we Włoszech',
-                description='Apartamenty na południu Włoch: Katania, Palermo i Avola. Obsługa i rezerwacja po polsku.',
+                description=home_desc(),
                 body=body)
+
+
+REGION_LOC = {'Sycylia': 'na Sycylii', 'Kalabria': 'w Kalabrii', 'Apulia': 'w Apulii'}
+
+
+def regions_cities():
+    """[(regione, [città…])] nell'ordine in cui compaiono gli appartamenti."""
+    out = []
+    for a in APTS:
+        r = next((x for x in out if x[0] == a['region']), None)
+        if not r:
+            r = (a['region'], [])
+            out.append(r)
+        name = CITY[a['citySlug']]['name']
+        if name not in r[1]:
+            r[1].append(name)
+    return out
+
+
+def home_desc():
+    parts = [f"{REGION_LOC.get(r, r)} ({', '.join(c)})" for r, c in regions_cities()]
+    return 'Apartamenty na południu Włoch – ' + ' i '.join(parts) + '. Obsługa i rezerwacja po polsku.'
 
 
 # ---------- home nuova (anteprima in /anteprima/) ----------
@@ -511,7 +533,7 @@ def build_home_v2(path='/', noindex=False):
     owners = home[home.index('<section id="dla-wlascicieli"'):home.index('<section id="wycieczki"')]
     body += owners + '<script src="/js/home2.js" defer></script>\n'
     return page(path=path, title='Moya Rooms – Apartamenty we Włoszech',
-                description='Apartamenty na południu Włoch: Katania, Palermo i Avola. Obsługa i rezerwacja po polsku.',
+                description=home_desc(),
                 body=body, noindex=noindex, jsonld=[ORG, WEBSITE])
 
 
@@ -731,7 +753,7 @@ def build_404():
 def build_llms():
     """llms.txt – krótki opis strony dla asystentów AI (ChatGPT, Perplexity, Gemini…)."""
     L = ['# Moya Rooms', '',
-         '> Apartamenty na wynajem na południu Włoch (Sycylia: Katania, Palermo, Avola) dla gości z Polski. '
+         '> Apartamenty na wynajem na południu Włoch (' + '; '.join(f"{r}: {', '.join(c)}" for r, c in regions_cities()) + ') dla gości z Polski. '
          'Obsługa i rezerwacja po polsku, zapytania przez formularz na stronie apartamentu lub e-mailem (' + MAIL + '). '
          'Marka firmy MOYA RENT S.R.L.S. (Włochy), która prowadzi też wynajem samochodów Moya Travel (https://moyatravel.com).', '',
          'Strona jest po polsku. Ceny pokazuje kalkulator na stronie każdego apartamentu; cena i dostępność są zawsze do potwierdzenia.', '']
