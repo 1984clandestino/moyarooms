@@ -1404,6 +1404,64 @@
      "jadwiga-10"
     ]
    }
-  ]
+  ],
+  "pricing": {
+   "high": [
+    {
+     "from": "07-01",
+     "to": "08-31"
+    },
+    {
+     "from": "12-20",
+     "to": "01-06"
+    }
+   ],
+   "easter": [
+    -3,
+    1
+   ],
+   "night": {
+    "low": [
+     99,
+     99,
+     104,
+     104,
+     109,
+     109
+    ],
+    "high": [
+     129,
+     129,
+     134,
+     134,
+     139,
+     139
+    ]
+   },
+   "deposit": {
+    "low": [
+     19,
+     19,
+     24,
+     24,
+     29,
+     29
+    ],
+    "high": [
+     19,
+     19,
+     24,
+     24,
+     29,
+     29
+    ]
+   },
+   "maxGuests": 6,
+   "minNights": 5,
+   "minNightsHigh": 6,
+   "badgeMode": "night",
+   "taxIncluded": true,
+   "summary": "Całe mieszkanie 54 m², ok. 50 m od plaży: 2 sypialnie, salon z aneksem kuchennym, taras i balkon z widokiem na morze · do 6 osób · minimum 5 nocy (w sezonie wysokim 6)"
+  }
  }
 ]

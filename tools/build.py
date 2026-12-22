@@ -584,6 +584,10 @@ def calc_box(a, wa_t):
     pr = a['pricing']
     data = {'apt': a['id'], 'high': pr['high'], 'mid': pr.get('mid'), 'night': pr['night'], 'deposit': pr['deposit'],
             'maxGuests': pr['maxGuests'], 'minNights': pr.get('minNights', 1), 'tax': bool(pr.get('taxIncluded'))}
+    if pr.get('minNightsHigh'):
+        data['minNightsHigh'] = pr['minNightsHigh']
+    if pr.get('easter'):
+        data['easter'] = pr['easter']
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     opts = ''.join(f'<option value="{i}"{" selected" if i == min(2, pr["maxGuests"]) else ""}>{i} {"osoba" if i == 1 else ("osoby" if i < 5 else "osób")}</option>'
                    for i in range(1, pr['maxGuests'] + 1))
@@ -618,7 +622,7 @@ def calc_box(a, wa_t):
 <p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 <script type="application/json" id="calcData">{js}</script>
-<script src="/js/calc.js?v=9" defer></script>
+<script src="/js/calc.js?v=10" defer></script>
 </aside>
 '''
 

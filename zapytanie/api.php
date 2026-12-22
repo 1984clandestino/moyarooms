@@ -47,9 +47,25 @@ function in_season(string $md, $r): bool {
     }
     return false;
 }
+/* data Wielkanocy (algorytm Meeus/Jones/Butcher, bez rozszerzenia calendar) */
+function easter_date_ymd(int $y): string {
+    $a = $y % 19; $b = intdiv($y, 100); $c = $y % 100; $d = intdiv($b, 4); $e = $b % 4; $f = intdiv($b + 8, 25); $g = intdiv($b - $f + 1, 3);
+    $h = (19 * $a + $b - $d - $g + 15) % 30; $i = intdiv($c, 4); $k = $c % 4; $l = (32 + 2 * $e + 2 * $i - $h - $k) % 7; $m = intdiv($a + 11 * $h + 22 * $l, 451);
+    $mo = intdiv($h + $l - 7 * $m + 114, 31); $da = (($h + $l - 7 * $m + 114) % 31) + 1;
+    return sprintf('%04d-%02d-%02d', $y, $mo, $da);
+}
+/* Wielkanoc: okres wokół niej jako sezon wysoki, np. "easter": [-3, 1] (czwartek–poniedziałek) */
+function in_easter(string $day, $ez): bool {
+    if (!is_array($ez) || count($ez) !== 2) return false;
+    $y = (int)substr($day, 0, 4);
+    $e = new DateTime(easter_date_ymd($y));
+    $f = (clone $e)->modify(((int)$ez[0] >= 0 ? '+' : '') . (int)$ez[0] . ' days')->format('Y-m-d');
+    $t = (clone $e)->modify(((int)$ez[1] >= 0 ? '+' : '') . (int)$ez[1] . ' days')->format('Y-m-d');
+    return $day >= $f && $day <= $t;
+}
 function season_of(string $day, array $pr): string {
     $md = substr($day, 5);
-    if (in_season($md, $pr['high'] ?? null)) return 'high';
+    if (in_season($md, $pr['high'] ?? null) || in_easter($day, $pr['easter'] ?? null)) return 'high';
     if (isset($pr['night']['mid']) && in_season($md, $pr['mid'] ?? null)) return 'mid';
     return 'low';
 }
@@ -129,6 +145,7 @@ for ($s = $a; $s < $d; $s = addday($s, 1)) {
     $total += (int)$pr['night'][$k][$p - 1];
     $dep   += (int)$pr['deposit'][$k][$p - 1];
 }
+if ($hi > 0 && $nights < (int)($pr['minNightsHigh'] ?? 0)) out(['ok' => false, 'error' => 'dates'], 400);
 $rest = $total - $dep;
 
 // kalendarz: czy noce są wolne

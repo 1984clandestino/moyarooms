@@ -9,6 +9,7 @@
   var WD = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
   var MAX_NIGHTS = 60, HORIZON_MONTHS = 18;
   var MIN = Math.max(1, D.minNights || 1);
+  var MINH = Math.max(MIN, D.minNightsHigh || MIN); // minimum, gdy choć jedna noc wypada w sezonie wysokim
 
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('calcP'), days = $('calDays'), title = $('calTitle'), prev = $('calPrev'), next = $('calNext');
@@ -36,7 +37,21 @@
     }
     return false;
   }
-  function season(s) { var md = s.slice(5); return inSeason(md, D.high) ? 'high' : (D.mid && inSeason(md, D.mid) ? 'mid' : 'low'); }
+  // Wielkanoc (algorytm Meeus/Jones/Butcher) – okres wokół niej jako sezon wysoki, np. D.easter = [-3, 1] (czwartek–poniedziałek)
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+      h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+      mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+    return iso(new Date(y, mo - 1, da));
+  }
+  function inEaster(s) {
+    if (!D.easter) return false;
+    var e = easter(+s.slice(0, 4));
+    return s >= addDays(e, D.easter[0]) && s <= addDays(e, D.easter[1]);
+  }
+  function season(s) { var md = s.slice(5); return (inSeason(md, D.high) || inEaster(s)) ? 'high' : (D.mid && inSeason(md, D.mid) ? 'mid' : 'low'); }
+  function need(a0, d0) { if (MINH > MIN) for (var s = a0; s < d0; s = addDays(s, 1)) if (season(s) === 'high') return MINH; return MIN; }
+  function minTxt() { return MINH > MIN ? MIN + ' ' + noce(MIN) + ', w sezonie wysokim ' + MINH : MIN + ' ' + noce(MIN); }
   function minNight(p) { var v = [D.night.low[p - 1], D.night.high[p - 1]]; if (D.night.mid) v.push(D.night.mid[p - 1]); return Math.min.apply(null, v); }
 
   var today = iso(new Date());
@@ -65,7 +80,7 @@
     for (var k = 1; k <= n; k++) {
       var s = y + '-' + pad(m + 1) + '-' + pad(k);
       var cls = [], dis = s < today || s > horizon;
-      var asDeparture = a && !d && s > a && nightsBetween(a, s) >= MIN && nightsBetween(a, s) <= MAX_NIGHTS && free(a, s);
+      var asDeparture = a && !d && s > a && nightsBetween(a, s) >= need(a, s) && nightsBetween(a, s) <= MAX_NIGHTS && free(a, s);
       if (busy[s]) { cls.push('d-busy'); if (!asDeparture) dis = true; }
       if (a && s === a) cls.push('d-sel', 'd-first');
       if (d && s === d) cls.push('d-sel', 'd-last');
@@ -99,7 +114,7 @@
       if (key !== lastCalc) { lastCalc = key; track('calc_price', { apt: D.apt, nights: n, persons: p, value: q.total, currency: 'EUR' }); }
     } else {
       res.hidden = true; res.innerHTML = '';
-      hint.textContent = a ? 'Przyjazd: ' + short(a) + '. Teraz wybierz dzień wyjazdu' + (MIN > 1 ? ' (minimum ' + MIN + ' ' + noce(MIN) + ').' : '.') : 'Wybierz dzień przyjazdu, a potem wyjazdu' + (MIN > 1 ? ' (minimum ' + MIN + ' ' + noce(MIN) + ').' : '.');
+      hint.textContent = a ? 'Przyjazd: ' + short(a) + '. Teraz wybierz dzień wyjazdu' + (MINH > 1 ? ' (minimum ' + minTxt() + ').' : '.') : 'Wybierz dzień przyjazdu, a potem wyjazdu' + (MINH > 1 ? ' (minimum ' + minTxt() + ').' : '.');
     }
   }
 
@@ -155,7 +170,7 @@
     var s = b.getAttribute('data-d');
     if (a && !d && s > a) {
       if (!free(a, s)) { hint.textContent = 'W tym okresie są zajęte noce. Wybierz inne daty.'; return; }
-      if (nightsBetween(a, s) < MIN) { hint.textContent = 'Minimalny pobyt to ' + MIN + ' ' + noce(MIN) + '. Wybierz późniejszy dzień wyjazdu.'; return; }
+      if (nightsBetween(a, s) < need(a, s)) { var nn = need(a, s); hint.textContent = 'Minimalny pobyt ' + (nn > MIN ? 'w sezonie wysokim ' : '') + 'to ' + nn + ' ' + noce(nn) + '. Wybierz późniejszy dzień wyjazdu.'; return; }
       if (nightsBetween(a, s) > MAX_NIGHTS) { hint.textContent = 'Na pobyt dłuższy niż ' + MAX_NIGHTS + ' nocy napisz do nas: info@moyarooms.com.'; return; }
       d = s;
     } else {
