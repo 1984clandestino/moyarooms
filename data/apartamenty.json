@@ -228,25 +228,21 @@
   "name": "App. Peppe",
   "region": "Sycylia",
   "city": "Katania",
-  "where": "Katania · via Riccardo da Lentini, 300 m od centrum",
+  "where": "Katania · via Riccardo da Lentini, 5 minut pieszo do targu rybnego",
   "cin": "IT087015C2TU2PDBYJ",
-  "desc": "Duże mieszkanie w zabytkowej kamienicy w centrum Katanii, przy zamku Castello Ursino, kilka minut pieszo od Piazza Duomo. Do wyboru dwa pokoje trzyosobowe z balkonami, studio z kuchnią albo całe mieszkanie dla grupy. Pod domem lokale i street food.",
+  "desc": "Pokoje z prywatną łazienką w zabytkowej kamienicy w centrum Katanii – 5 minut pieszo do targu rybnego La Pescheria i 6 minut do Piazza Duomo. Dwa pokoje trzyosobowe z balkonem: wynajmujesz pokój, nie całe mieszkanie. Goście mają do dyspozycji salon z jadalnią i kącikiem kawowym.",
   "units": [
    [
-    "Pokój trzyosobowy, 50 m²",
-    "łóżko małżeńskie + pojedyncze, balkon z widokiem na miasto, lodówka, mikrofalówka, czajnik i stół. Własna prywatna łazienka (prysznic, bidet) – tylko dla gości tego pokoju, poza pokojem."
+    "Pokój trzyosobowy z widokiem na miasto",
+    "łóżko małżeńskie + pojedyncze, balkon z widokiem na miasto, lodówka, mikrofalówka, czajnik i stół. Własna łazienka z prysznicem i bidetem – tylko dla gości tego pokoju, poza pokojem."
    ],
    [
-    "Pokój trzyosobowy, 40 m²",
-    "łóżko małżeńskie + pojedyncze, balkon, kącik wypoczynkowy i biurko. Własna prywatna łazienka (prysznic, bidet) – tylko dla gości tego pokoju, poza pokojem."
+    "Pokój trzyosobowy z balkonem",
+    "łóżko małżeńskie + pojedyncze, balkon, kącik wypoczynkowy i biurko. Własna łazienka z prysznicem i bidetem – tylko dla gości tego pokoju, poza pokojem."
    ],
    [
-    "Studio z kuchnią i łazienką",
-    "osobna część mieszkania z własnym aneksem kuchennym i własną łazienką: łóżko małżeńskie + 2 dostawki, do 4 osób."
-   ],
-   [
-    "Całe mieszkanie",
-    "oba pokoje i studio razem – do 12 osób."
+    "Oba pokoje – dla rodziny lub grupy",
+    "do 6 osób; rodzina do 8 osób (2 osoby mogą spać na sofie w salonie) – cenę dla 7–8 osób podamy na zapytanie."
    ]
   ],
   "equip": [
@@ -265,23 +261,26 @@
    "czajnik",
    "ekspres do kawy",
    "toster",
-   "minibar",
    "suszarka na pranie",
    "salon z jadalnią tylko dla gości",
    "taras"
   ],
   "info": [
    [
-    "Łazienki",
-    "Każdy z dwóch pokoi ma własną, prywatną łazienkę z prysznicem i bidetem. Korzystają z niej tylko goście tego pokoju – nie dzielisz jej z nikim. Łazienka znajduje się poza pokojem."
+    "Co wynajmujesz",
+    "Pokój z prywatną łazienką, nie całe mieszkanie. Każdy pokój (łóżko małżeńskie + pojedyncze, do 3 osób) ma własną łazienkę z prysznicem i bidetem – korzystają z niej tylko goście tego pokoju; łazienka jest poza pokojem. Salon z jadalnią i kącikiem kawowym jest do dyspozycji gości."
    ],
    [
     "Kuchnia",
-    "Pokoje nie mają dostępu do kuchni – do dyspozycji są ekspres do kawy, mikrofalówka, toster i czajnik. Własną kuchnię ma tylko studio."
+    "Nie ma kuchni. W kąciku kawowym są ekspres do kawy, czajnik, mikrofalówka i toster."
+   ],
+   [
+    "Telewizor",
+    "W pokojach nie ma telewizora."
    ],
    [
     "Dzieci",
-    "Mile widziane w każdym wieku. Dostawka dla dziecka (4–14 lat) na życzenie, dodatkowo płatna; brak łóżeczek."
+    "Mile widziane. Dziecko śpi na łóżku pojedynczym w pokoju – cena jak za 3 osoby. Brak łóżeczek dla niemowląt."
    ],
    [
     "Zameldowanie / wymeldowanie",
@@ -289,7 +288,11 @@
    ],
    [
     "Minimalny pobyt",
-    "3 noce."
+    "2 noce."
+   ],
+   [
+    "W cenie",
+    "Wszystko, także podatek turystyczny – na miejscu nic nie dopłacasz."
    ],
    [
     "Zasady",
@@ -347,8 +350,8 @@
    ]
   ],
   "slug": "apartament-w-centrum",
-  "title": "Apartament w centrum",
-  "h1": "Apartament w centrum Katanii",
+  "title": "Pokoje w centrum",
+  "h1": "Pokoje z prywatną łazienką w centrum Katanii",
   "short": "peppe",
   "citySlug": "katania",
   "street": "via Riccardo da Lentini",
@@ -357,17 +360,18 @@
    15.08373
   ],
   "tags": [
-   "2 pokoje trzyosobowe (40 i 50 m²)",
-   "studio z kuchnią i łazienką",
-   "każdy pokój z własną łazienką",
-   "balkony z widokiem na miasto",
-   "salon z jadalnią dla gości"
+   "pokój dla 1–3 osób",
+   "prywatna łazienka",
+   "balkon w każdym pokoju",
+   "5 min pieszo do La Pescheria",
+   "6 min do Piazza Duomo",
+   "minimalny pobyt: 2 noce"
   ],
   "rooms": [
    {
     "t": "sypialnia",
-    "n": "Pokój trzyosobowy 1",
-    "d": "pokój z balkonem",
+    "n": "Pokój 1 (do 3 osób)",
+    "d": "łóżko małżeńskie + pojedyncze, balkon z widokiem na miasto",
     "img": [
      "peppe-05",
      "peppe-04"
@@ -375,8 +379,8 @@
    },
    {
     "t": "sypialnia",
-    "n": "Pokój trzyosobowy 2",
-    "d": "łóżko małżeńskie + pojedyncze",
+    "n": "Pokój 2 (do 3 osób)",
+    "d": "łóżko małżeńskie + pojedyncze, balkon",
     "img": [
      "peppe-02",
      "peppe-03"
@@ -388,12 +392,13 @@
     "img": [
      "peppe-06",
      "peppe-07"
-    ]
+    ],
+    "d": "wspólny dla gości; na sofie mogą spać 2 osoby (rodzina, oba pokoje)"
    },
    {
     "t": "kuchnia",
     "n": "Kącik kawowy",
-    "d": "ekspres do kawy, mikrofalówka, czajnik",
+    "d": "bez kuchni: ekspres do kawy, czajnik, mikrofalówka",
     "img": [
      "peppe-08"
     ]
@@ -401,7 +406,7 @@
    {
     "t": "lazienka",
     "n": "Łazienka 1",
-    "d": "prywatna, z prysznicem i bidetem",
+    "d": "prywatna, poza pokojem, z prysznicem i bidetem",
     "img": [
      "peppe-09"
     ]
@@ -409,7 +414,7 @@
    {
     "t": "lazienka",
     "n": "Łazienka 2",
-    "d": "prywatna, z prysznicem i bidetem",
+    "d": "prywatna, poza pokojem, z prysznicem i bidetem",
     "img": [
      "peppe-10"
     ]
@@ -436,8 +441,67 @@
     ]
    }
   ],
-  "bedrooms": 3,
-  "bathrooms": 3
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "unitsHidden": [
+   [
+    "Studio z kuchnią i łazienką",
+    "osobna część mieszkania z własnym aneksem kuchennym i własną łazienką: łóżko małżeńskie + 2 dostawki, do 4 osób."
+   ]
+  ],
+  "pricing": {
+   "high": [],
+   "night": {
+    "low": [
+     80,
+     80,
+     100,
+     160,
+     180,
+     200
+    ],
+    "high": [
+     80,
+     80,
+     100,
+     160,
+     180,
+     200
+    ]
+   },
+   "deposit": {
+    "low": [
+     20,
+     20,
+     15,
+     40,
+     35,
+     30
+    ],
+    "high": [
+     20,
+     20,
+     15,
+     40,
+     35,
+     30
+    ]
+   },
+   "maxGuests": 6,
+   "minNights": 2,
+   "roomsByGuests": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "badgeMode": "night",
+   "badgeSmall": "za noc, pokój dla 2 osób",
+   "taxIncluded": true,
+   "summary": "Wynajmujesz pokój z prywatną łazienką (do 3 osób), dla 4–6 osób oba pokoje · minimum 2 noce · wszystko w cenie"
+  }
  },
  {
   "id": "iwona",
@@ -1228,7 +1292,7 @@
   "name": "App. Jadwiga",
   "region": "Kalabria",
   "city": "Marina di Strongoli",
-  "where": "Marina di Strongoli · Viale Nave Petrarca, ok. 50 m od plaży",
+  "where": "Marina di Strongoli koło Crotone · Viale Nave Petrarca, ok. 50 m od plaży",
   "cin": "IT101010C2JCLTN4FZ",
   "desc": "Całe mieszkanie 54 m² ok. 50 m od szerokiej, piaszczystej plaży nad Morzem Jońskim: dwie sypialnie, salon z aneksem kuchennym, taras i balkon z widokiem na morze. Do 6 osób.",
   "tags": [
@@ -1341,7 +1405,7 @@
   ],
   "slug": "apartament-przy-plazy",
   "title": "Apartament przy plaży",
-  "h1": "Apartament przy plaży w Marina di Strongoli",
+  "h1": "Apartament przy plaży w Marina di Strongoli koło Crotone",
   "short": "jadwiga",
   "citySlug": "marina-di-strongoli",
   "street": "Viale Nave Petrarca",

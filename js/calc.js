@@ -97,7 +97,9 @@
   function update() {
     var p = +sel.value;
     var lo = minNight(p);
-    from.innerHTML = 'Od <b>' + eur(lo) + '</b> za noc za całe mieszkanie (' + p + ' ' + osoby(p) + ')' +
+    var nr = D.rooms ? D.rooms[p - 1] : 0;
+    var unit = nr === 1 ? 'za pokój z prywatną łazienką' : (nr > 1 ? 'za ' + nr + ' pokoje z łazienkami' : 'za całe mieszkanie');
+    from.innerHTML = 'Od <b>' + eur(lo) + '</b> za noc ' + unit + ' (' + p + ' ' + osoby(p) + ')' +
       (MIN > 1 ? ', minimum ' + MIN + ' ' + noce(MIN) + ': od <b>' + eur(lo * MIN) + '</b>' : '');
     if (a && d) {
       var n = nightsBetween(a, d), q = quote(a, d, p);
