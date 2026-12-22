@@ -36,6 +36,23 @@ function okdate(string $s): bool {
 }
 function addday(string $d, int $n): string { return date('Y-m-d', strtotime($d . ' ' . ($n >= 0 ? '+' : '') . $n . ' day')); }
 function it(string $d): string { return date('d/m/Y', strtotime($d)); }
+// sezony: wysoki, opcjonalnie średni ({from,to} albo lista okresów MM-DD, także przez koniec roku)
+function in_season(string $md, $r): bool {
+    if (!is_array($r) || !$r) return false;
+    $L = isset($r['from']) ? [$r] : $r;
+    foreach ($L as $x) {
+        $f = (string)($x['from'] ?? ''); $t = (string)($x['to'] ?? '');
+        if ($f === '' || $t === '') continue;
+        if ($f <= $t ? ($md >= $f && $md <= $t) : ($md >= $f || $md <= $t)) return true;
+    }
+    return false;
+}
+function season_of(string $day, array $pr): string {
+    $md = substr($day, 5);
+    if (in_season($md, $pr['high'] ?? null)) return 'high';
+    if (isset($pr['night']['mid']) && in_season($md, $pr['mid'] ?? null)) return 'mid';
+    return 'low';
+}
 
 /* źródło wizyty (z js/mr.js, sessionStorage) → opis po włosku do e-maila */
 function provenienza(array $s): array {
@@ -107,8 +124,7 @@ if ($phone !== '' && !preg_match('/^[0-9 +()\-\/.]{6,40}$/', $phone)) out(['ok' 
 // cena noc po nocy, każda noc według swojego sezonu
 $total = 0; $dep = 0; $hi = 0;
 for ($s = $a; $s < $d; $s = addday($s, 1)) {
-    $md = substr($s, 5);
-    $k = ($md >= $pr['high']['from'] && $md <= $pr['high']['to']) ? 'high' : 'low';
+    $k = season_of($s, $pr);
     if ($k === 'high') $hi++;
     $total += (int)$pr['night'][$k][$p - 1];
     $dep   += (int)$pr['deposit'][$k][$p - 1];

@@ -12,6 +12,7 @@
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/js/leaflet/leaflet.css">
 <style>
 html[lang=it] .pl, html[lang=pl] .it{display:none!important}
 [hidden]{display:none!important}
@@ -52,7 +53,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 .thumbs2 img{width:100%;height:100%;object-fit:cover}
 .thumbs2 button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .thumbs2 span{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:6px;padding:1px 6px}
-.ptab{display:grid;grid-template-columns:minmax(92px,1.2fr) 1fr 1fr;gap:8px 10px;align-items:center}
+.ptab{display:grid;gap:8px 10px;align-items:center}
 .ptab .pt-h{font-size:13px;font-weight:500;color:var(--soft);text-align:center}
 .ptab .pt-r{font-size:15px;font-weight:500;line-height:1.25}
 .ptab input{text-align:center;padding:10px 6px}
@@ -68,6 +69,35 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 .mini{font-size:14px;color:var(--soft)}
 .tried :invalid{border-color:#b3261e!important}
 .tried .choices:has(input:invalid) label{border-color:#b3261e}
+.vh{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.pinmap{height:300px;border-radius:12px;border:1.5px solid var(--line);background:var(--sky);z-index:0}
+.tried .pinmap.bad{border-color:#b3261e}
+.pinico span{display:block;width:30px;height:30px;border-radius:50% 50% 50% 0;background:#8B5A3C;border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.pinbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.pinbar .btn{min-height:40px;font-size:15px}
+.choices.col{flex-direction:column;align-items:stretch}
+.room{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px;background:var(--bg)}
+.room.bad{border-color:#b3261e}
+.room-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}
+.room-h h3{margin:0;font-size:18px;font-family:Outfit,sans-serif;font-weight:600;color:var(--brown)}
+.room-h .rm{border:0;background:none;color:#8c1d18;font:500 14px "DM Sans",sans-serif;cursor:pointer;min-height:36px}
+.room .sub{font-size:14px;color:var(--soft);margin:0 0 10px}
+.beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 10px}
+.beds.one{grid-template-columns:minmax(0,340px)}
+.beds label{display:flex;flex-direction:column;font-size:14px;gap:4px}
+.beds input,.beds select{padding:8px}
+.room .rnote{margin:0 0 10px}
+.drop.small{padding:12px}
+.drop.small strong{font-size:15px}
+.thumbs2 .cv{left:4px;top:4px;right:auto;font-size:16px}
+.thumbs2 .cv[aria-pressed=true]{background:#e0a100;color:#1f1610}
+.addrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.addrow .btn{min-height:46px}
+.vfile{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;word-break:break-all}
+.vfile button{border:0;background:rgba(0,0,0,.65);color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
+.mins{display:flex;gap:12px;flex-wrap:wrap}
+.mins label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:120px;flex:1}
+.ptab{grid-template-columns:minmax(100px,1.3fr) repeat(var(--cols,2),1fr)}
 </style>
 </head>
 <body>
@@ -88,7 +118,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 <h1><span class="it">Pubblica il tuo alloggio su Moya Rooms</span><span class="pl">Dodaj swój obiekt do Moya Rooms</span></h1>
 <p class="intro"><span class="it">Moya Rooms presenta case e appartamenti in Italia ai turisti polacchi, in lingua polacca. In questo periodo di prova la pubblicazione è <strong>gratuita</strong>.</span><span class="pl">Moya Rooms prezentuje domy i apartamenty we Włoszech turystom z Polski, w języku polskim. W okresie próbnym publikacja jest <strong>bezpłatna</strong>.</span></p>
 <ol class="steps">
-<li><span class="it">Compila il modulo e carica le foto (10–15 minuti).</span><span class="pl">Wypełnij formularz i prześlij zdjęcia (10–15 minut).</span></li>
+<li><span class="it">Compila il modulo e carica le foto stanza per stanza (15–20 minuti).</span><span class="pl">Wypełnij formularz i prześlij zdjęcia pomieszczenie po pomieszczeniu (15–20 minut).</span></li>
 <li><span class="it">Creiamo noi la pagina in polacco, con il percorso dall'aeroporto e i consigli sulla zona.</span><span class="pl">Przygotujemy stronę po polsku, z dojazdem z lotniska i informacjami o okolicy.</span></li>
 <li><span class="it">Ti mandiamo il link della pagina: se vuoi cambiare qualcosa, la modifichiamo.</span><span class="pl">Wyślemy Ci link do strony – jeśli zechcesz coś zmienić, poprawimy ją.</span></li>
 </ol>
@@ -97,17 +127,22 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 <form id="f" novalidate>
 <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <input type="hidden" name="lingua" id="lingua" value="it">
+<input type="hidden" name="letti" id="letti">
+<input type="hidden" name="bagni" id="bagni">
+<input type="hidden" name="stanze" id="stanze">
+<input type="hidden" name="prezzi" id="prezzi">
 <div class="stepper" id="stepper">
 <p class="stepT" id="stepT"></p>
 <div class="bar"><i id="stepI"></i></div>
-<p class="mini" style="margin:6px 0 0"><span class="it">Le risposte restano salvate su questo dispositivo finché non invii il modulo (le foto no).</span><span class="pl">Odpowiedzi zapisują się na tym urządzeniu, dopóki nie wyślesz formularza (zdjęcia nie).</span></p>
+<p class="mini" style="margin:6px 0 0"><span class="it">Le risposte restano salvate su questo dispositivo finché non invii il modulo (foto e video no).</span><span class="pl">Odpowiedzi zapisują się na tym urządzeniu, dopóki nie wyślesz formularza (zdjęcia i film nie).</span></p>
 </div>
 
+<!-- ================= PASSO 1 ================= -->
 <fieldset data-step="1">
 <legend><span class="it">1. I tuoi contatti</span><span class="pl">1. Twoje dane kontaktowe</span></legend>
 <div class="f"><label class="req" for="nome"><span class="it">Nome e cognome</span><span class="pl">Imię i nazwisko</span></label><input type="text" id="nome" name="nome" required autocomplete="name"></div>
 <div class="two">
-<div class="f"><label class="req" for="telefono"><span class="it">Telefono (meglio con WhatsApp)</span><span class="pl">Telefon (najlepiej z WhatsAppem)</span></label><input type="tel" id="telefono" name="telefono" required autocomplete="tel"></div>
+<div class="f"><label class="req" for="telefono"><span class="it">Telefono</span><span class="pl">Telefon</span></label><input type="tel" id="telefono" name="telefono" required autocomplete="tel"></div>
 <div class="f"><label class="req" for="email">E-mail</label><input type="email" id="email" name="email" required autocomplete="email"></div>
 </div>
 <div class="f"><span class="lbl req"><span class="it">Sei il proprietario o un gestore autorizzato?</span><span class="pl">Jesteś właścicielem czy upoważnionym zarządcą?</span></span>
@@ -156,31 +191,62 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 </div>
 <div class="f"><label class="req" for="localita"><span class="it">Comune e provincia</span><span class="pl">Miejscowość i prowincja</span></label><input type="text" id="localita" name="localita" required data-ph-it="es. Avola (SR)" data-ph-pl="np. Avola (SR)"></div>
 <div class="f"><label class="req" for="indirizzo"><span class="it">Indirizzo completo</span><span class="pl">Pełny adres</span></label>
-<span class="hint"><span class="it">Non verrà pubblicato: ci serve per calcolare distanze e collegamenti.</span><span class="pl">Nie zostanie opublikowany – potrzebujemy go do obliczenia odległości i dojazdu.</span></span>
+<span class="hint"><span class="it">Non verrà pubblicato: sul sito mostriamo solo la via o la zona.</span><span class="pl">Nie zostanie opublikowany – na stronie pokazujemy tylko ulicę lub okolicę.</span></span>
 <input type="text" id="indirizzo" name="indirizzo" required autocomplete="street-address"></div>
+<div class="f"><span class="lbl req"><span class="it">Segna sulla mappa il punto esatto dell'alloggio</span><span class="pl">Zaznacz na mapie dokładne położenie obiektu</span></span>
+<span class="hint"><span class="it">Tocca la mappa per mettere la puntina, poi trascinala se serve. La posizione esatta resta riservata: ci serve per calcolare distanze e percorsi.</span><span class="pl">Dotknij mapy, aby wstawić pinezkę, a w razie potrzeby ją przeciągnij. Dokładne położenie pozostaje poufne – potrzebujemy go do obliczenia odległości i dojazdu.</span></span>
+<div id="pinMap" class="pinmap" role="application" aria-label="Mappa / Mapa"></div>
+<div class="pinbar"><button type="button" class="btn" id="pinGps"><span class="it">Usa la mia posizione</span><span class="pl">Użyj mojej lokalizacji</span></button><span class="mini" id="pinTxt"></span></div>
+<input type="text" name="pin" id="pin" required class="vh" tabindex="-1" aria-hidden="true" data-req-msg-it="Metti la puntina sulla mappa." data-req-msg-pl="Wstaw pinezkę na mapie."></div>
 <div class="f"><label class="req" for="cin"><span class="it">Codice CIN</span><span class="pl">Kod CIN</span></label>
 <span class="hint"><span class="it">Senza CIN non possiamo pubblicare l'annuncio (obbligo di legge).</span><span class="pl">Bez kodu CIN nie możemy opublikować ogłoszenia (wymóg prawny).</span></span>
 <input type="text" id="cin" name="cin" required data-ph-it="es. IT089002C2XXXXXXXX" data-ph-pl="np. IT089002C2XXXXXXXX" style="text-transform:uppercase"></div>
 <div class="two">
 <div class="f"><label for="mq"><span class="it">Metri quadrati</span><span class="pl">Powierzchnia (m²)</span></label><input type="number" id="mq" name="mq" min="5" max="2000" inputmode="numeric"></div>
-<div class="f"><label class="req" for="bagni"><span class="it">Bagni</span><span class="pl">Łazienki</span></label><input type="number" id="bagni" name="bagni" min="0" max="20" required inputmode="numeric"></div>
+<div class="f"><label class="req" for="ospiti"><span class="it">Persone al massimo</span><span class="pl">Maksymalna liczba osób</span></label><input type="number" id="ospiti" name="ospiti" min="1" max="40" required inputmode="numeric"></div>
 </div>
-<div class="f"><label class="req" for="ospiti"><span class="it">Quante persone al massimo? Ci sono letti aggiuntivi?</span><span class="pl">Ile osób maksymalnie? Czy są dostawki?</span></label><input type="text" id="ospiti" name="ospiti" required data-ph-it="es. 4 + 1 letto aggiuntivo" data-ph-pl="np. 4 + 1 dostawka"></div>
-<div class="f"><label class="req" for="letti"><span class="it">Camere e letti</span><span class="pl">Sypialnie i łóżka</span></label><textarea id="letti" name="letti" required data-ph-it="es. 2 camere: 1 matrimoniale, 2 singoli; divano letto in soggiorno" data-ph-pl="np. 2 sypialnie: 1 łóżko podwójne, 2 pojedyncze; rozkładana sofa w salonie"></textarea></div>
 <div class="f"><label class="req" for="piano"><span class="it">A che piano? C'è l'ascensore? Ci sono scale da fare?</span><span class="pl">Które piętro? Czy jest winda? Czy trzeba pokonać schody?</span></label><input type="text" id="piano" name="piano" required></div>
+<div class="f"><span class="lbl req"><span class="it">Si affitta solo intero o anche a parti?</span><span class="pl">Wynajmujesz tylko całość czy także części?</span></span>
+<div class="choices">
+<label><input type="radio" name="affitto_parti" value="Solo intero" required><span class="it">Solo intero</span><span class="pl">Tylko w całości</span></label>
+<label><input type="radio" name="affitto_parti" value="Anche camere o parti separate" id="partiSi"><span class="it">Anche camere o parti separate</span><span class="pl">Także pokoje lub osobne części</span></label>
+</div></div>
+<div class="f" id="partiBox" hidden><label class="req" for="affitto_parti_note"><span class="it">Quali parti si possono affittare e per quante persone?</span><span class="pl">Które części można wynająć i dla ilu osób?</span></label><textarea id="affitto_parti_note" name="affitto_parti_note" data-ph-it="es. 2 appartamenti separati da 4 persone, oppure tutto il piano per 8" data-ph-pl="np. 2 osobne mieszkania po 4 osoby albo całe piętro dla 8"></textarea></div>
 <div class="f"><label class="req" for="descrizione"><span class="it">Descrivi l'alloggio con parole tue: cosa lo rende speciale?</span><span class="pl">Opisz obiekt własnymi słowami: co go wyróżnia?</span></label>
 <span class="hint"><span class="it">Il testo per il sito lo scriviamo noi, in polacco.</span><span class="pl">Tekst na stronę przygotujemy my.</span></span>
 <textarea id="descrizione" name="descrizione" required></textarea></div>
 </fieldset>
 
+<!-- ================= PASSO 2 ================= -->
 <fieldset data-step="2">
-<legend><span class="it">3. Dotazioni</span><span class="pl">3. Wyposażenie</span></legend>
+<legend><span class="it">3. Stanze, letti e foto</span><span class="pl">3. Pomieszczenia, łóżka i zdjęcia</span></legend>
+<p class="pnote"><span class="it"><strong>Foto stanza per stanza.</strong> Per ogni stanza scegli le sue foto: sul sito le mostriamo ordinate per stanza, così il turista capisce subito com'è fatto l'alloggio. Foto orizzontali, con luce del giorno, stanze in ordine; niente collage, scritte o loghi. Tocca ☆ per scegliere la foto principale.</span><span class="pl"><strong>Zdjęcia pomieszczenie po pomieszczeniu.</strong> Do każdego pomieszczenia dodaj jego zdjęcia: na stronie pokażemy je uporządkowane według pomieszczeń, żeby turysta od razu wiedział, jak wygląda obiekt. Zdjęcia w poziomie, przy dziennym świetle, w uporządkowanych wnętrzach; bez kolaży, napisów i logo. Dotknij ☆, aby wybrać zdjęcie główne.</span></p>
+<div id="rooms"></div>
+<div class="addrow">
+<button type="button" class="btn" id="addBed">＋ <span class="it">Aggiungi camera da letto</span><span class="pl">Dodaj sypialnię</span></button>
+<button type="button" class="btn" id="addBath">＋ <span class="it">Aggiungi bagno</span><span class="pl">Dodaj łazienkę</span></button>
+</div>
+<div class="count" id="count"></div>
+<div class="f" style="margin-top:16px"><label for="letti_extra"><span class="it">Letti aggiuntivi o culla, se ci sono (facoltativo)</span><span class="pl">Dostawki lub łóżeczko, jeśli są (opcjonalnie)</span></label><input type="text" id="letti_extra" name="letti_extra" data-ph-it="es. 1 brandina, culla su richiesta" data-ph-pl="np. 1 łóżko polowe, łóżeczko na życzenie"></div>
+</fieldset>
+
+<fieldset data-step="2">
+<legend><span class="it">4. Video dell'alloggio (facoltativo)</span><span class="pl">4. Film z obiektu (opcjonalnie)</span></legend>
+<p class="hint" style="margin:0 0 12px"><span class="it">Un breve video girato con il telefono (30–90 secondi, in orizzontale) aiuta molto i turisti a scegliere. Massimo 400 MB.</span><span class="pl">Krótki film nagrany telefonem (30–90 sekund, w poziomie) bardzo pomaga turystom w wyborze. Maksymalnie 400 MB.</span></p>
+<label class="drop" for="videoFile"><strong><span class="it">Tocca qui per scegliere il video</span><span class="pl">Dotknij tutaj, aby wybrać film</span></strong></label>
+<input type="file" id="videoFile" accept="video/*" hidden>
+<div class="vfile" id="vfile" hidden><span id="vname"></span><button type="button" id="vdel" aria-label="Rimuovi / Usuń">×</button></div>
+<div class="f" style="margin-top:14px"><label for="video"><span class="it">Oppure incolla il link a un video o tour virtuale (YouTube, Google Drive…)</span><span class="pl">Albo wklej link do filmu lub wirtualnego spaceru (YouTube, Google Drive…)</span></label><input type="url" id="video" name="video" inputmode="url"></div>
+</fieldset>
+
+<!-- ================= PASSO 3 ================= -->
+<fieldset data-step="3">
+<legend><span class="it">5. Dotazioni</span><span class="pl">5. Wyposażenie</span></legend>
 <div class="f"><span class="lbl"><span class="it">Cosa c'è nell'alloggio?</span><span class="pl">Co jest w obiekcie?</span></span>
 <div class="choices" id="dot">
 <label><input type="checkbox" name="dotazioni[]" value="Wi-Fi">Wi-Fi</label>
 <label><input type="checkbox" name="dotazioni[]" value="Aria condizionata"><span class="it">Aria condizionata</span><span class="pl">Klimatyzacja</span></label>
 <label><input type="checkbox" name="dotazioni[]" value="Riscaldamento"><span class="it">Riscaldamento</span><span class="pl">Ogrzewanie</span></label>
-<label><input type="checkbox" name="dotazioni[]" value="Cucina completa"><span class="it">Cucina completa</span><span class="pl">W pełni wyposażona kuchnia</span></label>
 <label><input type="checkbox" name="dotazioni[]" value="Lavatrice"><span class="it">Lavatrice</span><span class="pl">Pralka</span></label>
 <label><input type="checkbox" name="dotazioni[]" value="Lavastoviglie"><span class="it">Lavastoviglie</span><span class="pl">Zmywarka</span></label>
 <label><input type="checkbox" name="dotazioni[]" value="TV">TV</label>
@@ -197,8 +263,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 <div class="f"><label for="dotazioni_altro"><span class="it">Altro</span><span class="pl">Inne</span></label><input type="text" id="dotazioni_altro" name="dotazioni_altro"></div>
 </fieldset>
 
-<fieldset data-step="2">
-<legend><span class="it">4. Regole e soggiorno</span><span class="pl">4. Zasady i pobyt</span></legend>
+<fieldset data-step="3">
+<legend><span class="it">6. Regole e regolamento</span><span class="pl">6. Zasady i regulamin</span></legend>
 <div class="two">
 <div class="f"><label class="req" for="checkin"><span class="it">Check-in (dalle… alle…)</span><span class="pl">Zameldowanie (od… do…)</span></label><input type="text" id="checkin" name="checkin" required data-ph-it="es. 15:00–20:00" data-ph-pl="np. 15:00–20:00"></div>
 <div class="f"><label class="req" for="checkout"><span class="it">Check-out (entro le…)</span><span class="pl">Wymeldowanie (do…)</span></label><input type="text" id="checkout" name="checkout" required data-ph-it="es. 10:00" data-ph-pl="np. 10:00"></div>
@@ -211,33 +277,93 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 <label><input type="radio" name="animali" value="Su richiesta"><span class="it">Su richiesta</span><span class="pl">Na zapytanie</span></label>
 </div></div>
 <div class="f"><label class="req" for="fumo_feste"><span class="it">Si può fumare? Sono ammesse feste?</span><span class="pl">Czy można palić? Czy imprezy są dozwolone?</span></label><input type="text" id="fumo_feste" name="fumo_feste" required></div>
+<div class="f"><span class="lbl req"><span class="it">Hai un regolamento della struttura (regole scritte per gli ospiti)?</span><span class="pl">Czy masz regulamin obiektu (spisane zasady dla gości)?</span></span>
+<div class="choices">
+<label><input type="radio" name="regolamento" value="Sì" required id="regSi"><span class="it">Sì</span><span class="pl">Tak</span></label>
+<label><input type="radio" name="regolamento" value="No"><span class="it">No</span><span class="pl">Nie</span></label>
+</div></div>
+<div id="regBox" hidden>
+<div class="f"><label for="regolamento_testo"><span class="it">Incolla qui il regolamento o i punti principali</span><span class="pl">Wklej tutaj regulamin lub jego najważniejsze punkty</span></label><textarea id="regolamento_testo" name="regolamento_testo"></textarea></div>
+<div class="f"><span class="lbl"><span class="it">Oppure carica il file (PDF o foto, massimo 15 MB)</span><span class="pl">Albo prześlij plik (PDF lub zdjęcie, maksymalnie 15 MB)</span></span>
+<label class="drop small" for="docFile"><strong><span class="it">Scegli il file</span><span class="pl">Wybierz plik</span></strong></label>
+<input type="file" id="docFile" accept="application/pdf,image/*" hidden>
+<div class="vfile" id="dfile" hidden><span id="dname"></span><button type="button" id="ddel" aria-label="Rimuovi / Usuń">×</button></div></div>
+</div>
 <div class="f"><label for="lingue"><span class="it">Che lingue parli con gli ospiti?</span><span class="pl">W jakich językach rozmawiasz z gośćmi?</span></label><input type="text" id="lingue" name="lingue"></div>
 </fieldset>
 
-<fieldset data-step="2">
-<legend><span class="it">5. Prezzi</span><span class="pl">5. Ceny</span></legend>
-<p class="hint" style="margin:0 0 14px"><span class="it">Ci servono per preparare i preventivi per i turisti. Sul sito non pubblichiamo i prezzi senza il tuo consenso.</span><span class="pl">Potrzebujemy ich do przygotowania wycen dla turystów. Bez Twojej zgody nie publikujemy cen na stronie.</span></p>
+<!-- ================= PASSO 4 ================= -->
+<fieldset data-step="4">
+<legend><span class="it">7. Prezzi</span><span class="pl">7. Ceny</span></legend>
+<p class="pnote"><span class="it"><strong>Prezzo finale, tutto compreso.</strong> Il prezzo che indichi deve comprendere la tassa di soggiorno e tutti i costi obbligatori (pulizia finale, consumi…): al turista comunichiamo un unico prezzo, senza sorprese all'arrivo. Ci serve per i preventivi: lo pubblichiamo solo d'accordo con te.</span><span class="pl"><strong>Cena końcowa, wszystko w cenie.</strong> Podana przez Ciebie cena musi zawierać opłatę miejscową (tassa di soggiorno) i wszystkie obowiązkowe koszty (sprzątanie końcowe, media…): turyście podajemy jedną cenę, bez niespodzianek na miejscu. Potrzebujemy jej do wycen – publikujemy ją tylko w porozumieniu z Tobą.</span></p>
+<div class="f"><span class="lbl req"><span class="it">Come cambia il prezzo?</span><span class="pl">Od czego zależy cena?</span></span>
+<div class="choices">
+<label><input type="radio" name="prezzo_tipo" value="Prezzo unico per tutto l'alloggio" required><span class="it">Prezzo unico per tutto l'alloggio, con qualsiasi numero di persone</span><span class="pl">Jedna cena za cały obiekt, bez względu na liczbę osób</span></label>
+<label><input type="radio" name="prezzo_tipo" value="Prezzo secondo il numero di persone"><span class="it">Il prezzo cambia con il numero di persone</span><span class="pl">Cena zależy od liczby osób</span></label>
+</div></div>
+<div class="f"><span class="lbl"><span class="it">Stagioni di prezzo</span><span class="pl">Sezony cenowe</span></span>
+<label class="consent" style="margin:0"><input type="checkbox" name="media" value="Sì" id="hasMid"><span><span class="it">Oltre a bassa e alta stagione, ho anche una <strong>media stagione</strong></span><span class="pl">Oprócz niskiego i wysokiego sezonu mam też <strong>średni sezon</strong></span></span></label></div>
 <div class="two">
-<div class="f"><label class="req" for="min_bassa"><span class="it">Notti minime – bassa stagione</span><span class="pl">Minimum nocy – niski sezon</span></label><select id="min_bassa" name="min_bassa" required><option value="" data-it="Scegli" data-pl="Wybierz"></option><option value="1" data-it="1 notte" data-pl="1 noc"></option><option value="2" data-it="2 notti" data-pl="2 noce"></option><option value="3" data-it="3 notti" data-pl="3 noce"></option><option value="4" data-it="4 notti" data-pl="4 noce"></option><option value="5" data-it="5 notti" data-pl="5 nocy"></option><option value="6" data-it="6 notti" data-pl="6 nocy"></option><option value="7" data-it="7 notti" data-pl="7 nocy"></option></select></div>
-<div class="f"><label for="min_alta"><span class="it">Notti minime – alta stagione</span><span class="pl">Minimum nocy – wysoki sezon</span></label><select id="min_alta" name="min_alta"><option value="Come in bassa stagione" data-it="Come in bassa stagione" data-pl="Tak samo jak w niskim sezonie"></option><option value="1" data-it="1 notte" data-pl="1 noc"></option><option value="2" data-it="2 notti" data-pl="2 noce"></option><option value="3" data-it="3 notti" data-pl="3 noce"></option><option value="4" data-it="4 notti" data-pl="4 noce"></option><option value="5" data-it="5 notti" data-pl="5 nocy"></option><option value="6" data-it="6 notti" data-pl="6 nocy"></option><option value="7" data-it="7 notti" data-pl="7 nocy"></option></select></div>
+<div class="f"><label class="req" for="alta_periodo"><span class="it">Quando è l'alta stagione?</span><span class="pl">Kiedy jest wysoki sezon?</span></label><input type="text" id="alta_periodo" name="alta_periodo" required data-ph-it="es. 1 luglio – 31 agosto" data-ph-pl="np. 1 lipca – 31 sierpnia"></div>
+<div class="f midonly" hidden><label class="req" for="media_periodo"><span class="it">Quando è la media stagione?</span><span class="pl">Kiedy jest średni sezon?</span></label><input type="text" id="media_periodo" name="media_periodo" data-ph-it="es. giugno e settembre" data-ph-pl="np. czerwiec i wrzesień"></div>
 </div>
-<div class="f"><label for="alta_periodo"><span class="it">Quando è l'alta stagione?</span><span class="pl">Kiedy jest wysoki sezon?</span></label><input type="text" id="alta_periodo" name="alta_periodo" data-ph-it="es. luglio e agosto, Pasqua" data-ph-pl="np. lipiec i sierpień, Wielkanoc"></div>
-<div class="f"><span class="lbl req"><span class="it">Prezzo a notte per tutto l'alloggio (€)</span><span class="pl">Cena za noc za cały obiekt (€)</span></span>
-<p class="pnote"><span class="it"><strong>Tassa di soggiorno inclusa.</strong> Il prezzo che indichi deve già comprenderla: al turista comunichiamo un unico prezzo finale, senza costi da pagare a parte all'arrivo.</span><span class="pl"><strong>Opłata miejscowa (tassa di soggiorno) wliczona w cenę.</strong> Podana przez Ciebie cena musi ją już zawierać: turyście podajemy jedną cenę końcową, bez dodatkowych opłat na miejscu.</span></p>
-<div class="ptab" id="ptab">
-<span></span><span class="pt-h"><span class="it">Bassa stagione</span><span class="pl">Niski sezon</span></span><span class="pt-h"><span class="it">Alta stagione</span><span class="pl">Wysoki sezon</span></span>
-<span class="pt-r"><span class="it">1–2 persone</span><span class="pl">1–2 osoby</span></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="€" data-r="1–2 persone" data-c="bassa" data-al-it="1–2 persone, bassa stagione" data-al-pl="1–2 osoby, niski sezon" id="p1bassa"><input type="number" inputmode="numeric" min="0" step="1" placeholder="€" data-r="1–2 persone" data-c="alta" data-al-it="1–2 persone, alta stagione" data-al-pl="1–2 osoby, wysoki sezon" id="p1alta"><span class="pt-r"><span class="it">3 persone</span><span class="pl">3 osoby</span></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="€" data-r="3 persone" data-c="bassa" data-al-it="3 persone, bassa stagione" data-al-pl="3 osoby, niski sezon"><input type="number" inputmode="numeric" min="0" step="1" placeholder="€" data-r="3 persone" data-c="alta" data-al-it="3 persone, alta stagione" data-al-pl="3 osoby, wysoki sezon"><span class="pt-r"><span class="it">4 persone</span><span class="pl">4 osoby</span></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="€" data-r="4 persone" data-c="bassa" data-al-it="4 persone, bassa stagione" data-al-pl="4 osoby, niski sezon"><input type="number" inputmode="numeric" min="0" step="1" placeholder="€" data-r="4 persone" data-c="alta" data-al-it="4 persone, alta stagione" data-al-pl="4 osoby, wysoki sezon"><span class="pt-r"><span class="it">Ogni persona in più</span><span class="pl">Każda dodatkowa osoba</span></span><input type="number" inputmode="numeric" min="0" step="1" placeholder="€" data-r="Ogni persona in più" data-c="bassa" data-al-it="Ogni persona in più, bassa stagione" data-al-pl="Każda dodatkowa osoba, niski sezon"><input type="number" inputmode="numeric" min="0" step="1" placeholder="€" data-r="Ogni persona in più" data-c="alta" data-al-it="Ogni persona in più, alta stagione" data-al-pl="Każda dodatkowa osoba, wysoki sezon">
+<p class="hint" style="margin:-6px 0 14px"><span class="it">Il resto dell'anno è bassa stagione.</span><span class="pl">Pozostała część roku to niski sezon.</span></p>
+<div class="f"><span class="lbl req"><span class="it">Prezzo a notte (€)</span><span class="pl">Cena za noc (€)</span></span>
+<div class="ptab" id="ptab"></div>
+<span class="hint" style="margin:8px 0 0" id="ptabHint"></span>
 </div>
-<span class="hint" style="margin:8px 0 0"><span class="it">Compila almeno la prima riga. Lascia vuote le righe che non ti servono.</span><span class="pl">Uzupełnij co najmniej pierwszy wiersz. Wiersze, które Cię nie dotyczą, zostaw puste.</span></span>
-<input type="hidden" name="prezzi" id="prezzi">
+<div class="f"><span class="lbl req"><span class="it">Notti minime</span><span class="pl">Minimalna liczba nocy</span></span>
+<div class="mins" id="mins">
+<label><span class="it">Bassa</span><span class="pl">Niski</span><select id="min_bassa" name="min_bassa" required></select></label>
+<label class="midonly" hidden><span class="it">Media</span><span class="pl">Średni</span><select id="min_media" name="min_media"></select></label>
+<label><span class="it">Alta</span><span class="pl">Wysoki</span><select id="min_alta" name="min_alta" required></select></label>
+</div></div>
+<div class="f"><span class="lbl req"><span class="it">Nel prezzo sono compresi:</span><span class="pl">Cena obejmuje:</span></span>
+<div class="choices">
+<label><input type="checkbox" name="compreso[]" value="Tassa di soggiorno" required id="incTassa"><span class="it">Tassa di soggiorno</span><span class="pl">Opłata miejscowa</span></label>
+<label><input type="checkbox" name="compreso[]" value="Pulizia finale"><span class="it">Pulizia finale</span><span class="pl">Sprzątanie końcowe</span></label>
+<label><input type="checkbox" name="compreso[]" value="Luce, acqua e gas"><span class="it">Luce, acqua e gas</span><span class="pl">Prąd, woda i gaz</span></label>
+<label><input type="checkbox" name="compreso[]" value="Aria condizionata e riscaldamento"><span class="it">Aria condizionata e riscaldamento</span><span class="pl">Klimatyzacja i ogrzewanie</span></label>
+<label><input type="checkbox" name="compreso[]" value="Biancheria e asciugamani"><span class="it">Biancheria e asciugamani</span><span class="pl">Pościel i ręczniki</span></label>
+<label><input type="checkbox" name="compreso[]" value="Letti aggiuntivi"><span class="it">Letti aggiuntivi</span><span class="pl">Dostawki</span></label>
 </div>
+<span class="hint" style="margin:6px 0 0"><span class="it">La tassa di soggiorno deve essere compresa.</span><span class="pl">Opłata miejscowa musi być wliczona.</span></span></div>
+<div class="f"><span class="lbl req"><span class="it">Ci sono altri costi obbligatori da pagare a parte?</span><span class="pl">Czy są inne obowiązkowe opłaty płatne osobno?</span></span>
+<div class="choices">
+<label><input type="radio" name="costi_extra" value="No" required><span class="it">No, il prezzo è finale</span><span class="pl">Nie, cena jest końcowa</span></label>
+<label><input type="radio" name="costi_extra" value="Sì" id="extraSi"><span class="it">Sì</span><span class="pl">Tak</span></label>
+</div></div>
+<div class="f" id="extraBox" hidden><label class="req" for="costi_extra_note"><span class="it">Quali costi e quanto? Li aggiungiamo noi al prezzo finale.</span><span class="pl">Jakie opłaty i ile? Doliczymy je do ceny końcowej.</span></label><textarea id="costi_extra_note" name="costi_extra_note" data-ph-it="es. pulizia finale 40 € a soggiorno; aria condizionata 5 € al giorno" data-ph-pl="np. sprzątanie końcowe 40 € za pobyt; klimatyzacja 5 € dziennie"></textarea></div>
+<div class="f"><span class="lbl req"><span class="it">Per soggiorni lunghi fai uno sconto o accetti di trattare il prezzo?</span><span class="pl">Czy przy dłuższych pobytach dajesz rabat lub negocjujesz cenę?</span></span>
+<div class="choices">
+<label><input type="radio" name="sconto" value="No" required><span class="it">No</span><span class="pl">Nie</span></label>
+<label><input type="radio" name="sconto" value="Sì, sconto fisso" id="scontoFisso"><span class="it">Sì, sconto fisso</span><span class="pl">Tak, stały rabat</span></label>
+<label><input type="radio" name="sconto" value="Sì, da trattare caso per caso" id="scontoTratta"><span class="it">Sì, da trattare caso per caso</span><span class="pl">Tak, do negocjacji w każdym przypadku</span></label>
+</div></div>
+<div class="f" id="scontoBox" hidden><label for="sconto_note"><span class="it">Da quante notti e di quanto?</span><span class="pl">Od ilu nocy i jaki?</span></label><input type="text" id="sconto_note" name="sconto_note" data-ph-it="es. -10% da 7 notti, -20% da 28 notti" data-ph-pl="np. -10% od 7 nocy, -20% od 28 nocy"></div>
 <div class="f"><label for="prezzi_note"><span class="it">Altre informazioni sui prezzi (facoltativo)</span><span class="pl">Inne informacje o cenach (opcjonalnie)</span></label>
-<span class="hint"><span class="it">Se c'è qualcosa che non ti abbiamo chiesto – sconti per soggiorni lunghi, servizi extra, condizioni particolari – scrivilo qui.</span><span class="pl">Jeśli czegoś nie zapytaliśmy – rabaty za dłuższe pobyty, dodatkowe usługi, szczególne warunki – napisz to tutaj.</span></span>
+<span class="hint"><span class="it">Servizi extra a pagamento, cauzione, condizioni particolari…</span><span class="pl">Dodatkowe płatne usługi, kaucja, szczególne warunki…</span></span>
 <textarea id="prezzi_note" name="prezzi_note"></textarea></div>
 </fieldset>
 
-<fieldset data-step="3">
-<legend><span class="it">6. Zona e parcheggio</span><span class="pl">6. Okolica i parking</span></legend>
+<fieldset data-step="4">
+<legend><span class="it">8. Disponibilità e calendario</span><span class="pl">8. Dostępność i kalendarz</span></legend>
+<div class="f"><span class="lbl req"><span class="it">Come teniamo aggiornate le date occupate?</span><span class="pl">Jak aktualizujemy zajęte terminy?</span></span>
+<div class="choices col">
+<label><input type="radio" name="calendario" value="Collegare il calendario iCal" required id="calIcal"><span class="it">Collegate il mio calendario di Booking, Airbnb o altro sito (link iCal)</span><span class="pl">Podłączcie mój kalendarz z Booking, Airbnb lub innej strony (link iCal)</span></label>
+<label><input type="radio" name="calendario" value="Calendario Moya Rooms aggiornato da me"><span class="it">Aggiorno io il calendario online che mi date voi</span><span class="pl">Sam aktualizuję kalendarz online, który od Was dostanę</span></label>
+<label><input type="radio" name="calendario" value="Mi chiedete la disponibilità ogni volta"><span class="it">Chiedetemi la disponibilità ogni volta</span><span class="pl">Pytajcie mnie o dostępność za każdym razem</span></label>
+</div></div>
+<div class="f" id="icalBox" hidden><label class="req" for="ical"><span class="it">Link iCal (esportazione calendario)</span><span class="pl">Link iCal (eksport kalendarza)</span></label>
+<span class="hint"><span class="it">Su Booking: Tariffe e disponibilità → Sincronizza calendari → Esporta. Su Airbnb: Calendario → Disponibilità → Esporta calendario. Se più siti, mettine uno per riga.</span><span class="pl">Booking: Ceny i dostępność → Synchronizuj kalendarze → Eksportuj. Airbnb: Kalendarz → Dostępność → Eksportuj kalendarz. Jeśli kilka stron, wpisz po jednym linku w wierszu.</span></span>
+<textarea id="ical" name="ical" style="min-height:70px" inputmode="url"></textarea></div>
+<div class="f"><label for="link_annunci"><span class="it">Il tuo alloggio è già su Booking, Airbnb o altri siti? Incolla i link (facoltativo)</span><span class="pl">Czy Twój obiekt jest już na Booking, Airbnb lub innych stronach? Wklej linki (opcjonalnie)</span></label>
+<textarea id="link_annunci" name="link_annunci" style="min-height:70px"></textarea></div>
+</fieldset>
+
+<!-- ================= PASSO 5 ================= -->
+<fieldset data-step="5">
+<legend><span class="it">9. Zona e parcheggio</span><span class="pl">9. Okolica i parking</span></legend>
 <p class="hint" style="margin:0 0 14px"><span class="it">Aeroporto, autobus, treni, biglietti e ZTL li verifichiamo noi. Qui ci servono solo le cose che sai tu.</span><span class="pl">Dojazd z lotniska, autobusy, pociągi, bilety i strefy ZTL sprawdzamy sami. Tu potrzebujemy tylko tego, co wiesz Ty.</span></p>
 <div class="f"><span class="lbl req"><span class="it">Dove si parcheggia?</span><span class="pl">Gdzie można zaparkować?</span></span>
 <div class="choices">
@@ -250,34 +376,26 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 <div class="f"><label for="consiglio"><span class="it">Un consiglio per gli ospiti: la fermata più comoda, dove mangiare, la spiaggia che preferisci</span><span class="pl">Rada dla gości: najwygodniejszy przystanek, gdzie zjeść, Twoja ulubiona plaża</span></label><textarea id="consiglio" name="consiglio"></textarea></div>
 </fieldset>
 
-<fieldset data-step="3">
-<legend><span class="it">7. Foto</span><span class="pl">7. Zdjęcia</span></legend>
-<p class="hint" style="margin:0 0 14px"><span class="it">Foto orizzontali, con luce del giorno e stanze in ordine. Almeno una foto per ogni stanza, più l'esterno e la vista. Niente collage, scritte o loghi.</span><span class="pl">Zdjęcia w poziomie, przy dziennym świetle, w uporządkowanych wnętrzach. Co najmniej jedno zdjęcie każdego pomieszczenia oraz budynek z zewnątrz i widok. Bez kolaży, napisów i logo.</span></p>
-<label class="drop" for="foto">
-<strong><span class="it">Tocca qui per scegliere le foto</span><span class="pl">Dotknij tutaj, aby wybrać zdjęcia</span></strong>
-<span class="mini"><span class="it">Da 8 a 25 foto. Puoi aggiungerne altre in più volte.</span><span class="pl">Od 8 do 25 zdjęć. Możesz dodawać je w kilku turach.</span></span>
-</label>
-<input type="file" id="foto" accept="image/*" multiple hidden>
-<div class="thumbs2" id="thumbs"></div>
-<div class="count" id="count"></div>
-<div class="f" style="margin-top:16px"><label for="copertina"><span class="it">Quale foto vuoi come prima? (facoltativo)</span><span class="pl">Które zdjęcie ma być główne? (opcjonalnie)</span></label><input type="text" id="copertina" name="copertina" data-ph-it="es. la n. 3, la terrazza" data-ph-pl="np. nr 3, taras"></div>
-<div class="f"><label for="video"><span class="it">Link a un video o tour virtuale (facoltativo)</span><span class="pl">Link do filmu lub wirtualnego spaceru (opcjonalnie)</span></label><input type="url" id="video" name="video" inputmode="url"></div>
+<fieldset data-step="5">
+<legend><span class="it">10. Altri alloggi</span><span class="pl">10. Inne obiekty</span></legend>
+<div class="f"><span class="lbl req"><span class="it">Hai altri alloggi da affittare (tuoi o che gestisci)?</span><span class="pl">Czy masz inne obiekty na wynajem (własne lub zarządzane)?</span></span>
+<div class="choices">
+<label><input type="radio" name="altri_alloggi" value="Sì" required id="altriSi"><span class="it">Sì</span><span class="pl">Tak</span></label>
+<label><input type="radio" name="altri_alloggi" value="No"><span class="it">No</span><span class="pl">Nie</span></label>
+</div></div>
+<div class="f" id="altriBox" hidden><label for="altri_alloggi_note"><span class="it">Quanti e dove? Ti mandiamo il modulo anche per quelli.</span><span class="pl">Ile i gdzie? Wyślemy Ci formularz także dla nich.</span></label><textarea id="altri_alloggi_note" name="altri_alloggi_note" style="min-height:70px"></textarea></div>
 </fieldset>
 
-<fieldset data-step="4">
-<legend><span class="it">8. Prenotazioni e consensi</span><span class="pl">8. Rezerwacje i zgody</span></legend>
+<fieldset data-step="5">
+<legend><span class="it">11. Prenotazioni e consensi</span><span class="pl">11. Rezerwacje i zgody</span></legend>
 <p class="pnote"><span class="it"><strong>Come funzionano le richieste.</strong> I turisti mandano le richieste a noi, dal sito di Moya Rooms. Ti contattiamo noi per verificare la disponibilità e, quando la prenotazione è confermata, ti mandiamo i dati degli ospiti. Alla prenotazione il turista paga in anticipo solo la nostra quota: il prezzo che hai indicato te lo paga direttamente all'arrivo.</span><span class="pl"><strong>Jak działają zapytania.</strong> Turyści wysyłają zapytania do nas, przez stronę Moya Rooms. To my kontaktujemy się z Tobą, żeby sprawdzić dostępność, a po potwierdzeniu rezerwacji przesyłamy Ci dane gości. Przy rezerwacji turysta płaci z góry tylko naszą część, a podaną przez Ciebie cenę płaci Ci bezpośrednio na miejscu.</span></p>
 <div class="f"><span class="lbl req"><span class="it">Come preferisci essere contattato per le richieste?</span><span class="pl">Jak mamy się z Tobą kontaktować w sprawie zapytań?</span></span>
 <div class="choices">
-<label><input type="radio" name="contatto_pref" value="WhatsApp" required>WhatsApp</label>
+<label><input type="radio" name="contatto_pref" value="E-mail" required>E-mail</label>
 <label><input type="radio" name="contatto_pref" value="Telefonata"><span class="it">Telefonata</span><span class="pl">Telefon</span></label>
-<label><input type="radio" name="contatto_pref" value="E-mail">E-mail</label>
 </div></div>
-<div class="f"><label for="link_annunci"><span class="it">Il tuo alloggio è già su Booking, Airbnb o altri siti? Incolla i link (facoltativo)</span><span class="pl">Czy Twój obiekt jest już na Booking, Airbnb lub innych stronach? Wklej linki (opcjonalnie)</span></label>
-<span class="hint"><span class="it">Ci aiuta a controllare più velocemente la disponibilità.</span><span class="pl">Dzięki temu szybciej sprawdzimy dostępność.</span></span>
-<textarea id="link_annunci" name="link_annunci" style="min-height:70px"></textarea></div>
 <label class="consent"><input type="checkbox" name="consensi[]" value="Dati veri" required><span><span class="it">Dichiaro di essere il proprietario o un gestore autorizzato e che i dati inseriti sono corretti. *</span><span class="pl">Oświadczam, że jestem właścicielem lub upoważnionym zarządcą, a podane dane są prawdziwe. *</span></span></label>
-<label class="consent"><input type="checkbox" name="consensi[]" value="Diritti sulle foto e pubblicazione" required><span><span class="it">Dichiaro di avere i diritti sulle foto e autorizzo la pubblicazione su moyarooms.com e sui profili social di Moya Rooms. *</span><span class="pl">Oświadczam, że mam prawa do zdjęć, i zgadzam się na ich publikację na moyarooms.com oraz w profilach społecznościowych Moya Rooms. *</span></span></label>
+<label class="consent"><input type="checkbox" name="consensi[]" value="Diritti su foto e video e pubblicazione" required><span><span class="it">Dichiaro di avere i diritti sulle foto e sul video e autorizzo la pubblicazione su moyarooms.com e sui profili social di Moya Rooms. *</span><span class="pl">Oświadczam, że mam prawa do zdjęć i filmu, i zgadzam się na ich publikację na moyarooms.com oraz w profilach społecznościowych Moya Rooms. *</span></span></label>
 <label class="consent"><input type="checkbox" name="consensi[]" value="Prova gratuita" required><span><span class="it">So che la pubblicazione è gratuita nel periodo di prova, senza rinnovo automatico, e che posso chiedere in ogni momento di togliere l'annuncio. *</span><span class="pl">Wiem, że w okresie próbnym publikacja jest bezpłatna, bez automatycznego przedłużenia, i że w każdej chwili mogę poprosić o usunięcie ogłoszenia. *</span></span></label>
 <label class="consent"><input type="checkbox" name="consensi[]" value="Informativa privacy letta" required><span><span class="it">Ho letto l'<a href="/modulo/informativa.html" target="_blank">informativa sulla privacy</a>. *</span><span class="pl">Zapoznałem(-am) się z <a href="/modulo/informativa.html" target="_blank">informacją o ochronie danych</a>. *</span></span></label>
 </fieldset>
@@ -306,6 +424,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 </footer>
 
 <script src="/js/mr.js?v=1" defer></script>
-<script src="/modulo/modulo.js?v=6"></script>
+<script src="/js/leaflet/leaflet.js"></script>
+<script src="/modulo/modulo.js?v=7"></script>
 </body>
 </html>

@@ -157,7 +157,71 @@
    "summary": "Całe mieszkanie: 1 sypialnia + salon z rozkładaną sofą (to nie są dwie sypialnie) · 1 łazienka · kuchnia · Wi-Fi · do 4 osób",
    "taxIncluded": true,
    "crib": true
-  }
+  },
+  "rooms": [
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia",
+    "d": "łóżko francuskie dla 2 osób; na życzenie łóżeczko dziecięce",
+    "img": [
+     "adriana-04",
+     "adriana-05"
+    ]
+   },
+   {
+    "t": "salon",
+    "n": "Salon",
+    "d": "rozkładana sofa dwuosobowa",
+    "img": [
+     "adriana-02"
+    ]
+   },
+   {
+    "t": "kuchnia",
+    "n": "Kuchnia z jadalnią",
+    "img": [
+     "adriana-03"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka",
+    "d": "prysznic, bidet, pralka",
+    "img": [
+     "adriana-06"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Patio",
+    "img": [
+     "adriana-07"
+    ]
+   },
+   {
+    "t": "budynek",
+    "n": "Wejście do budynku",
+    "img": [
+     "adriana-01b"
+    ]
+   },
+   {
+    "t": "okolica",
+    "n": "Okolica",
+    "d": "zatoczka San Giovanni Li Cuti tuż obok",
+    "img": [
+     "adriana-09",
+     "adriana-10"
+    ]
+   },
+   {
+    "t": "inne",
+    "n": "Korytarz",
+    "img": [
+     "adriana-08"
+    ]
+   }
+  ]
  },
  {
   "id": "peppe",
@@ -298,7 +362,82 @@
    "każdy pokój z własną łazienką",
    "balkony z widokiem na miasto",
    "salon z jadalnią dla gości"
-  ]
+  ],
+  "rooms": [
+   {
+    "t": "sypialnia",
+    "n": "Pokój trzyosobowy 1",
+    "d": "pokój z balkonem",
+    "img": [
+     "peppe-05",
+     "peppe-04"
+    ]
+   },
+   {
+    "t": "sypialnia",
+    "n": "Pokój trzyosobowy 2",
+    "d": "łóżko małżeńskie + pojedyncze",
+    "img": [
+     "peppe-02",
+     "peppe-03"
+    ]
+   },
+   {
+    "t": "salon",
+    "n": "Salon z jadalnią dla gości",
+    "img": [
+     "peppe-06",
+     "peppe-07"
+    ]
+   },
+   {
+    "t": "kuchnia",
+    "n": "Kącik kawowy",
+    "d": "ekspres do kawy, mikrofalówka, czajnik",
+    "img": [
+     "peppe-08"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka 1",
+    "d": "prywatna, z prysznicem i bidetem",
+    "img": [
+     "peppe-09"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka 2",
+    "d": "prywatna, z prysznicem i bidetem",
+    "img": [
+     "peppe-10"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Taras z widokiem na stare miasto",
+    "img": [
+     "peppe-01"
+    ]
+   },
+   {
+    "t": "budynek",
+    "n": "Brama kamienicy",
+    "img": [
+     "peppe-11"
+    ]
+   },
+   {
+    "t": "okolica",
+    "n": "Widok na uliczkę starego miasta",
+    "img": [
+     "peppe-12"
+    ]
+   }
+  ],
+  "bedrooms": 3,
+  "bathrooms": 3
  },
  {
   "id": "iwona",
@@ -339,7 +478,11 @@
    ],
    [
     "Większa grupa",
-    "Na stałe miejsca jest 9. Dla 10–12 osób możliwe dostawki – po uzgodnieniu, napisz o tym w zapytaniu."
+    "Na stałe miejsca jest 9. Dla 10–12 osób możliwe dostawki bez dopłaty – po uzgodnieniu, napisz o tym w zapytaniu."
+   ],
+   [
+    "W cenie",
+    "Podatek turystyczny, sprzątanie końcowe i dostawki – nic nie dopłacasz na miejscu."
    ],
    [
     "Zameldowanie / wymeldowanie",
@@ -478,8 +621,93 @@
    "maxGuests": 9,
    "minNights": 3,
    "badgeMode": "night",
-   "summary": "Całe mieszkanie 240 m² na dwóch poziomach: 4 sypialnie i 3 łazienki · do 9 osób, a po uzgodnieniu z dostawkami do 12 · cena ta sama bez względu na liczbę osób · minimum 3 noce"
-  }
+   "summary": "Całe mieszkanie 240 m² na dwóch poziomach: 4 sypialnie i 3 łazienki · do 9 osób, a po uzgodnieniu z dostawkami do 12 · cena ta sama bez względu na liczbę osób, z podatkiem turystycznym, sprzątaniem końcowym i dostawkami · minimum 3 noce",
+   "taxIncluded": true
+  },
+  "rooms": [
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia 1",
+    "d": "poziom dolny, łóżko małżeńskie",
+    "img": [
+     "iwona-07",
+     "iwona-08"
+    ]
+   },
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia 2",
+    "d": "poziom górny, łóżko małżeńskie",
+    "img": [
+     "iwona-09"
+    ]
+   },
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia 3",
+    "d": "poziom górny, łóżko małżeńskie i pojedyncze",
+    "img": [
+     "iwona-10"
+    ]
+   },
+   {
+    "t": "salon",
+    "n": "Salon",
+    "d": "z widokiem na park",
+    "img": [
+     "iwona-03",
+     "iwona-04"
+    ]
+   },
+   {
+    "t": "kuchnia",
+    "n": "Kuchnia z jadalnią",
+    "img": [
+     "iwona-05",
+     "iwona-06"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka 1",
+    "img": [
+     "iwona-11"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka 2",
+    "d": "z prysznicem",
+    "img": [
+     "iwona-12"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Balkon",
+    "d": "widok na park Villa Bonanno i katedrę",
+    "img": [
+     "iwona-14",
+     "iwona-02"
+    ]
+   },
+   {
+    "t": "okolica",
+    "n": "Widok na katedrę",
+    "img": [
+     "iwona-01"
+    ]
+   },
+   {
+    "t": "inne",
+    "n": "Schody na górny poziom",
+    "img": [
+     "iwona-13"
+    ]
+   }
+  ],
+  "bedrooms": 4,
+  "bathrooms": 3
  },
  {
   "id": "seba1",
@@ -637,7 +865,62 @@
    "minNights": 5,
    "taxIncluded": true,
    "summary": "Całe mieszkanie 65 m² na parterze: sypialnia, duża kuchnia z jadalnią i łóżkiem, łazienka i taras · do 4 osób · minimum 5 nocy"
-  }
+  },
+  "rooms": [
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia",
+    "d": "łóżko małżeńskie, okno balkonowe",
+    "img": [
+     "seba1-06",
+     "seba1-07"
+    ]
+   },
+   {
+    "t": "kuchnia",
+    "n": "Kuchnia z jadalnią i łóżkiem",
+    "d": "30 m², łóżko pojedyncze lub małżeńskie",
+    "img": [
+     "seba1-01",
+     "seba1-02",
+     "seba1-03",
+     "seba1-04",
+     "seba1-05"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka",
+    "d": "prysznic",
+    "img": [
+     "seba1-08",
+     "seba1-09"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Słoneczny taras",
+    "img": [
+     "seba1-12"
+    ]
+   },
+   {
+    "t": "budynek",
+    "n": "Budynek",
+    "d": "parter, niezależne wejście",
+    "img": [
+     "seba1-13"
+    ]
+   },
+   {
+    "t": "inne",
+    "n": "Korytarz i kącik z pralką",
+    "img": [
+     "seba1-11",
+     "seba1-10"
+    ]
+   }
+  ]
  },
  {
   "id": "seba2",
@@ -850,6 +1133,94 @@
     "Całe piętro, do 8 osób",
     "oba mieszkania razem: 3 sypialnie, 2 kuchnie, 2 łazienki."
    ]
+  ],
+  "rooms": [
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia 1",
+    "img": [
+     "seba2-10"
+    ]
+   },
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia 2",
+    "img": [
+     "seba2-11"
+    ]
+   },
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia 3",
+    "img": [
+     "seba2-12"
+    ]
+   },
+   {
+    "t": "kuchnia",
+    "n": "Kuchnia z jadalnią",
+    "d": "z rozkładaną sofą dwuosobową",
+    "img": [
+     "seba2-05",
+     "seba2-06",
+     "seba2-07"
+    ]
+   },
+   {
+    "t": "salon",
+    "n": "Część dzienna z rozkładaną sofą",
+    "img": [
+     "seba2-08"
+    ]
+   },
+   {
+    "t": "kuchnia",
+    "n": "Druga kuchnia",
+    "img": [
+     "seba2-09"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka 1",
+    "d": "z prysznicem",
+    "img": [
+     "seba2-13"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka 2",
+    "d": "z pralką",
+    "img": [
+     "seba2-14"
+    ]
+   },
+   {
+    "t": "basen",
+    "n": "Basen",
+    "d": "wspólny dla gości willi, połowa kwietnia – koniec października",
+    "img": [
+     "seba2-01",
+     "seba2-02",
+     "zagara-05"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Taras",
+    "img": [
+     "seba2-03",
+     "seba2-04"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Ogród",
+    "img": [
+     "seba2-15"
+    ]
+   }
   ]
  }
 ]

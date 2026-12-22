@@ -138,6 +138,12 @@ def apt_ld(a):
         d["occupancy"] = {"@type": "QuantitativeValue", "minValue": 1, "maxValue": a['pricing']['maxGuests']}
     if a.get('equip'):
         d["amenityFeature"] = [{"@type": "LocationFeatureSpecification", "name": x, "value": True} for x in a['equip']]
+    nb = a.get('bedrooms') or sum(1 for r in a.get('rooms', []) if r['t'] == 'sypialnia')
+    nl = a.get('bathrooms') or sum(1 for r in a.get('rooms', []) if r['t'] == 'lazienka')
+    if nb:
+        d["numberOfBedrooms"] = nb
+    if nl:
+        d["numberOfBathroomsTotal"] = nl
     if a.get('cin'):
         d["identifier"] = {"@type": "PropertyValue", "propertyID": "CIN", "value": a['cin']}
     return d
@@ -248,7 +254,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 </footer>
 
 {lightbox() if gal else ''}{galjs}<script src="/js/mr.js?v=1" defer></script>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v=2" defer></script>
 </body>
 </html>
 '''
@@ -284,14 +290,15 @@ def price_badge(a):
     if not pr:
         return ''
     mn, mg = pr.get('minNights', 1), pr.get('badgeGuests', pr['maxGuests'])
+    seasons = [pr['night'][k] for k in ('low', 'mid', 'high') if k in pr['night']]
     if pr.get('badgeMode') == 'night':
-        amount = min(pr['night']['low'] + pr['night']['high'])
+        amount = min(v for x in seasons for v in x)
         small = f"za noc, do {pr['maxGuests']} osób"
     elif mn > 1:
-        amount = min(pr['night']['low'][mg - 1], pr['night']['high'][mg - 1]) * mn
+        amount = min(x[mg - 1] for x in seasons) * mn
         small = f"{mn} nocy dla {mg} osób"
     else:
-        amount = min(pr['night']['low'] + pr['night']['high'])
+        amount = min(v for x in seasons for v in x)
         small = 'za noc, całe mieszkanie'
     return f'<span class="pbadge"><b>od {amount} €</b>{small}</span>'
 
@@ -551,7 +558,7 @@ def build_city(c):
 def calc_box(a, wa_t):
     """Kalkulator ceny + wolne terminy (z kalendarza) + formularz zapytania wysyłany e-mailem."""
     pr = a['pricing']
-    data = {'apt': a['id'], 'high': pr['high'], 'night': pr['night'], 'deposit': pr['deposit'],
+    data = {'apt': a['id'], 'high': pr['high'], 'mid': pr.get('mid'), 'night': pr['night'], 'deposit': pr['deposit'],
             'maxGuests': pr['maxGuests'], 'minNights': pr.get('minNights', 1), 'tax': bool(pr.get('taxIncluded'))}
     js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     opts = ''.join(f'<option value="{i}"{" selected" if i == min(2, pr["maxGuests"]) else ""}>{i} {"osoba" if i == 1 else ("osoby" if i < 5 else "osób")}</option>'
@@ -587,9 +594,41 @@ def calc_box(a, wa_t):
 <p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 <script type="application/json" id="calcData">{js}</script>
-<script src="/js/calc.js?v=8" defer></script>
+<script src="/js/calc.js?v=9" defer></script>
 </aside>
 '''
+
+
+# Tipi di stanza standard (stessi del modulo proprietari)
+ROOM_ORDER = ['sypialnia', 'salon', 'kuchnia', 'lazienka', 'zewnatrz', 'basen', 'budynek', 'okolica', 'inne']
+
+
+def apt_photos(a):
+    """Foto nell'ordine delle stanze: [(nome, didascalia, stanza)], più l'indice per nome."""
+    alt = dict((n, c) for n, c in a['imgs'])
+    seq = []
+    for r in a.get('rooms', []):
+        for n in r['img']:
+            seq.append((n, alt[n], r['n']))
+    done = {n for n, _, _ in seq}
+    seq += [(n, c, '') for n, c in a['imgs'] if n not in done]
+    return seq, {n: i for i, (n, _, _) in enumerate(seq)}
+
+
+def rooms_html(a, idx):
+    rooms = a.get('rooms') or []
+    if not rooms:
+        return ''
+    out = []
+    for r in rooms:
+        n0 = r['img'][0]
+        cnt = len(r['img'])
+        badge = f'<span class="rc-n">{cnt} {plural_zdjec(cnt)}</span>' if cnt > 1 else ''
+        d = f'<span class="rc-d">{e(r["d"])}</span>' if r.get('d') else ''
+        out.append(f'<button class="rc" data-i="{idx[n0]}" aria-label="Zdjęcia: {e(r["n"])}">'
+                   f'<span class="rc-img">{pic(n0, r["n"], "(max-width: 700px) 45vw, 220px")}{badge}</span>'
+                   f'<span class="rc-t">{e(r["n"])}</span>{d}</button>')
+    return '<h2 id="pomieszczenia">Pomieszczenia i zdjęcia</h2><div class="rooms">' + ''.join(out) + '</div>'
 
 
 def build_apt(a):
@@ -597,13 +636,15 @@ def build_apt(a):
     u = url_of(a)
     cr, ld = crumbs([('Moya Rooms', '/'), (c['name'], f"/{c['slug']}/"), (a['title'], None)])
     n = len(a['imgs'])
+    seq, idx = apt_photos(a)
     gal_btns = []
     for i, (name, cap) in enumerate(a['imgs'][:5]):
         extra = (f'<span class="all">Wszystkie zdjęcia ({n})</span>' + price_badge(a)) if i == 0 else ''
         sizes = '(max-width: 700px) 92vw, 620px' if i == 0 else '(max-width: 700px) 1px, 300px'
-        gal_btns.append(f'<button data-i="{i}" aria-label="Otwórz zdjęcie: {e(cap)}">' + pic(name, a['title'] + ' ' + c['loc'] + ' – ' + cap, sizes, eager=(i == 0)) + f'{extra}</button>')
-    thumbs = ''.join(f'<button data-i="{i}" aria-label="Otwórz zdjęcie: {e(cap)}">' + pic(name, cap, '(max-width: 700px) 45vw, 200px') + '</button>'
-                     for i, (name, cap) in enumerate(a['imgs']))
+        gal_btns.append(f'<button data-i="{idx[name]}" aria-label="Otwórz zdjęcie: {e(cap)}">' + pic(name, a['title'] + ' ' + c['loc'] + ' – ' + cap, sizes, eager=(i == 0)) + f'{extra}</button>')
+    thumbs = rooms_html(a, idx) or ('<h2>Wszystkie zdjęcia</h2><div class="thumbs">' + ''.join(
+        f'<button data-i="{idx[name]}" aria-label="Otwórz zdjęcie: {e(cap)}">' + pic(name, cap, '(max-width: 700px) 45vw, 200px') + '</button>'
+        for name, cap in a['imgs']) + '</div>')
     tags = ''.join(f'<span>{e(t)}</span>' for t in a.get('tags', []))
     units = ''
     if a.get('units'):
@@ -644,11 +685,10 @@ def build_apt(a):
 <h2>Opis</h2>
 <p class="desc">{e(a.get('desc', ''))}</p>
 {'<div class="tags" style="margin-top:16px">' + tags + '</div>' if tags else ''}
+{thumbs}
 {units}
 {equip}
 {info}
-<h2>Wszystkie zdjęcia</h2>
-<div class="thumbs">{thumbs}</div>
 </div>
 {side}
 </div>
@@ -667,7 +707,7 @@ def build_apt(a):
     meta = f"{a['h1']}: {desc}"
     if len(meta) > 158:
         meta = meta[:155].rsplit(' ', 1)[0].rstrip(',.–- ') + '…'
-    gal = [[img(nm), cap] for nm, cap in a['imgs']]
+    gal = [[img(nm), cap, room] for nm, cap, room in seq]
     return page(path=u, title=f"{a['h1']} | Moya Rooms", description=meta, body=body,
                 og_image=img(a.get('cover') or a['imgs'][0][0]), jsonld=[apt_ld(a), ld], gal={'name': a['title'], 'imgs': gal}, wa_text=wa_t,
                 car=c.get('car'), apt=a)

@@ -26,7 +26,18 @@
   function eur(n) { return n.toLocaleString('pl-PL') + ' €'; }
   function noce(n) { return n === 1 ? 'noc' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'noce' : 'nocy'); }
   function osoby(n) { return n === 1 ? 'osoba' : (n < 5 ? 'osoby' : 'osób'); }
-  function season(s) { var md = s.slice(5); return md >= D.high.from && md <= D.high.to ? 'high' : 'low'; }
+  // sezony: wysoki, opcjonalnie średni (jeden lub kilka okresów MM-DD), reszta roku – niski
+  function inSeason(md, r) {
+    if (!r) return false;
+    var L = r.length ? r : [r];
+    for (var i = 0; i < L.length; i++) {
+      var f = L[i].from, t = L[i].to;
+      if (f <= t ? (md >= f && md <= t) : (md >= f || md <= t)) return true;
+    }
+    return false;
+  }
+  function season(s) { var md = s.slice(5); return inSeason(md, D.high) ? 'high' : (D.mid && inSeason(md, D.mid) ? 'mid' : 'low'); }
+  function minNight(p) { var v = [D.night.low[p - 1], D.night.high[p - 1]]; if (D.night.mid) v.push(D.night.mid[p - 1]); return Math.min.apply(null, v); }
 
   var today = iso(new Date());
   var busy = {};
@@ -70,9 +81,9 @@
 
   function update() {
     var p = +sel.value;
-    var low = D.night.low[p - 1], high = D.night.high[p - 1];
-    from.innerHTML = 'Od <b>' + eur(Math.min(low, high)) + '</b> za noc za całe mieszkanie (' + p + ' ' + osoby(p) + ')' +
-      (MIN > 1 ? ', minimum ' + MIN + ' ' + noce(MIN) + ': od <b>' + eur(Math.min(low, high) * MIN) + '</b>' : '');
+    var lo = minNight(p);
+    from.innerHTML = 'Od <b>' + eur(lo) + '</b> za noc za całe mieszkanie (' + p + ' ' + osoby(p) + ')' +
+      (MIN > 1 ? ', minimum ' + MIN + ' ' + noce(MIN) + ': od <b>' + eur(lo * MIN) + '</b>' : '');
     if (a && d) {
       var n = nightsBetween(a, d), q = quote(a, d, p);
       res.hidden = false;

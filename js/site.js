@@ -19,10 +19,12 @@
   const li = document.getElementById('lbImg'), lc = document.getElementById('lbC');
   let i = 0, last = null;
   const show = () => {
-    const [src, cap] = G.imgs[i];
+    const [src, cap, room] = G.imgs[i];
     li.src = src;
     li.alt = G.name + ' – ' + cap;
-    lc.textContent = cap + ' (' + (i + 1) + '/' + G.imgs.length + ')';
+    // nazwa pomieszczenia, jeśli podpis jej nie powtarza
+    const lead = room && cap.toLowerCase().indexOf(room.toLowerCase()) !== 0 ? room + ' — ' : '';
+    lc.textContent = lead + cap + ' (' + (i + 1) + '/' + G.imgs.length + ')';
   };
   const open = n => { last = document.activeElement; i = n; show(); lb.classList.add('on'); document.getElementById('lbX').focus(); };
   const close = () => { lb.classList.remove('on'); if (last) last.focus(); };

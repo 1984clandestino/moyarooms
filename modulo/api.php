@@ -4,7 +4,8 @@
  * Riceve le risposte e le foto, le salva in _zgloszenia/ (non accessibile dal web)
  * e invia un'email a info@moyarooms.com con risposte, foto in allegato e link allo ZIP.
  *
- * Azioni (POST): start, photo, finish.  Azioni (GET): zip, ping, csv.
+ * Azioni (POST): start, photo (foto per stanza), chunk (video o regolamento a pezzi), finish.
+ * Azioni (GET): zip, file (video/regolamento), ping, csv.
  * csv = elenco di tutti i moduli per il foglio Google «Proprietari case vacanze» (IMPORTDATA).
  * La chiave dell'elenco sta solo nella formula del foglio: qui c'è soltanto la sua impronta SHA-256.
  */
@@ -14,7 +15,10 @@ date_default_timezone_set('Europe/Rome');
 const TO_EMAIL   = 'info@moyarooms.com';
 const FROM_EMAIL = 'info@moyarooms.com';
 const SITE       = 'https://moyarooms.com';
-const MAX_PHOTOS = 30;
+const MAX_PHOTOS = 50;
+const MAX_VIDEO_BYTES = 400 * 1024 * 1024;
+const MAX_DOC_BYTES = 15 * 1024 * 1024;
+const MAX_CHUNK_BYTES = 9 * 1024 * 1024;
 const MAX_PHOTO_BYTES = 12 * 1024 * 1024;   // 12 MB per foto (il browser le riduce prima)
 const MAX_ATTACH_BYTES = 15 * 1024 * 1024;  // oltre questo, nell'email solo il link allo ZIP
 const MIN_FILL_SECONDS = 20;
@@ -53,20 +57,39 @@ function check_token(string $dir, string $k): array {
 
 // Etichette in italiano per l'email (le risposte arrivano con valori in italiano)
 const LABELS = [
-    'lingua' => 'Lingua del modulo', 'nome' => 'Nome e cognome', 'telefono' => 'Telefono / WhatsApp', 'email' => 'E-mail',
+    'lingua' => 'Lingua del modulo', 'nome' => 'Nome e cognome', 'telefono' => 'Telefono', 'email' => 'E-mail',
     'ruolo' => 'Ruolo', 'tipo' => 'Tipo di alloggio', 'localita' => 'Comune e provincia', 'regione' => 'Regione',
-    'indirizzo' => 'Indirizzo (non pubblico)', 'cin' => 'CIN', 'mq' => 'Metri quadrati', 'ospiti' => 'Ospiti massimi / letti aggiuntivi',
-    'letti' => 'Camere e letti', 'bagni' => 'Bagni', 'piano' => 'Piano, ascensore, scale', 'descrizione' => 'Descrizione del proprietario',
+    'indirizzo' => 'Indirizzo (non pubblico)', 'pin' => 'Posizione sulla mappa (non pubblica)', 'cin' => 'CIN', 'mq' => 'Metri quadrati',
+    'ospiti' => 'Persone al massimo', 'letti_extra' => 'Letti aggiuntivi / culla', 'piano' => 'Piano, ascensore, scale',
+    'affitto_parti' => 'Affitto intero o a parti', 'affitto_parti_note' => 'Parti affittabili',
+    'descrizione' => 'Descrizione del proprietario',
+    'stanze' => 'Stanze (letti, note, numero di foto)', 'letti' => 'Letti', 'bagni' => 'Bagni',
     'dotazioni' => 'Dotazioni', 'dotazioni_altro' => 'Altre dotazioni', 'piscina' => 'Piscina (mesi, privata/comune)',
     'checkin' => 'Check-in', 'checkout' => 'Check-out', 'minimo' => 'Soggiorno minimo', 'apertura' => 'Mesi di apertura',
-    'min_bassa' => 'Notti minime – bassa stagione', 'min_alta' => 'Notti minime – alta stagione', 'alta_periodo' => 'Periodo di alta stagione',
-    'prezzi' => 'Prezzi a notte, alloggio intero (tassa di soggiorno inclusa)', 'prezzi_note' => 'Altre informazioni sui prezzi',
-    'animali' => 'Animali', 'fumo_feste' => 'Fumo e feste', 'tassa' => 'Tassa di soggiorno', 'prezzo' => 'Prezzo indicativo (non pubblico)',
-    'lingue' => 'Lingue parlate', 'parcheggio' => 'Parcheggio', 'vicino' => 'Cosa c\'è vicino', 'consiglio' => 'Consiglio da locale',
-    'copertina' => 'Foto di copertina', 'video' => 'Video / tour', 'wa_turisti' => 'WhatsApp per le richieste dei turisti',
-    'contatto_pref' => 'Contatto preferito per le richieste', 'link_annunci' => 'Link ad altri annunci (Booking, Airbnb…)',
-    'consensi' => 'Consensi',
+    'animali' => 'Animali', 'fumo_feste' => 'Fumo e feste', 'regolamento' => 'Regolamento della struttura', 'regolamento_testo' => 'Testo del regolamento',
+    'lingue' => 'Lingue parlate',
+    'prezzo_tipo' => 'Tipo di prezzo', 'media' => 'Media stagione', 'alta_periodo' => 'Periodo di alta stagione', 'media_periodo' => 'Periodo di media stagione',
+    'prezzi' => 'Prezzi a notte (prezzo finale)', 'min_bassa' => 'Notti minime – bassa stagione', 'min_media' => 'Notti minime – media stagione',
+    'min_alta' => 'Notti minime – alta stagione', 'compreso' => 'Compreso nel prezzo', 'costi_extra' => 'Altri costi obbligatori',
+    'costi_extra_note' => 'Quali costi obbligatori e quanto', 'sconto' => 'Sconto o trattativa per soggiorni lunghi', 'sconto_note' => 'Dettagli dello sconto',
+    'prezzi_note' => 'Altre informazioni sui prezzi', 'tassa' => 'Tassa di soggiorno', 'prezzo' => 'Prezzo indicativo (non pubblico)',
+    'calendario' => 'Calendario delle date occupate', 'ical' => 'Link iCal', 'link_annunci' => 'Link ad altri annunci (Booking, Airbnb…)',
+    'parcheggio' => 'Parcheggio', 'vicino' => 'Cosa c\'è vicino', 'consiglio' => 'Consiglio da locale',
+    'altri_alloggi' => 'Altri alloggi da affittare', 'altri_alloggi_note' => 'Altri alloggi: quanti e dove',
+    'copertina' => 'Foto di copertina', 'video' => 'Link a video / tour',
+    'contatto_pref' => 'Contatto preferito per le richieste', 'consensi' => 'Consensi',
 ];
+
+// Nomi delle stanze per le foto
+function cat_label(string $c): string {
+    if (preg_match('/^camera-(\d+)$/', $c, $m)) return 'Camera da letto ' . $m[1];
+    if (preg_match('/^bagno-(\d+)$/', $c, $m)) return 'Bagno ' . $m[1];
+    return ['soggiorno' => 'Soggiorno', 'cucina' => 'Cucina', 'esterni' => 'Balcone, terrazza o giardino', 'piscina' => 'Piscina',
+            'edificio' => 'Esterno dell\'edificio e ingresso', 'dintorni' => 'Vista e dintorni', 'altre' => 'Altre foto'][$c] ?? 'Altre foto';
+}
+function cat_ok(string $c): string {
+    return preg_match('/^(camera-\d{1,2}|bagno-\d{1,2}|soggiorno|cucina|esterni|piscina|edificio|dintorni|altre)$/', $c) ? $c : 'altre';
+}
 
 $action = $_GET['action'] ?? $_POST['action'] ?? '';
 
@@ -76,7 +99,7 @@ if ($action === 'ping') {
          'mail' => function_exists('mail'), 'zip' => class_exists('ZipArchive'), 'gd' => function_exists('getimagesize')]);
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' && $action !== 'zip' && $action !== 'csv') out(['ok' => false, 'error' => 'method'], 405);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' && $action !== 'zip' && $action !== 'csv' && $action !== 'file') out(['ok' => false, 'error' => 'method'], 405);
 if (!is_dir($STORE) && !@mkdir($STORE, 0750, true)) out(['ok' => false, 'error' => 'storage'], 500);
 
 // ---------- 1. start: salva le risposte ----------
@@ -128,12 +151,48 @@ if ($action === 'photo') {
     $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$info['mime'] ?? ''] ?? null;
     if (!$ext) out(['ok' => false, 'error' => 'not_image'], 400);
     $n = ($meta['photos'] ?? 0) + 1;
+    $cat = cat_ok((string)($_POST['cat'] ?? 'altre'));
     $orig = preg_replace('/[^A-Za-z0-9._-]+/', '_', basename((string)($_POST['nome_file'] ?? $f['name'])));
-    $name = sprintf('%02d', $n) . '-' . substr(pathinfo($orig, PATHINFO_FILENAME), 0, 40) . '.' . $ext;
+    $name = sprintf('%02d', $n) . '-' . $cat . '-' . substr(pathinfo($orig, PATHINFO_FILENAME), 0, 30) . '.' . $ext;
     if (!move_uploaded_file($f['tmp_name'], $dir . '/foto/' . $name)) out(['ok' => false, 'error' => 'save'], 500);
     $meta['photos'] = $n;
+    $meta['list'][] = [$name, $cat];
+    if (($_POST['cover'] ?? '') === '1') $meta['cover'] = $name;
     file_put_contents($dir . '/meta.json', json_encode($meta));
     out(['ok' => true, 'n' => $n]);
+}
+
+// ---------- 2b. chunk: video o regolamento, a pezzi da 8 MB ----------
+if ($action === 'chunk') {
+    $dir = sub_dir($STORE, (string)($_POST['id'] ?? ''));
+    $meta = check_token($dir, (string)($_POST['k'] ?? ''));
+    if (!empty($meta['done'])) out(['ok' => false, 'error' => 'closed'], 400);
+    $kind = ($_POST['kind'] ?? '') === 'doc' ? 'doc' : 'video';
+    $idx = (int)($_POST['idx'] ?? -1); $total = (int)($_POST['total'] ?? 0); $size = (int)($_POST['size'] ?? 0);
+    $max = $kind === 'video' ? MAX_VIDEO_BYTES : MAX_DOC_BYTES;
+    if ($size <= 0 || $size > $max || $total < 1 || $total > 60 || $idx < 0 || $idx >= $total) out(['ok' => false, 'error' => 'too_big'], 400);
+    $f = $_FILES['part'] ?? null;
+    if (!$f || $f['error'] !== UPLOAD_ERR_OK || $f['size'] > MAX_CHUNK_BYTES) out(['ok' => false, 'error' => 'upload'], 400);
+    $ext = strtolower(pathinfo((string)($_POST['name'] ?? ''), PATHINFO_EXTENSION));
+    $allowed = $kind === 'video' ? ['mp4', 'mov', 'm4v', '3gp', 'webm', 'avi', 'mkv'] : ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic'];
+    if (!in_array($ext, $allowed, true)) $ext = $kind === 'video' ? 'mp4' : 'pdf';
+    $name = $kind . '.' . $ext;
+    $path = $dir . '/' . $name;
+    $done = (int)($meta[$kind . '_parts'] ?? 0);
+    if ($idx === 0) { @unlink($path); $done = 0; }
+    if ($idx !== $done) {
+        if ($idx < $done) out(['ok' => true, 'dup' => true]);   // pezzo già ricevuto (nuovo tentativo)
+        out(['ok' => false, 'error' => 'order'], 400);
+    }
+    $in = fopen($f['tmp_name'], 'rb'); $o = fopen($path, 'ab');
+    if (!$in || !$o) out(['ok' => false, 'error' => 'save'], 500);
+    stream_copy_to_stream($in, $o); fclose($in); fclose($o);
+    clearstatcache(true, $path);
+    if (filesize($path) > $max) { @unlink($path); out(['ok' => false, 'error' => 'too_big'], 400); }
+    $meta[$kind . '_parts'] = $idx + 1;
+    if ($idx + 1 === $total) $meta[$kind] = $name;
+    file_put_contents($dir . '/meta.json', json_encode($meta));
+    out(['ok' => true, 'part' => $idx + 1]);
 }
 
 // ---------- 3. finish: invia l'email ----------
@@ -151,13 +210,23 @@ if ($action === 'finish') {
     $lines = ["Nuovo modulo proprietario su moyarooms.com", "Codice: $id", ''];
     foreach (LABELS as $key => $label) {
         if (($a[$key] ?? '') === '') continue;
-        $lines[] = $label . ":\n" . $a[$key] . "\n";
+        $v = $a[$key];
+        if ($key === 'pin' && preg_match('/^-?\d+\.\d+,-?\d+\.\d+$/', $v)) $v .= "\nhttps://www.google.com/maps?q=" . $v;
+        $lines[] = $label . ":\n" . $v . "\n";
     }
+    // foto divise per stanza
+    $byCat = [];
+    foreach ($meta['list'] ?? [] as [$fn, $c]) $byCat[cat_label($c)][] = $fn;
     $lines[] = 'Foto ricevute: ' . count($photos);
-    $lines[] = "Tutte le foto in un file ZIP: $zipLink";
+    foreach ($byCat as $lab => $fns) $lines[] = '  ' . $lab . ': ' . count($fns) . ' (' . implode(', ', $fns) . ')';
+    if (!empty($meta['cover'])) $lines[] = 'Foto principale scelta: ' . $meta['cover'];
+    $lines[] = "Tutte le foto in un file ZIP (divise per stanza): $zipLink";
+    if (!empty($meta['video'])) $lines[] = 'Video (' . round(filesize($dir . '/' . $meta['video']) / 1048576, 1) . ' MB): ' . SITE . '/modulo/api.php?action=file&kind=video&id=' . rawurlencode($id) . '&k=' . rawurlencode($k);
+    if (!empty($meta['doc'])) $lines[] = 'Regolamento (file): ' . SITE . '/modulo/api.php?action=file&kind=doc&id=' . rawurlencode($id) . '&k=' . rawurlencode($k);
 
     $total = array_sum(array_map('filesize', $photos));
     $attach = $total <= MAX_ATTACH_BYTES ? $photos : [];
+    if (!empty($meta['doc']) && filesize($dir . '/' . $meta['doc']) <= 5 * 1024 * 1024 && $total + filesize($dir . '/' . $meta['doc']) <= MAX_ATTACH_BYTES) $attach[] = $dir . '/' . $meta['doc'];
     if (!$attach && $photos) $lines[] = '(Foto troppo pesanti per l\'allegato: scaricale dal link ZIP.)';
 
     $subject = 'Modulo proprietario: ' . ($a['localita'] ?? '') . ' – ' . ($a['nome'] ?? '');
@@ -179,13 +248,34 @@ if ($action === 'zip') {
     $z = new ZipArchive();
     $z->open($tmp, ZipArchive::OVERWRITE);
     $z->addFile($dir . '/risposte.json', 'risposte.json');
-    foreach (glob($dir . '/foto/*') ?: [] as $p) $z->addFile($p, 'foto/' . basename($p));
+    $meta = json_decode((string)@file_get_contents($dir . '/meta.json'), true) ?: [];
+    $cats = [];
+    foreach ($meta['list'] ?? [] as [$fn, $c]) $cats[$fn] = cat_label($c);
+    foreach (glob($dir . '/foto/*') ?: [] as $p) $z->addFile($p, 'foto/' . (isset($cats[basename($p)]) ? $cats[basename($p)] . '/' : '') . basename($p));
+    if (!empty($meta['doc']) && is_file($dir . '/' . $meta['doc'])) $z->addFile($dir . '/' . $meta['doc'], 'regolamento.' . pathinfo($meta['doc'], PATHINFO_EXTENSION));
     $z->close();
     header('Content-Type: application/zip');
     header('Content-Disposition: attachment; filename="moyarooms-' . $id . '.zip"');
     header('Content-Length: ' . filesize($tmp));
     readfile($tmp);
     @unlink($tmp);
+    exit;
+}
+
+// ---------- 4b. file: video o regolamento (link segreto nell'email) ----------
+if ($action === 'file') {
+    $id = (string)($_GET['id'] ?? '');
+    $dir = sub_dir($STORE, $id);
+    if (!is_master((string)($_GET['mk'] ?? ''))) check_token($dir, (string)($_GET['k'] ?? ''));
+    $meta = json_decode((string)@file_get_contents($dir . '/meta.json'), true) ?: [];
+    $kind = ($_GET['kind'] ?? '') === 'doc' ? 'doc' : 'video';
+    $name = (string)($meta[$kind] ?? '');
+    if ($name === '' || !is_file($dir . '/' . $name)) out(['ok' => false, 'error' => 'not_found'], 404);
+    $p = $dir . '/' . $name;
+    header('Content-Type: ' . (mime_content_type($p) ?: 'application/octet-stream'));
+    header('Content-Disposition: attachment; filename="moyarooms-' . $id . '-' . $name . '"');
+    header('Content-Length: ' . filesize($p));
+    readfile($p);
     exit;
 }
 
@@ -200,6 +290,12 @@ if ($action === 'csv') {
         'Notti min. alta stagione' => 'min_alta', 'Alta stagione' => 'alta_periodo',
         'Prezzi a notte (tassa di soggiorno inclusa)' => 'prezzi', 'Altre informazioni sui prezzi' => 'prezzi_note',
         'Altri annunci' => 'link_annunci', 'Foto ricevute' => null, 'Foto (ZIP)' => null, 'Modulo completo' => null,
+        // colonne aggiunte a dicembre 2026 (in fondo, per non spostare le altre)
+        'Posizione (mappa)' => 'pin', 'Persone max' => 'ospiti', 'Stanze' => 'stanze', 'Tipo di prezzo' => 'prezzo_tipo',
+        'Media stagione' => 'media_periodo', 'Notti min. media stagione' => 'min_media', 'Compreso nel prezzo' => 'compreso',
+        'Costi obbligatori extra' => 'costi_extra_note', 'Sconti soggiorni lunghi' => 'sconto', 'Dettagli sconto' => 'sconto_note',
+        'Calendario' => 'calendario', 'Link iCal' => 'ical', 'Regolamento' => 'regolamento', 'Altri alloggi' => 'altri_alloggi_note',
+        'Video' => null,
     ];
     header('Content-Type: text/csv; charset=utf-8');
     header('Cache-Control: no-store');
@@ -219,6 +315,8 @@ if ($action === 'csv') {
             if ($label === 'Foto ricevute') { $row[] = (string)count(glob($d . '/foto/*') ?: []); continue; }
             if ($label === 'Foto (ZIP)') { $row[] = SITE . '/modulo/api.php?action=zip&id=' . rawurlencode($id) . '&mk=' . rawurlencode((string)$_GET['mk']); continue; }
             if ($label === 'Modulo completo') { $row[] = !empty($m['done']) ? 'sì' : 'no'; continue; }
+            if ($label === 'Video') { $row[] = !empty($m['video']) ? SITE . '/modulo/api.php?action=file&kind=video&id=' . rawurlencode($id) . '&mk=' . rawurlencode((string)$_GET['mk']) : ''; continue; }
+            if ($label === 'Posizione (mappa)') { $v = (string)($a['pin'] ?? ''); $row[] = $v !== '' ? 'https://www.google.com/maps?q=' . $v : ''; continue; }
             $v = str_replace(["\r\n", "\n", "\r"], ' | ', (string)($a[$key] ?? ''));
             if ($key === 'telefono' && preg_match('/^\d{6,}$/', $v)) $v = substr($v, 0, 3) . ' ' . substr($v, 3); // resta testo nel foglio
             $row[] = $v;
@@ -236,6 +334,10 @@ function is_master(string $mk): bool {
 }
 
 function send_mail(string $to, string $subject, string $text, array $files, string $replyTo): bool {
+    if (getenv('MR_TEST')) { // prove in locale: niente e-mail, solo un file
+        file_put_contents(dirname(__DIR__) . '/_zgloszenia/test-mail.txt', "To: $to\nSubject: $subject\nReply-To: $replyTo\nAllegati: " . implode(', ', array_map('basename', $files)) . "\n\n" . $text);
+        return true;
+    }
     $b = 'mr' . bin2hex(random_bytes(8));
     $h = [];
     $h[] = 'From: Moya Rooms <' . FROM_EMAIL . '>';
