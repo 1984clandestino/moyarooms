@@ -17,6 +17,7 @@ RewriteRule ^jadwiga/?$ /marina-di-strongoli/apartament-przy-plazy/ [R=301,L]
 RewriteRule ^(aggiungi|modulo-proprietari)/?$ /modulo/?lang=it [R=302,L]
 RewriteRule ^(formularz|dodaj)/?$ /modulo/?lang=pl [R=302,L]
 RewriteRule ^(dla-wlascicieli|wlasciciele)/?$ /proprietari/?lang=pl [R=302,L]
+RewriteRule ^(per-proprietari|proprietario)/?$ /proprietari/?lang=it [R=302,L]
 
 # File di lavoro non pubblici
 RewriteRule ^(data|tools|_zgloszenia|_calendari|_zapytania)/ - [F,L]

@@ -227,7 +227,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 <a href="/#apartamenty">Apartamenty</a>
 <a href="/#rezerwacja" class="hide-s">Jak zarezerwować</a>
 <a href="#kontakt">Kontakt</a>
-<a class="own" href="/modulo/?lang=pl">Dodaj obiekt</a>
+<a class="own" href="/proprietari/?lang=pl">Dodaj obiekt</a>
 </div>
 </nav>
 </header>
@@ -251,7 +251,7 @@ def page(*, path, title, description, body, og_image='/img/og-home.jpg', jsonld=
 <footer class="band" style="padding-block:28px">
 <div class="wrap">
 <div><strong style="color:var(--brown)">Moya Rooms</strong> · MOYA RENT S.R.L.S. · P.IVA 03375650805 · Via Trapezzoli Sud 73, 89134 Reggio Calabria · tel. {WA_SHOW}</div>
-<div><a href="/modulo/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · <a href="#" data-cookies>Ustawienia cookies</a> · © <span id="y">2026</span></div>
+<div><a href="/proprietari/?lang=pl">Dla właścicieli: dodaj obiekt</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności i cookies</a> · <a href="#" data-cookies>Ustawienia cookies</a> · © <span id="y">2026</span></div>
 </div>
 </footer>
 

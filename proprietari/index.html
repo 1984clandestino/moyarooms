@@ -42,6 +42,9 @@ html[lang=it] .pl, html[lang=pl] .it{display:none!important}
 .p-cta .btn{border-color:#fff;color:#fff}
 .p-cta .btn.main{background:#fff;color:#8B5A3C}
 .p-cta a.tel{color:#fff;font-weight:500}
+.p-share{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.linkbtn{background:none;border:0;padding:6px 0;font:500 16px "DM Sans",sans-serif;color:var(--blue-ink);text-decoration:underline;cursor:pointer}
+.p-short{color:var(--soft);font-size:15px}
 @media(max-width:600px){.p-hero .acts .btn,.p-cta .acts .btn{flex:1 1 100%}}
 </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="PHw/VPaWr9HZqex3dYNvMA" async></script>
@@ -66,6 +69,7 @@ html[lang=it] .pl, html[lang=pl] .it{display:none!important}
 <a class="btn main it" href="/modulo/?lang=it">Compila il modulo</a><a class="btn main pl" href="/modulo/?lang=pl">Wypełnij formularz</a>
 <a class="btn it" href="mailto:info@moyarooms.com?subject=Il%20mio%20alloggio%20su%20Moya%20Rooms">Scrivici un'e-mail</a><a class="btn pl" href="mailto:info@moyarooms.com?subject=M%C3%B3j%20obiekt%20w%20Moya%20Rooms">Napisz e-mail</a>
 </div>
+<p class="p-share"><button type="button" class="linkbtn" data-share><span class="it">Copia o condividi il link di questa pagina</span><span class="pl">Skopiuj lub udostępnij link do tej strony</span></button> <span class="p-short"><span class="it">moyarooms.com/proprietari</span><span class="pl">moyarooms.com/dla-wlascicieli</span></span></p>
 <p class="p-free"><span class="it">Nel periodo di prova la pubblicazione è gratuita.</span><span class="pl">W okresie próbnym publikacja jest bezpłatna.</span></p>
 </div>
 </section>
@@ -148,6 +152,22 @@ html[lang=it] .pl, html[lang=pl] .it{display:none!important}
   const q = new URLSearchParams(location.search).get('lang');
   let s = null; try { s = localStorage.getItem('mr_lang'); } catch (e) {}
   set(q === 'pl' || q === 'it' ? q : s || ((navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'it'));
+})();
+</script>
+<script>
+(() => {
+  const b = document.querySelector('[data-share]');
+  if (!b) return;
+  b.addEventListener('click', async () => {
+    const pl = document.documentElement.lang === 'pl';
+    const url = pl ? 'https://moyarooms.com/dla-wlascicieli' : 'https://moyarooms.com/proprietari/?lang=it';
+    const title = pl ? 'Moya Rooms – dla właścicieli' : 'Moya Rooms – per i proprietari';
+    try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); } catch (e) { window.prompt(pl ? 'Skopiuj link:' : 'Copia il link:', url); return; }
+    const old = b.innerHTML;
+    b.textContent = pl ? 'Link skopiowany ✓' : 'Link copiato ✓';
+    setTimeout(() => { b.innerHTML = old; }, 2500);
+  });
 })();
 </script>
 </body>
