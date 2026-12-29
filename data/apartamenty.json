@@ -1527,5 +1527,340 @@
    "taxIncluded": true,
    "summary": "Całe mieszkanie 54 m², ok. 50 m od plaży: 2 sypialnie, salon z aneksem kuchennym, taras i balkon z widokiem na morze · do 6 osób · minimum 5 nocy (w sezonie wysokim 6)"
   }
+ },
+ {
+  "id": "aneta",
+  "name": "App. Aneta",
+  "region": "Kalabria",
+  "city": "Marina di Strongoli",
+  "where": "Marina di Strongoli (Tronca) koło Crotone · Viale Filottete, pierwsza linia przy plaży",
+  "cin": "IT101025C2MCBPFQ5B",
+  "desc": "Całe mieszkanie 65 m² w domu stojącym tuż przy szerokiej, piaszczystej plaży, z prywatnym wyjściem na plażę: sypialnia, przestronny salon z jadalnią, kuchnia oraz taras z panoramicznym widokiem na Morze Jońskie. Do 7 osób.",
+  "tags": [
+   "do 7 osób",
+   "65 m²",
+   "sypialnia + salon",
+   "1 łazienka",
+   "pierwsza linia, wyjście na plażę",
+   "taras z widokiem na morze",
+   "minimalny pobyt: 5 nocy"
+  ],
+  "equip": [
+   "Wi-Fi",
+   "klimatyzacja",
+   "ogrzewanie",
+   "w pełni wyposażona kuchnia",
+   "zmywarka",
+   "frytkownica beztłuszczowa (airfryer)",
+   "toster",
+   "pralka",
+   "żelazko",
+   "parownica do ubrań",
+   "suszarka do włosów z dyfuzorem",
+   "prostownica",
+   "telewizor",
+   "pościel i ręczniki",
+   "łóżeczko lub krzesełko dla dziecka",
+   "taras z widokiem na morze",
+   "balkon",
+   "grill",
+   "leżaki, parasole i stolik na plażę",
+   "rowery",
+   "2 deski SUP",
+   "sprzęt dmuchany do zabawy w wodzie",
+   "łazienka z prysznicem"
+  ],
+  "info": [
+   [
+    "Układ mieszkania",
+    "65 m² na 1. piętrze: sypialnia z łóżkiem małżeńskim, łóżkiem pojedynczym i balkonem, przestronny salon z jadalnią i dwiema rozkładanymi sofami (dla 4 osób) oraz wyjściem na taras, osobna kuchnia i łazienka z prysznicem."
+   ],
+   [
+    "Piętro",
+    "1. piętro, bez windy."
+   ],
+   [
+    "Zameldowanie / wymeldowanie",
+    "Od 15:00 do 22:00 / do 10:00."
+   ],
+   [
+    "Minimalny pobyt",
+    "5 nocy przez cały rok. Przy pobycie od 14 nocy zapytaj o rabat."
+   ],
+   [
+    "Zasady",
+    "Palenie tylko na tarasie. Zwierzęta – na zapytanie."
+   ],
+   [
+    "Parking",
+    "Bezpłatnie na ulicy."
+   ],
+   [
+    "W cenie",
+    "Podatek turystyczny, sprzątanie końcowe, prąd, woda i gaz, klimatyzacja i ogrzewanie, pościel i ręczniki, dodatkowe łóżka, a także leżaki, parasole i stolik na plaży, rowery i deski SUP."
+   ],
+   [
+    "Większa grupa",
+    "Obok, na tym samym piętrze, jest studio dla 2+1 osób – razem nawet do 10 osób. Cenę dla grupy podamy na zapytanie."
+   ],
+   [
+    "Na życzenie",
+    "Śniadania, transfer i rejs jachtem z polską załogą – zapytaj o szczegóły i ceny."
+   ],
+   [
+    "Dojazd",
+    "Z lotniska w Lamezia Terme autem ok. 1,5–2 godziny, z lotniska w Crotone ok. 40 minut – szczegóły niżej, w części „Okolica i dojazd”."
+   ]
+  ],
+  "imgs": [
+   [
+    "aneta-01",
+    "Taras z widokiem na plażę i morze"
+   ],
+   [
+    "aneta-02",
+    "Wyjście z salonu na taras nad plażą"
+   ],
+   [
+    "aneta-03",
+    "Salon z jadalnią i rozkładanymi sofami"
+   ],
+   [
+    "aneta-04",
+    "Sypialnia z łóżkiem małżeńskim i pojedynczym"
+   ],
+   [
+    "aneta-05",
+    "Widok z salonu na morze"
+   ],
+   [
+    "aneta-06",
+    "Dom stoi tuż przy plaży"
+   ],
+   [
+    "aneta-07",
+    "Salon z jadalnią"
+   ],
+   [
+    "aneta-08",
+    "Stół w salonie i wejście do kuchni"
+   ],
+   [
+    "aneta-09",
+    "Salon"
+   ],
+   [
+    "aneta-10",
+    "Stół jadalny"
+   ],
+   [
+    "aneta-11",
+    "Kuchnia"
+   ],
+   [
+    "aneta-12",
+    "Wejście do kuchni"
+   ],
+   [
+    "aneta-13",
+    "Sypialnia"
+   ],
+   [
+    "aneta-14",
+    "Sypialnia z wyjściem na balkon"
+   ],
+   [
+    "aneta-15",
+    "Sypialnia"
+   ],
+   [
+    "aneta-16",
+    "Sypialnia z balkonem"
+   ],
+   [
+    "aneta-17",
+    "Łazienka z prysznicem"
+   ],
+   [
+    "aneta-18",
+    "Stolik na tarasie z widokiem na morze"
+   ],
+   [
+    "aneta-19",
+    "Balkon z wiszącym fotelem"
+   ],
+   [
+    "aneta-20",
+    "Plaża i morze"
+   ],
+   [
+    "aneta-21",
+    "Wybrzeże Marina di Strongoli z lotu ptaka – serduszko wskazuje dom"
+   ]
+  ],
+  "slug": "apartament-z-wyjsciem-na-plaze",
+  "title": "Apartament z wyjściem na plażę",
+  "h1": "Apartament z wyjściem na plażę w Marina di Strongoli koło Crotone",
+  "short": "aneta",
+  "citySlug": "marina-di-strongoli",
+  "street": "Viale Filottete",
+  "geo": [
+   39.27,
+   17.105
+  ],
+  "cover": "aneta-01",
+  "rooms": [
+   {
+    "t": "sypialnia",
+    "n": "Sypialnia",
+    "d": "łóżko małżeńskie + pojedyncze, balkon",
+    "img": [
+     "aneta-04",
+     "aneta-13",
+     "aneta-14",
+     "aneta-15",
+     "aneta-16"
+    ]
+   },
+   {
+    "t": "salon",
+    "n": "Salon z jadalnią",
+    "d": "2 rozkładane sofy, stół, telewizor, wyjście na taras",
+    "img": [
+     "aneta-03",
+     "aneta-07",
+     "aneta-08",
+     "aneta-09",
+     "aneta-10"
+    ]
+   },
+   {
+    "t": "kuchnia",
+    "n": "Kuchnia",
+    "d": "w pełni wyposażona",
+    "img": [
+     "aneta-11",
+     "aneta-12"
+    ]
+   },
+   {
+    "t": "lazienka",
+    "n": "Łazienka",
+    "d": "prysznic",
+    "img": [
+     "aneta-17"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Taras",
+    "d": "panoramiczny widok na morze",
+    "img": [
+     "aneta-01",
+     "aneta-02",
+     "aneta-05",
+     "aneta-18"
+    ]
+   },
+   {
+    "t": "zewnatrz",
+    "n": "Balkon",
+    "d": "wiszący fotel",
+    "img": [
+     "aneta-19"
+    ]
+   },
+   {
+    "t": "okolica",
+    "n": "Dom i plaża",
+    "d": "prywatne wyjście na plażę",
+    "img": [
+     "aneta-06",
+     "aneta-20",
+     "aneta-21"
+    ]
+   }
+  ],
+  "pricing": {
+   "high": [
+    {
+     "from": "06-15",
+     "to": "09-15"
+    }
+   ],
+   "mid": [
+    {
+     "from": "05-01",
+     "to": "06-14"
+    },
+    {
+     "from": "09-16",
+     "to": "10-31"
+    }
+   ],
+   "night": {
+    "low": [
+     119,
+     119,
+     119,
+     119,
+     119,
+     119,
+     119
+    ],
+    "mid": [
+     144,
+     144,
+     144,
+     144,
+     144,
+     144,
+     144
+    ],
+    "high": [
+     179,
+     179,
+     179,
+     179,
+     179,
+     179,
+     179
+    ]
+   },
+   "deposit": {
+    "low": [
+     19,
+     19,
+     19,
+     19,
+     19,
+     19,
+     19
+    ],
+    "mid": [
+     24,
+     24,
+     24,
+     24,
+     24,
+     24,
+     24
+    ],
+    "high": [
+     29,
+     29,
+     29,
+     29,
+     29,
+     29,
+     29
+    ]
+   },
+   "maxGuests": 7,
+   "minNights": 5,
+   "badgeMode": "night",
+   "taxIncluded": true,
+   "summary": "Całe mieszkanie 65 m² tuż przy plaży: sypialnia, salon z jadalnią i dwiema rozkładanymi sofami, kuchnia, taras z widokiem na morze · do 7 osób · minimum 5 nocy"
+  }
  }
 ]

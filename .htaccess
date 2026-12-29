@@ -11,6 +11,7 @@ RewriteRule ^iwona/?$ /palermo/apartament-przy-katedrze/ [R=301,L]
 RewriteRule ^seba\-1/?$ /avola/apartament-w-centrum/ [R=301,L]
 RewriteRule ^seba\-2/?$ /avola/apartament-z-basenem/ [R=301,L]
 RewriteRule ^jadwiga/?$ /marina-di-strongoli/apartament-przy-plazy/ [R=301,L]
+RewriteRule ^aneta/?$ /marina-di-strongoli/apartament-z-wyjsciem-na-plaze/ [R=301,L]
 # END link corti
 
 # Link corti per il modulo proprietari
