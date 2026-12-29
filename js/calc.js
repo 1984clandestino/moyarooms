@@ -106,9 +106,9 @@
       res.hidden = false;
       res.innerHTML = '<p class="calc-when"><b>' + n + ' ' + noce(n) + '</b>, ' + short(a) + ' – ' + short(d) + ', ' + p + ' ' + osoby(p) + '</p>' +
         '<dl class="calc-sum">' +
-        '<div><dt>Najem' + (D.tax ? ' z podatkiem turystycznym' : '') + ' – płacisz właścicielowi na miejscu, przy przyjeździe</dt><dd>' + eur(q.rest) + '</dd></div>' +
-        '<div><dt>Opłata serwisowa Moya Rooms – płacisz przy rezerwacji</dt><dd>' + eur(q.dep) + '</dd></div>' +
-        '<div><dt><b>Razem za pobyt</b></dt><dd><b>' + eur(q.total) + '</b></dd></div>' +
+        '<div><dt>Przy rezerwacji – opłata serwisowa Moya Rooms</dt><dd>' + eur(q.dep) + '</dd></div>' +
+        '<div><dt>Na miejscu, przy przyjeździe</dt><dd>' + eur(q.rest) + '</dd></div>' +
+        '<div><dt><b>Razem za pobyt' + (D.tax ? ', z podatkiem turystycznym' : '') + '</b></dt><dd><b>' + eur(q.total) + '</b></dd></div>' +
         '</dl><p class="calc-tbc">Cena i dostępność do potwierdzenia.</p>';
       hint.textContent = 'Zmień daty, klikając nowy dzień przyjazdu.';
       err.hidden = true;
