@@ -255,9 +255,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .calc .calc-when{color:var(--ink);font-size:15px}
 .calc-sum{margin:0;display:grid;gap:6px}
 .calc-sum div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.calc-sum dt{color:var(--soft);font-size:15px}
-.calc-sum dd{margin:0;font-weight:700;color:var(--ink);white-space:nowrap}
-.calc-sum div:first-child dd{font-size:20px;color:var(--brown)}
+.calc-sum dt{color:var(--soft);font-size:15px;flex:1 1 auto;min-width:0}
+.calc-sum dd{margin:0;font-weight:700;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.calc-sum div:last-child{border-top:1px solid rgba(0,0,0,.12);padding-top:6px}
+.calc-sum div:last-child dt{color:var(--ink)}
+.calc-sum div:last-child dd{font-size:20px;color:var(--brown)}
 .calc .calc-tbc{font-size:14px;font-weight:600;color:var(--ink);background:var(--todo);border-radius:8px;padding:6px 10px}
 .calc .calc-note{font-size:13px}
 .calc .btn{text-align:center}

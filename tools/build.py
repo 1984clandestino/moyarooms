@@ -620,10 +620,10 @@ def calc_box(a, wa_t):
 <p class="calc-priv">Odpowiemy na podany adres e-mail. Dane wykorzystamy tylko do obsługi zapytania (<a href="/polityka-prywatnosci.html">polityka prywatności</a>).</p>
 </form>
 <div class="calc-ok" id="calcOk" hidden tabindex="-1"></div>
-<p class="calc-note">Zadatek płacisz dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Zadatek nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz go wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
+<p class="calc-note">Opłata serwisowa Moya Rooms to nasza usługa: obsługa rezerwacji i kontakt z właścicielem po polsku. Płacisz ją dopiero po potwierdzeniu rezerwacji (Revolut lub przelew). Opłata serwisowa nie podlega zwrotowi, ale nie przepada: jeśli zrezygnujesz, przez 12 miesięcy możesz ją wykorzystać na dowolny nasz apartament albo na wynajem auta z Moya Travel na lotniskach, na których działamy.</p>
 {'<p class="cin">CIN: ' + e(a['cin']) + '</p>' if a.get('cin') else ''}
 <script type="application/json" id="calcData">{js}</script>
-<script src="/js/calc.js?v=11" defer></script>
+<script src="/js/calc.js?v=12" defer></script>
 </aside>
 '''
 
