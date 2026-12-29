@@ -394,7 +394,6 @@ def build_home():
 <ul class="ticks">
 <li>Wypełniasz formularz i dodajesz zdjęcia – stronę obiektu przygotujemy my.</li>
 <li>Wyślemy Ci link do strony – jeśli zechcesz coś zmienić, poprawimy ją.</li>
-<li>W okresie próbnym publikacja jest bezpłatna.</li>
 </ul>
 </div>
 <div class="obox">
